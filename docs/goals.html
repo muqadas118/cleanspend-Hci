@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savings Goals — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to savings goals</a>
+
+  <div class="app-shell">
+    <div id="app-sidebar-mount"></div>
+
+    <main id="main-content" class="main-content">
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">Future Milestones</div>
+          <h1 class="page-title">Savings Goals</h1>
+          <p class="page-desc">Track long-term targets with circular progress rings and fund goals straight from your wallets.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" id="open-new-goal-btn">+ New Savings Goal</button>
+        </div>
+      </header>
+
+      <!-- Summary KPI Strip -->
+      <section class="kpi-grid" aria-label="Savings goals overview">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Saved</div>
+          <div class="kpi-value tabular text-primary" id="goals-total-saved">PKR 0</div>
+          <div class="kpi-foot" id="goals-active-count">0 active goals</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Combined Target</div>
+          <div class="kpi-value tabular" id="goals-total-target">PKR 0</div>
+          <div class="kpi-foot">Across all active milestones</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Overall Progress</div>
+          <div class="kpi-value tabular" id="goals-overall-pct">0%</div>
+          <div class="kpi-foot">Weighted completion</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Still Needed</div>
+          <div class="kpi-value tabular" id="goals-still-needed">PKR 0</div>
+          <div class="kpi-foot">Remaining to reach all targets</div>
+        </article>
+      </section>
+
+      <!-- Goals Grid -->
+      <section class="grid-3" id="goals-grid" aria-label="Savings goal cards"></section>
+    </main>
+  </div>
+
+  <!-- Add Contribution Modal -->
+  <div class="modal-backdrop" id="contribute-modal" role="dialog" aria-modal="true" aria-labelledby="contrib-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="contrib-title">Add Contribution</h3>
+        <button type="button" class="btn btn-ghost btn-icon close-modal-btn" data-close="contribute-modal" aria-label="Close modal"></button>
+      </div>
+      <form id="contribute-form" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="contrib-goal-id" />
+          <div style="padding:12px 14px;border-radius:var(--radius-sm);background-color:var(--bg-canvas);border:1px solid var(--border);margin-bottom:16px;">
+            <div style="font-size:0.82rem;color:var(--text-muted);">Contributing toward</div>
+            <div style="font-weight:700;font-size:1rem;" id="contrib-goal-name">—</div>
+            <div class="tabular text-secondary" style="font-size:0.82rem;margin-top:2px;" id="contrib-goal-progress">PKR 0 / PKR 0</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contrib-amount">Contribution Amount <span class="required">*</span></label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix" id="contrib-currency">PKR</span>
+              <input type="number" id="contrib-amount" class="form-control tabular" min="100" step="500" placeholder="5000" required />
+            </div>
+            <div class="chip-row" style="margin-top:8px;">
+              <button type="button" class="chip contrib-preset" data-val="2500">+2,500</button>
+              <button type="button" class="chip contrib-preset" data-val="5000">+5,000</button>
+              <button type="button" class="chip contrib-preset" data-val="10000">+10,000</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="contrib-wallet">Fund From Wallet <span class="required">*</span></label>
+            <select id="contrib-wallet" class="form-control" required></select>
+            <div class="form-hint">Deducts from the selected wallet and adds to your goal progress.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary close-modal-btn" data-close="contribute-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Contribution</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create New Goal Modal -->
+  <div class="modal-backdrop" id="new-goal-modal" role="dialog" aria-modal="true" aria-labelledby="new-goal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="new-goal-title">Create New Savings Goal</h3>
+        <button type="button" class="btn btn-ghost btn-icon close-modal-btn" data-close="new-goal-modal" aria-label="Close modal"></button>
+      </div>
+      <form id="new-goal-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="ng-name">Goal Name <span class="required">*</span></label>
+            <input type="text" id="ng-name" class="form-control" placeholder="e.g., Master's Tuition Fund" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="ng-target">Target Amount <span class="required">*</span></label>
+              <input type="number" id="ng-target" class="form-control tabular" min="500" placeholder="100000" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ng-saved">Starting Saved</label>
+              <input type="number" id="ng-saved" class="form-control tabular" min="0" value="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ng-deadline">Target Date <span class="required">*</span></label>
+            <input type="date" id="ng-deadline" class="form-control tabular" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="ng-note">Motivation / Note</label>
+            <input type="text" id="ng-note" class="form-control" placeholder="Why this milestone matters" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary close-modal-btn" data-close="new-goal-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      CS.renderAppShell('goals');
+
+      document.getElementById('open-new-goal-btn').innerHTML = CS.ICONS.plusCircle + '<span>New Savings Goal</span>';
+      document.querySelectorAll('.close-modal-btn[aria-label]').forEach(btn => {
+        btn.innerHTML = CS.ICONS.close;
+      });
+      document.getElementById('ng-deadline').value = CS.relDate(28, 6);
+
+      function renderRingSVG(pct, isComplete) {
+        const size = 96;
+        const stroke = 9;
+        const r = (size - stroke) / 2;
+        const circ = 2 * Math.PI * r;
+        const clamped = Math.min(Math.max(pct, 0), 100);
+        const offset = circ - (clamped / 100) * circ;
+        const color = isComplete ? '#14532D' : pct >= 50 ? '#14532D' : '#C2591A';
+
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${clamped}% goal completion">
+            <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="${stroke}" />
+            <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round"
+              stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
+              transform="rotate(-90 ${size / 2} ${size / 2})" />
+            <text x="50%" y="54%" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="700" class="tabular">${clamped}%</text>
+          </svg>
+        `;
+      }
+
+      function renderGoals() {
+        const state = CS.getState();
+        const goals = state.goals || [];
+        const totalSaved = goals.reduce((s, g) => s + Number(g.saved || 0), 0);
+        const totalTarget = goals.reduce((s, g) => s + Number(g.target || 0), 0);
+        const overallPct = totalTarget > 0 ? Math.round((totalSaved / totalTarget) * 100) : 0;
+        const stillNeeded = Math.max(0, totalTarget - totalSaved);
+
+        document.getElementById('goals-total-saved').textContent = CS.formatMoney(totalSaved);
+        document.getElementById('goals-active-count').textContent = `${goals.length} active milestone${goals.length === 1 ? '' : 's'}`;
+        document.getElementById('goals-total-target').textContent = CS.formatMoney(totalTarget);
+        document.getElementById('goals-overall-pct').textContent = `${overallPct}%`;
+        document.getElementById('goals-still-needed').textContent = CS.formatMoney(stillNeeded);
+
+        const grid = document.getElementById('goals-grid');
+        if (goals.length === 0) {
+          grid.innerHTML = `
+            <div class="card empty-state" style="grid-column:1 / -1;">
+              <div class="empty-state-icon">${CS.ICONS.target}</div>
+              <h3>No savings goals yet</h3>
+              <p>Create your first target—such as an emergency fund or tuition milestone—to track progress visually.</p>
+              <button type="button" class="btn btn-primary" id="empty-new-goal">Create First Goal</button>
+            </div>
+          `;
+          document.getElementById('empty-new-goal').addEventListener('click', () => {
+            document.getElementById('new-goal-modal').classList.add('open');
+          });
+          return;
+        }
+
+        grid.innerHTML = goals.map(g => {
+          const pct = g.target > 0 ? Math.round((g.saved / g.target) * 100) : 0;
+          const remaining = Math.max(0, g.target - g.saved);
+          const done = g.saved >= g.target;
+          const now = new Date();
+          const targetDt = g.deadline ? new Date(g.deadline + 'T00:00:00') : new Date(now.getFullYear(), now.getMonth() + 6, 1);
+          const monthsLeft = Math.max(1, (targetDt.getFullYear() - now.getFullYear()) * 12 + (targetDt.getMonth() - now.getMonth()));
+          const perMonthNeeded = Math.ceil(remaining / monthsLeft);
+
+          return `
+            <article class="goal-card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                <div>
+                  <span class="badge ${done ? 'badge-safe' : 'badge-neutral'}" style="margin-bottom:8px;">
+                    ${done ? 'Target Reached' : 'Target: ' + CS.formatDateShort(g.deadline)}
+                  </span>
+                  <h2 style="margin:0;font-size:1.08rem;font-weight:700;">${CS.escapeHtml(g.name)}</h2>
+                  <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">${CS.escapeHtml(g.note || 'Personal savings milestone')}</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-icon delete-goal-btn" data-id="${g.id}" title="Delete goal" aria-label="Delete ${CS.escapeHtml(g.name)}" style="color:var(--text-muted);">
+                  ${CS.ICONS.trash}
+                </button>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:18px;padding:12px 14px;background-color:var(--bg-canvas);border:1px solid var(--border);border-radius:var(--radius-sm);">
+                <div style="flex-shrink:0;">${renderRingSVG(pct, done)}</div>
+                <div style="min-width:0;flex:1;">
+                  <div class="eyebrow">Saved So Far</div>
+                  <div class="tabular" style="font-size:1.25rem;font-weight:700;color:var(--primary);margin-top:2px;">${CS.formatMoney(g.saved)}</div>
+                  <div class="tabular text-secondary" style="font-size:0.82rem;margin-top:4px;">of ${CS.formatMoney(g.target)}</div>
+                  <div class="tabular text-muted" style="font-size:0.78rem;margin-top:2px;">${done ? 'Milestone achieved!' : CS.formatMoney(remaining) + ' remaining'}</div>
+                </div>
+              </div>
+
+              ${!done ? `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:var(--radius-xs);background-color:var(--primary-soft);border:1px solid var(--primary-border);font-size:0.8rem;">
+                  <span style="color:var(--text-secondary);">Pace for ${monthsLeft} mo left</span>
+                  <strong class="tabular" style="color:var(--primary);">~${CS.formatMoney(perMonthNeeded)} / mo</strong>
+                </div>
+              ` : ''}
+
+              <div style="display:flex;gap:8px;margin-top:auto;">
+                <button type="button" class="btn btn-primary contribute-btn" data-id="${g.id}" style="flex:1;">
+                  + Add Contribution
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.contribute-btn').forEach(btn => {
+          btn.addEventListener('click', () => openContributeModal(btn.dataset.id));
+        });
+
+        grid.querySelectorAll('.delete-goal-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const st = CS.getState();
+            const idx = st.goals.findIndex(g => g.id === btn.dataset.id);
+            if (idx === -1) return;
+            const [removed] = st.goals.splice(idx, 1);
+            CS.saveState(st);
+            renderGoals();
+            CS.showToast(`Removed goal "${removed.name}".`, {
+              actionLabel: 'Undo',
+              onAction: () => {
+                const cur = CS.getState();
+                cur.goals.splice(idx, 0, removed);
+                CS.saveState(cur);
+                renderGoals();
+              }
+            });
+          });
+        });
+      }
+
+      function openContributeModal(goalId) {
+        const state = CS.getState();
+        const goal = state.goals.find(g => g.id === goalId);
+        if (!goal) return;
+
+        document.getElementById('contrib-goal-id').value = goal.id;
+        document.getElementById('contrib-goal-name').textContent = goal.name;
+        document.getElementById('contrib-goal-progress').textContent = `${CS.formatMoney(goal.saved)} saved of ${CS.formatMoney(goal.target)}`;
+        document.getElementById('contrib-currency').textContent = state.user.currency;
+        document.getElementById('contrib-amount').value = '';
+        document.getElementById('contrib-wallet').innerHTML = state.wallets
+          .map(w => `<option value="${w.id}">${CS.escapeHtml(w.name)} (${CS.formatMoney(w.balance)})</option>`)
+          .join('');
+        document.getElementById('contribute-modal').classList.add('open');
+        document.getElementById('contrib-amount').focus();
+      }
+
+      document.querySelectorAll('.contrib-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('contrib-amount');
+          inp.value = (Number(inp.value) || 0) + Number(btn.dataset.val);
+        });
+      });
+
+      document.getElementById('contribute-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const goalId = document.getElementById('contrib-goal-id').value;
+        const amount = Math.round(Number(document.getElementById('contrib-amount').value));
+        const walletId = document.getElementById('contrib-wallet').value;
+
+        if (!amount || amount <= 0) {
+          CS.showToast('Please enter a valid positive contribution amount.');
+          return;
+        }
+
+        const state = CS.getState();
+        const goal = state.goals.find(g => g.id === goalId);
+        const wallet = state.wallets.find(w => w.id === walletId);
+        if (!goal || !wallet) return;
+
+        if (amount > wallet.balance) {
+          CS.showToast(`Insufficient funds in ${wallet.name} (${CS.formatMoney(wallet.balance)} available).`);
+          return;
+        }
+
+        goal.saved += amount;
+        wallet.balance -= amount;
+        CS.saveState(state);
+
+        document.getElementById('contribute-modal').classList.remove('open');
+        renderGoals();
+        CS.showToast(`Added ${CS.formatMoney(amount)} to "${goal.name}" from ${wallet.name}.`, {
+          actionLabel: 'Undo',
+          onAction: () => {
+            const st = CS.getState();
+            const g = st.goals.find(item => item.id === goalId);
+            const w = st.wallets.find(item => item.id === walletId);
+            if (g) g.saved = Math.max(0, g.saved - amount);
+            if (w) w.balance += amount;
+            CS.saveState(st);
+            renderGoals();
+            CS.showToast('Goal contribution undone.');
+          }
+        });
+      });
+
+      document.getElementById('open-new-goal-btn').addEventListener('click', () => {
+        document.getElementById('new-goal-modal').classList.add('open');
+        document.getElementById('ng-name').focus();
+      });
+
+      document.getElementById('new-goal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ng-name').value.trim();
+        const target = Math.round(Number(document.getElementById('ng-target').value));
+        const saved = Math.max(0, Math.round(Number(document.getElementById('ng-saved').value) || 0));
+        const deadline = document.getElementById('ng-deadline').value;
+        const note = document.getElementById('ng-note').value.trim();
+
+        if (name.length < 2 || !target || target <= 0 || !deadline) {
+          CS.showToast('Please enter a goal name, positive target amount, and date.');
+          return;
+        }
+
+        const state = CS.getState();
+        state.goals.unshift({
+          id: 'g-' + Date.now(),
+          name,
+          target,
+          saved,
+          deadline,
+          note
+        });
+        CS.saveState(state);
+        e.target.reset();
+        document.getElementById('ng-deadline').value = CS.relDate(28, 6);
+        document.getElementById('new-goal-modal').classList.remove('open');
+        renderGoals();
+        CS.showToast(`Created savings goal "${name}".`);
+      });
+
+      document.querySelectorAll('.close-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.close).classList.remove('open');
+        });
+      });
+
+      renderGoals();
+    })();
+  </script>
+</body>
+</html>

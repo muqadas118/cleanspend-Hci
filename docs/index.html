@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearSpend — Personal Expense Tracker &amp; Monthly Budget Planner</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="public-nav">
+    <div class="public-container public-nav-inner">
+      <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text-primary);">
+        <span class="brand-mark" id="nav-logo"></span>
+        <span class="brand-name">ClearSpend</span>
+      </a>
+
+      <nav class="public-nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#estimator">Budget Estimator</a>
+        <a href="#how-it-works">How it Works</a>
+        <a href="dashboard.html">Live Workspace</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="login.html" class="btn btn-ghost">Sign In</a>
+        <a href="signup.html" class="btn btn-primary">Start Budgeting</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Asymmetric Editorial Hero -->
+    <section class="hero-section">
+      <div class="public-container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span>Personal Finance &amp; Monthly Budget Ledger</span>
+          </div>
+          <h1 class="hero-title">
+            Know where every <em>rupee</em> goes, before the month ends.
+          </h1>
+          <p class="hero-lead">
+            ClearSpend replaces noisy spreadsheets and cluttered finance apps with a calm, structured ledger. Track daily expenses, set category limits, and catch overspending before it happens.
+          </p>
+
+          <div class="hero-actions">
+            <a href="signup.html" class="btn btn-primary btn-lg">Create Free Budget</a>
+            <a href="dashboard.html" class="btn btn-secondary btn-lg">Explore Live Demo</a>
+          </div>
+
+          <div class="hero-meta-row">
+            <span class="hero-meta-item" id="meta-check-1">WCAG High-Contrast UI</span>
+            <span class="hero-meta-item" id="meta-check-2">Instant Overspend Alerts</span>
+            <span class="hero-meta-item" id="meta-check-3">100% Local &amp; Private</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive Ledger Snapshot pulled directly from shared store -->
+        <div class="preview-ledger" aria-label="Live monthly budget snapshot">
+          <div class="preview-ledger-bar">
+            <span>Monthly Ledger Preview</span>
+            <span class="tabular" id="preview-month-label">Current Month</span>
+          </div>
+          <div class="preview-ledger-body">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px;">
+              <div>
+                <div class="eyebrow">Spent This Month</div>
+                <div class="font-display tabular" style="font-size:2rem;font-weight:600;margin-top:4px;" id="preview-spent">PKR 0</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-safe tabular" id="preview-pct-badge">0% used</span>
+                <div class="text-muted tabular" style="font-size:0.8rem;margin-top:5px;" id="preview-budget-cap">of PKR 95,000 limit</div>
+              </div>
+            </div>
+
+            <div class="progress-track lg" style="margin-bottom:20px;">
+              <div class="progress-fill" id="preview-progress-fill" style="width:0%;"></div>
+            </div>
+
+            <div class="eyebrow" style="margin-bottom:10px;">Recent Ledger Activity</div>
+            <div class="ledger-list" id="preview-recent-list"></div>
+
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+              <span class="text-muted" style="font-size:0.8rem;">Live data synced with workspace</span>
+              <a href="add-expense.html" style="font-size:0.84rem;font-weight:600;">+ Log Expense &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section-block" id="features">
+      <div class="public-container">
+        <div class="section-heading">
+          <div class="eyebrow">Designed for Financial Calm</div>
+          <h2>Every screen built around clear human tasks</h2>
+          <p>No buried menus or cryptic charts. ClearSpend follows proven usability principles so logging a coffee takes four seconds and checking your budget takes one glance.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" id="feat-icon-1"></div>
+            <h3>Proactive Overspend Warnings</h3>
+            <p>See live category budget impact while typing an expense. Clear amber and crimson cues warn you before a limit is crossed—preventing errors instead of reporting them late.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" id="feat-icon-2"></div>
+            <h3>Multi-Wallet Balance Ledger</h3>
+            <p>Keep HBL bank accounts, Meezan savings, SadaPay digital wallets, and physical cash neatly reconciled in one place with crisp tabular numerals.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" id="feat-icon-3"></div>
+            <h3>Forgiving Error Recovery</h3>
+            <p>Mistyped a transaction or deleted an entry by mistake? Inline editing and instant Undo toasts ensure you always stay in control of your financial records.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 50/30/20 Monthly Budget Estimator -->
+    <section class="section-block" id="estimator">
+      <div class="public-container">
+        <div class="card" style="padding:30px 28px;">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:22px;">
+            <div>
+              <div class="eyebrow">Try Before Signing Up</div>
+              <h2 class="font-display" style="margin:6px 0 6px;font-size:1.75rem;font-weight:600;">Monthly 50 / 30 / 20 Budget Estimator</h2>
+              <p class="text-secondary" style="margin:0;font-size:0.92rem;">Slide or enter your expected monthly income to see a realistic starting split.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label for="est-currency" class="sr-only">Estimator currency</label>
+              <select id="est-currency" class="form-control" style="width:auto;min-width:96px;height:40px;">
+                <option value="PKR" selected>PKR</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+              </select>
+              <a href="signup.html" id="est-signup-cta" class="btn btn-primary">Use This Budget &rarr;</a>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:minmax(220px, 0.9fr) minmax(0, 1.4fr);gap:24px;align-items:center;" class="estimator-grid">
+            <div style="padding:18px;border-radius:var(--radius-sm);background-color:var(--bg-canvas);border:1px solid var(--border);">
+              <label class="form-label" for="est-income-num">
+                <span>Monthly Income</span>
+                <span class="badge badge-safe tabular" id="est-cap-tag">80% Cap</span>
+              </label>
+              <div class="input-prefix-wrap" style="margin-bottom:12px;">
+                <span class="input-prefix" id="est-prefix">PKR</span>
+                <input type="number" id="est-income-num" class="form-control tabular" value="150000" min="10000" max="1000000" step="5000" style="font-weight:700;font-size:1.15rem;" />
+              </div>
+              <input type="range" id="est-income-slider" min="30000" max="400000" step="5000" value="150000" aria-label="Slide expected monthly income" style="width:100%;accent-color:var(--primary);" />
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);margin-top:4px;" class="tabular">
+                <span id="est-min-lbl">30k</span>
+                <span id="est-mid-lbl">215k</span>
+                <span id="est-max-lbl">400k</span>
+              </div>
+            </div>
+
+            <div>
+              <!-- Proportional Split Bar -->
+              <div style="display:flex;height:12px;border-radius:var(--radius-pill);overflow:hidden;gap:3px;margin-bottom:16px;" aria-hidden="true">
+                <div style="width:50%;background-color:#14532D;"></div>
+                <div style="width:30%;background-color:#C2591A;"></div>
+                <div style="width:20%;background-color:#2D6A6A;"></div>
+              </div>
+
+              <div class="grid-3" style="gap:12px;">
+                <div style="padding:15px;border-radius:var(--radius-sm);border:1px solid var(--primary-border);background-color:var(--primary-soft);">
+                  <div style="font-size:0.74rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.06em;">50% Essentials</div>
+                  <div class="tabular" style="font-size:1.25rem;font-weight:700;margin-top:4px;color:var(--text-primary);" id="est-needs">PKR 75,000</div>
+                  <div class="text-secondary" style="font-size:0.78rem;margin-top:3px;">Rent, groceries, bills</div>
+                </div>
+                <div style="padding:15px;border-radius:var(--radius-sm);border:1px solid var(--accent-border);background-color:var(--accent-soft);">
+                  <div style="font-size:0.74rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">30% Lifestyle</div>
+                  <div class="tabular" style="font-size:1.25rem;font-weight:700;margin-top:4px;color:var(--text-primary);" id="est-wants">PKR 45,000</div>
+                  <div class="text-secondary" style="font-size:0.78rem;margin-top:3px;">Dining, shopping, leisure</div>
+                </div>
+                <div style="padding:15px;border-radius:var(--radius-sm);border:1px solid var(--border);background-color:var(--bg-canvas);">
+                  <div style="font-size:0.74rem;font-weight:700;color:#2D6A6A;text-transform:uppercase;letter-spacing:0.06em;">20% Savings</div>
+                  <div class="tabular" style="font-size:1.25rem;font-weight:700;margin-top:4px;color:var(--text-primary);" id="est-savings">PKR 30,000</div>
+                  <div class="text-secondary" style="font-size:0.78rem;margin-top:3px;">Goals &amp; safety cushion</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="section-block" id="how-it-works" style="background-color:var(--bg-surface);">
+      <div class="public-container">
+        <div class="section-heading">
+          <div class="eyebrow">Three Simple Steps</div>
+          <h2>From scattered receipts to monthly clarity</h2>
+          <p>Start with a guided two-step budget setup, log expenses effortlessly, and review category insights whenever you need them.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">01 / ONBOARD</div>
+            <h3>Set Your Monthly Limit</h3>
+            <p>Choose your currency, enter your monthly income, and define a realistic spending ceiling with your preferred warning threshold.</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">02 / RECORD</div>
+            <h3>Log Expenses in Seconds</h3>
+            <p>Pick a visual category icon, tap a quick-amount chip, and verify the live budget impact preview before saving to your ledger.</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">03 / PLAN</div>
+            <h3>Stay Ahead of Bills &amp; Goals</h3>
+            <p>Filter past transactions instantly, track recurring monthly bills, and allocate surplus funds toward your savings goals.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:42px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:24px 26px;background-color:var(--bg-canvas);border:1px solid var(--border);border-radius:var(--radius-md);">
+          <div>
+            <strong style="font-size:1.06rem;display:block;margin-bottom:3px;">Ready to inspect the full ClearSpend ledger?</strong>
+            <span class="text-secondary" style="font-size:0.9rem;">Sign in with your own account or jump straight into the pre-loaded workspace.</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="login.html" class="btn btn-secondary">Sign In</a>
+            <a href="signup.html" class="btn btn-primary">Create My Budget</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <div class="public-container public-footer-inner">
+      <div>
+        <strong style="color:var(--text-primary);">ClearSpend</strong> &middot; Personal Expense Tracker &amp; Monthly Budget Planner
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="transactions.html">Transactions</a>
+        <a href="app/">Mobile App Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      const state = CS.getState();
+      const summary = CS.getMonthSummary(state);
+
+      // Mount SVG icons cleanly
+      document.getElementById('nav-logo').innerHTML = CS.ICONS.logo;
+      document.getElementById('meta-check-1').innerHTML = CS.ICONS.check + ' WCAG High-Contrast UI';
+      document.getElementById('meta-check-2').innerHTML = CS.ICONS.check + ' Instant Overspend Alerts';
+      document.getElementById('meta-check-3').innerHTML = CS.ICONS.check + ' 100% Local &amp; Private';
+
+      document.getElementById('feat-icon-1').innerHTML = CS.ICONS.alert;
+      document.getElementById('feat-icon-2').innerHTML = CS.ICONS.wallet;
+      document.getElementById('feat-icon-3').innerHTML = CS.ICONS.shield;
+
+      // Populate live ledger preview
+      document.getElementById('preview-month-label').textContent = CS.formatMonthLabel(CS.currentMonthKey());
+      document.getElementById('preview-spent').textContent = CS.formatMoney(summary.expense);
+      document.getElementById('preview-budget-cap').textContent = 'of ' + CS.formatMoney(summary.budget) + ' limit';
+
+      const pctBadge = document.getElementById('preview-pct-badge');
+      const fill = document.getElementById('preview-progress-fill');
+      pctBadge.textContent = summary.budgetPct + '% used';
+      fill.style.width = Math.min(summary.budgetPct, 100) + '%';
+
+      if (summary.budgetPct >= 100) {
+        pctBadge.className = 'badge badge-danger tabular';
+        fill.className = 'progress-fill danger';
+      } else if (summary.budgetPct >= state.user.alertThreshold) {
+        pctBadge.className = 'badge badge-warn tabular';
+        fill.className = 'progress-fill warn';
+      }
+
+      const recent = [...state.transactions]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 4);
+
+      const listEl = document.getElementById('preview-recent-list');
+      listEl.innerHTML = recent.map(tx => {
+        const cat = CS.getCategory(state, tx.categoryId);
+        const sign = tx.type === 'income' ? '+' : '-';
+        return `
+          <div class="ledger-row">
+            <div class="ledger-left">
+              <span class="cat-dot-icon" style="color:${cat.color};">${CS.ICONS[cat.icon] || CS.ICONS.list}</span>
+              <div style="min-width:0;">
+                <div class="ledger-title">${CS.escapeHtml(tx.title)}</div>
+                <div class="ledger-sub">
+                  <span>${CS.escapeHtml(cat.name)}</span>
+                  <span>&middot;</span>
+                  <span>${CS.formatDateShort(tx.date)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="ledger-amount tabular ${tx.type}">${sign}${CS.formatMoney(tx.amount)}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Interactive 50/30/20 Monthly Budget Estimator
+      const estCur = document.getElementById('est-currency');
+      const estNum = document.getElementById('est-income-num');
+      const estSlider = document.getElementById('est-income-slider');
+      const estPrefix = document.getElementById('est-prefix');
+      const estCta = document.getElementById('est-signup-cta');
+
+      function updateEstimator(rawIncome) {
+        const cur = estCur.value;
+        const inc = Math.max(0, Number(rawIncome) || 0);
+        const needs = Math.round(inc * 0.5);
+        const wants = Math.round(inc * 0.3);
+        const savings = Math.max(0, inc - needs - wants);
+        const suggestedCap = needs + wants;
+
+        estPrefix.textContent = cur;
+        document.getElementById('est-needs').textContent = CS.formatMoney(needs, cur);
+        document.getElementById('est-wants').textContent = CS.formatMoney(wants, cur);
+        document.getElementById('est-savings').textContent = CS.formatMoney(savings, cur);
+        document.getElementById('est-cap-tag').textContent = 'Cap: ' + CS.formatMoney(suggestedCap, cur);
+        estCta.href = `signup.html?currency=${encodeURIComponent(cur)}&income=${inc}&budget=${suggestedCap}`;
+      }
+
+      estCur.addEventListener('change', () => {
+        const cur = estCur.value;
+        if (cur === 'PKR') {
+          estSlider.min = 30000; estSlider.max = 400000; estSlider.step = 5000;
+          estNum.value = 150000; estSlider.value = 150000;
+          document.getElementById('est-min-lbl').textContent = '30k';
+          document.getElementById('est-mid-lbl').textContent = '215k';
+          document.getElementById('est-max-lbl').textContent = '400k';
+        } else {
+          estSlider.min = 1000; estSlider.max = 12000; estSlider.step = 250;
+          estNum.value = 4000; estSlider.value = 4000;
+          document.getElementById('est-min-lbl').textContent = '1k';
+          document.getElementById('est-mid-lbl').textContent = '6.5k';
+          document.getElementById('est-max-lbl').textContent = '12k';
+        }
+        updateEstimator(estNum.value);
+      });
+
+      estSlider.addEventListener('input', () => {
+        estNum.value = estSlider.value;
+        updateEstimator(estSlider.value);
+      });
+
+      estNum.addEventListener('input', () => {
+        const v = Number(estNum.value) || 0;
+        if (v >= Number(estSlider.min) && v <= Number(estSlider.max)) {
+          estSlider.value = v;
+        }
+        updateEstimator(v);
+      });
+
+      updateEstimator(estNum.value);
+    })();
+  </script>
+</body>
+</html>

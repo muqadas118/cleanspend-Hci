@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallets &amp; Accounts — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to wallets and accounts</a>
+
+  <div class="app-shell">
+    <div id="app-sidebar-mount"></div>
+
+    <main id="main-content" class="main-content">
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">Account Reconciliation</div>
+          <h1 class="page-title">Wallets &amp; Categories</h1>
+          <p class="page-desc">Manage bank accounts, digital wallets, cash balances, internal transfers, and spending categories.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="open-transfer-btn">Transfer Funds</button>
+          <button type="button" class="btn btn-primary" id="open-wallet-btn">+ Add Wallet</button>
+        </div>
+      </header>
+
+      <!-- Consolidated Net Worth Banner -->
+      <section class="card" style="margin-bottom:22px;" aria-label="Consolidated balance summary">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:16px;">
+          <div>
+            <div class="eyebrow">Total Liquid Balance</div>
+            <div class="font-display tabular" style="font-size:2.15rem;font-weight:600;margin-top:4px;color:var(--primary);" id="wallets-net-total">PKR 0</div>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;" id="wallet-type-legend"></div>
+        </div>
+        <div style="display:flex;height:12px;border-radius:var(--radius-pill);overflow:hidden;background-color:var(--bg-subtle);gap:2px;" id="wallet-share-bar"></div>
+      </section>
+
+      <!-- Wallets Grid -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h2 class="card-title" style="font-size:1.1rem;">Connected Accounts &amp; Wallets</h2>
+        <span class="eyebrow tabular" id="wallets-count-badge">4 Accounts</span>
+      </div>
+      <section class="grid-2" id="wallets-grid" style="margin-bottom:28px;" aria-label="Wallet cards"></section>
+
+      <!-- Categories Management Card -->
+      <section class="card" aria-labelledby="cats-mgmt-title">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="cats-mgmt-title">Spending &amp; Income Categories</h2>
+            <p class="card-subtitle">Consistent earth-tone tags used across logging, filtering, and analytics</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="open-cat-btn">+ Add Category</button>
+        </div>
+
+        <div class="grid-3" id="categories-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Transfer Between Wallets Modal -->
+  <div class="modal-backdrop" id="transfer-modal" role="dialog" aria-modal="true" aria-labelledby="transfer-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="transfer-modal-title">Transfer Between Wallets</h3>
+        <button type="button" class="btn btn-ghost btn-icon close-modal-btn" data-close="transfer-modal" aria-label="Close modal"></button>
+      </div>
+      <form id="transfer-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="tr-from">From Account <span class="required">*</span></label>
+            <select id="tr-from" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tr-to">To Account <span class="required">*</span></label>
+            <select id="tr-to" class="form-control"></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="tr-amount">Transfer Amount <span class="required">*</span></label>
+            <input type="number" id="tr-amount" class="form-control tabular" min="100" step="100" placeholder="5000" required />
+            <div class="form-hint">Internal transfers move balances between your own accounts without distorting monthly spending.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary close-modal-btn" data-close="transfer-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Complete Transfer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Wallet Modal -->
+  <div class="modal-backdrop" id="wallet-modal" role="dialog" aria-modal="true" aria-labelledby="wallet-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="wallet-modal-title">Add New Wallet or Account</h3>
+        <button type="button" class="btn btn-ghost btn-icon close-modal-btn" data-close="wallet-modal" aria-label="Close modal"></button>
+      </div>
+      <form id="wallet-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="nw-name">Account Name <span class="required">*</span></label>
+            <input type="text" id="nw-name" class="form-control" placeholder="e.g., NayaPay Digital or UBL Savings" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="nw-type">Account Type</label>
+              <select id="nw-type" class="form-control">
+                <option value="Bank">Bank</option>
+                <option value="Savings">Savings</option>
+                <option value="Digital">Digital Wallet</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="nw-balance">Opening Balance <span class="required">*</span></label>
+              <input type="number" id="nw-balance" class="form-control tabular" min="0" value="10000" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary close-modal-btn" data-close="wallet-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Wallet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Category Modal -->
+  <div class="modal-backdrop" id="cat-modal" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="cat-modal-title">Add Custom Category</h3>
+        <button type="button" class="btn btn-ghost btn-icon close-modal-btn" data-close="cat-modal" aria-label="Close modal"></button>
+      </div>
+      <form id="cat-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="nc-name">Category Name <span class="required">*</span></label>
+            <input type="text" id="nc-name" class="form-control" placeholder="e.g., Family Gifts or Subscriptions" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="nc-type">Category Type</label>
+              <select id="nc-type" class="form-control">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="nc-budget">Monthly Budget Cap</label>
+              <input type="number" id="nc-budget" class="form-control tabular" min="0" value="5000" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary close-modal-btn" data-close="cat-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      CS.renderAppShell('wallets');
+
+      document.getElementById('open-transfer-btn').innerHTML = CS.ICONS.transfer + '<span>Transfer Funds</span>';
+      document.getElementById('open-wallet-btn').innerHTML = CS.ICONS.plusCircle + '<span>Add Wallet</span>';
+      document.querySelectorAll('.close-modal-btn[aria-label]').forEach(btn => {
+        btn.innerHTML = CS.ICONS.close;
+      });
+
+      const ACCENT_PALETTE = ['#14532D', '#2D6A6A', '#C2591A', '#6B5B3E', '#7C4A2D', '#3F5E3C'];
+
+      function renderWalletsPage() {
+        const state = CS.getState();
+        const total = CS.getTotalBalance(state);
+
+        document.getElementById('wallets-net-total').textContent = CS.formatMoney(total);
+        document.getElementById('wallets-count-badge').textContent = `${state.wallets.length} Active Accounts`;
+
+        // Breakdown bar & legend
+        const positiveTotal = state.wallets.reduce((s, w) => s + Math.max(0, Number(w.balance)), 0) || 1;
+        document.getElementById('wallet-share-bar').innerHTML = state.wallets.map((w, i) => {
+          const pct = Math.max(2, Math.round((Math.max(0, w.balance) / positiveTotal) * 100));
+          const col = w.accent || ACCENT_PALETTE[i % ACCENT_PALETTE.length];
+          return `<div style="width:${pct}%;background-color:${col};" title="${CS.escapeHtml(w.name)}: ${CS.formatMoney(w.balance)}"></div>`;
+        }).join('');
+
+        document.getElementById('wallet-type-legend').innerHTML = state.wallets.map((w, i) => {
+          const col = w.accent || ACCENT_PALETTE[i % ACCENT_PALETTE.length];
+          const share = total > 0 ? Math.round((Math.max(0, w.balance) / total) * 100) : 0;
+          return `
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.81rem;color:var(--text-secondary);">
+              <span style="width:9px;height:9px;border-radius:3px;background:${col};"></span>
+              <span>${CS.escapeHtml(w.name)}</span>
+              <strong class="tabular" style="color:var(--text-primary);">${share}%</strong>
+            </span>
+          `;
+        }).join('');
+
+        // Wallet cards
+        document.getElementById('wallets-grid').innerHTML = state.wallets.map((w, i) => {
+          const col = w.accent || ACCENT_PALETTE[i % ACCENT_PALETTE.length];
+          const txCount = state.transactions.filter(t => t.walletId === w.id).length;
+          return `
+            <article class="wallet-card" style="border-top-color:${col};">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                <div>
+                  <span class="badge badge-neutral" style="margin-bottom:8px;">${CS.escapeHtml(w.type)}</span>
+                  <h3 style="margin:0;font-size:1.05rem;">${CS.escapeHtml(w.name)}</h3>
+                  <div class="text-muted" style="font-size:0.8rem;margin-top:3px;">${txCount} linked transaction${txCount === 1 ? '' : 's'}</div>
+                </div>
+                <span class="kpi-icon" style="color:${col};">${CS.ICONS.wallet}</span>
+              </div>
+
+              <div>
+                <div class="eyebrow">Current Balance</div>
+                <div class="tabular" style="font-size:1.65rem;font-weight:700;margin-top:3px;color:${w.balance < 0 ? 'var(--danger)' : 'var(--text-primary)'};">
+                  ${CS.formatMoney(w.balance)}
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--border);">
+                <a href="add-expense.html" class="btn btn-secondary btn-sm">Log Entry</a>
+                <button type="button" class="btn btn-ghost btn-sm quick-transfer-btn" data-id="${w.id}">Transfer &rarr;</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.quick-transfer-btn').forEach(btn => {
+          btn.addEventListener('click', () => openTransferModal(btn.dataset.id));
+        });
+
+        // Categories Grid
+        document.getElementById('categories-grid').innerHTML = state.categories.map(c => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background-color:var(--bg-canvas);">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <span class="cat-dot-icon" style="width:34px;height:34px;color:${c.color};background-color:var(--bg-surface);">${CS.ICONS[c.icon] || CS.ICONS.list}</span>
+              <div style="min-width:0;">
+                <div style="font-size:0.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${CS.escapeHtml(c.name)}</div>
+                <div class="text-muted tabular" style="font-size:0.75rem;">
+                  ${c.type === 'expense' ? (c.budget > 0 ? 'Cap: ' + CS.formatMoney(c.budget) : 'Flexible expense') : 'Income category'}
+                </div>
+              </div>
+            </div>
+            <span class="badge ${c.type === 'income' ? 'badge-safe' : 'badge-neutral'}">${c.type === 'income' ? 'In' : 'Out'}</span>
+          </div>
+        `).join('');
+      }
+
+      function openTransferModal(defaultFromId) {
+        const state = CS.getState();
+        if (state.wallets.length < 2) {
+          CS.showToast('Add at least two wallets to transfer funds.');
+          return;
+        }
+        const opts = state.wallets.map(w => `<option value="${w.id}">${CS.escapeHtml(w.name)} (${CS.formatMoney(w.balance)})</option>`).join('');
+        const fromSel = document.getElementById('tr-from');
+        const toSel = document.getElementById('tr-to');
+        fromSel.innerHTML = opts;
+        toSel.innerHTML = opts;
+        if (defaultFromId) fromSel.value = defaultFromId;
+        const other = state.wallets.find(w => w.id !== fromSel.value);
+        if (other) toSel.value = other.id;
+
+        document.getElementById('tr-amount').value = '';
+        document.getElementById('transfer-modal').classList.add('open');
+        document.getElementById('tr-amount').focus();
+      }
+
+      document.getElementById('open-transfer-btn').addEventListener('click', () => openTransferModal());
+      document.getElementById('open-wallet-btn').addEventListener('click', () => {
+        document.getElementById('wallet-modal').classList.add('open');
+        document.getElementById('nw-name').focus();
+      });
+      document.getElementById('open-cat-btn').addEventListener('click', () => {
+        document.getElementById('cat-modal').classList.add('open');
+        document.getElementById('nc-name').focus();
+      });
+
+      document.querySelectorAll('.close-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.close).classList.remove('open');
+        });
+      });
+
+      document.getElementById('transfer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fromId = document.getElementById('tr-from').value;
+        const toId = document.getElementById('tr-to').value;
+        const amount = Math.round(Number(document.getElementById('tr-amount').value));
+
+        if (fromId === toId) {
+          CS.showToast('Source and destination wallets must be different.');
+          return;
+        }
+        if (!amount || amount <= 0) {
+          CS.showToast('Please enter a valid positive transfer amount.');
+          return;
+        }
+
+        const state = CS.getState();
+        const fromW = state.wallets.find(w => w.id === fromId);
+        const toW = state.wallets.find(w => w.id === toId);
+        if (!fromW || !toW) return;
+        if (amount > fromW.balance) {
+          CS.showToast(`Insufficient funds in ${fromW.name} (${CS.formatMoney(fromW.balance)} available).`);
+          return;
+        }
+
+        fromW.balance -= amount;
+        toW.balance += amount;
+        CS.saveState(state);
+        document.getElementById('transfer-modal').classList.remove('open');
+        renderWalletsPage();
+        CS.showToast(`Transferred ${CS.formatMoney(amount)} from ${fromW.name} to ${toW.name}.`, {
+          actionLabel: 'Undo',
+          onAction: () => {
+            const st = CS.getState();
+            const fw = st.wallets.find(w => w.id === fromId);
+            const tw = st.wallets.find(w => w.id === toId);
+            if (fw) fw.balance += amount;
+            if (tw) tw.balance -= amount;
+            CS.saveState(st);
+            renderWalletsPage();
+            CS.showToast('Transfer reversed.');
+          }
+        });
+      });
+
+      document.getElementById('wallet-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('nw-name').value.trim();
+        const type = document.getElementById('nw-type').value;
+        const balance = Math.max(0, Math.round(Number(document.getElementById('nw-balance').value) || 0));
+        if (name.length < 2) {
+          CS.showToast('Please enter a wallet name.');
+          return;
+        }
+        const st = CS.getState();
+        st.wallets.push({
+          id: 'w-' + Date.now(),
+          name,
+          type,
+          balance,
+          accent: ACCENT_PALETTE[st.wallets.length % ACCENT_PALETTE.length]
+        });
+        CS.saveState(st);
+        e.target.reset();
+        document.getElementById('wallet-modal').classList.remove('open');
+        renderWalletsPage();
+        CS.showToast(`Added "${name}" (${CS.formatMoney(balance)}).`);
+      });
+
+      document.getElementById('cat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('nc-name').value.trim();
+        const type = document.getElementById('nc-type').value;
+        const budget = type === 'expense' ? Math.max(0, Math.round(Number(document.getElementById('nc-budget').value) || 0)) : 0;
+        if (name.length < 2) {
+          CS.showToast('Please enter a category name.');
+          return;
+        }
+        const st = CS.getState();
+        st.categories.push({
+          id: 'cat-' + Date.now(),
+          name,
+          type,
+          icon: type === 'income' ? 'bonus' : 'shopping',
+          color: ACCENT_PALETTE[st.categories.length % ACCENT_PALETTE.length],
+          budget
+        });
+        CS.saveState(st);
+        e.target.reset();
+        document.getElementById('cat-modal').classList.remove('open');
+        renderWalletsPage();
+        CS.showToast(`Added custom ${type} category "${name}".`);
+      });
+
+      renderWalletsPage();
+    })();
+  </script>
+</body>
+</html>

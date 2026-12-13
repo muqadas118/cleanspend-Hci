@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#login-form" class="skip-link">Skip to sign in form</a>
+
+  <div class="auth-shell">
+    <!-- Left Editorial Forest Panel -->
+    <aside class="auth-aside" aria-label="ClearSpend overview">
+      <a href="index.html" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;">
+        <span class="brand-mark" style="background-color:rgba(255,255,255,0.16);" id="aside-logo"></span>
+        <span class="brand-name" style="color:#FFFFFF;">ClearSpend</span>
+      </a>
+
+      <div>
+        <div class="eyebrow" style="color:rgba(244,247,244,0.72);margin-bottom:14px;">Calm Personal Finance</div>
+        <h1 class="auth-aside-quote">
+          A clear budget turns financial stress into quiet confidence.
+        </h1>
+        <p class="auth-aside-sub">
+          Review your monthly spending pace, reconcile multiple wallets, and stay ahead of recurring bills in one structured ledger.
+        </p>
+
+        <div class="auth-stat-list">
+          <div class="auth-stat">
+            <strong class="tabular" id="aside-balance">PKR 289,500</strong>
+            <span>Tracked across 4 wallets</span>
+          </div>
+          <div class="auth-stat">
+            <strong class="tabular">80% Alerts</strong>
+            <span>Early budget warnings</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:0.82rem;color:rgba(244,247,244,0.7);">
+        &larr; <a href="index.html" style="color:#FFFFFF;text-decoration:underline;">Back to Welcome Page</a>
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="auth-main">
+      <div class="auth-card">
+        <div style="margin-bottom:24px;">
+          <div class="eyebrow" style="margin-bottom:6px;">Welcome Back</div>
+          <h2 class="font-display" style="margin:0 0 6px;font-size:1.7rem;font-weight:600;">Sign in to your ledger</h2>
+          <p class="text-secondary" style="margin:0;font-size:0.9rem;">Enter your account details or use the instant demo workspace.</p>
+        </div>
+
+        <div id="auth-error-banner" role="alert" style="display:none;padding:12px 14px;border-radius:var(--radius-sm);background-color:var(--danger-soft);border:1px solid var(--danger-border);color:var(--danger);font-size:0.84rem;font-weight:600;margin-bottom:16px;"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group" id="group-email">
+            <label class="form-label" for="email">
+              <span>Email address <span class="required">*</span></span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            />
+            <div class="form-error" id="err-email" role="alert">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group" id="group-password">
+            <label class="form-label" for="password">
+              <span>Password <span class="required">*</span></span>
+              <a href="#" id="forgot-link" style="font-size:0.8rem;font-weight:500;">Forgot password?</a>
+            </label>
+            <div class="input-prefix-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                style="padding-left:13px;padding-right:42px;"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="input-suffix-btn" id="toggle-pw" aria-label="Show password"></button>
+            </div>
+            <div class="form-error" id="err-password" role="alert">Password must be at least 6 characters.</div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.86rem;color:var(--text-secondary);cursor:pointer;">
+              <input type="checkbox" id="remember-me" checked style="accent-color:var(--primary);width:16px;height:16px;" />
+              <span>Keep me signed in on this device</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-bottom:12px;">
+            Sign In to Dashboard
+          </button>
+
+          <button type="button" id="demo-signin-btn" class="btn btn-secondary" style="width:100%;">
+            Continue with Pre-Loaded Demo Account
+          </button>
+        </form>
+
+        <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border);text-align:center;font-size:0.88rem;color:var(--text-secondary);">
+          New to ClearSpend?
+          <a href="signup.html" style="font-weight:600;">Create an account &amp; budget &rarr;</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      const state = CS.getState();
+
+      document.getElementById('aside-logo').innerHTML = CS.ICONS.logo;
+      document.getElementById('aside-balance').textContent = CS.formatMoney(CS.getTotalBalance(state));
+      document.getElementById('toggle-pw').innerHTML = CS.ICONS.eye;
+
+      const emailInput = document.getElementById('email');
+      const pwInput = document.getElementById('password');
+      emailInput.value = state.user.email || 'ayesha.khan@clearspend.pk';
+
+      // Show / Hide password for Error Prevention
+      document.getElementById('toggle-pw').addEventListener('click', function () {
+        const isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      function validateField(groupEl, condition) {
+        if (!condition) {
+          groupEl.classList.add('has-error');
+          return false;
+        }
+        groupEl.classList.remove('has-error');
+        return true;
+      }
+
+      const authErrEl = document.getElementById('auth-error-banner');
+      function clearAuthBanner() {
+        authErrEl.style.display = 'none';
+        authErrEl.textContent = '';
+      }
+
+      emailInput.addEventListener('input', () => {
+        clearAuthBanner();
+        if (document.getElementById('group-email').classList.contains('has-error')) {
+          validateField(document.getElementById('group-email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
+        }
+      });
+
+      pwInput.addEventListener('input', () => {
+        clearAuthBanner();
+        if (document.getElementById('group-password').classList.contains('has-error')) {
+          validateField(document.getElementById('group-password'), pwInput.value.trim().length >= 6);
+        }
+      });
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearAuthBanner();
+        const emailOk = validateField(
+          document.getElementById('group-email'),
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())
+        );
+        const pwOk = validateField(
+          document.getElementById('group-password'),
+          pwInput.value.trim().length >= 6
+        );
+
+        if (!emailOk || !pwOk) {
+          CS.showToast('Please correct the highlighted fields to sign in.');
+          return;
+        }
+
+        const result = CS.authenticate(emailInput.value.trim(), pwInput.value);
+        if (!result.ok) {
+          authErrEl.textContent = result.error;
+          authErrEl.style.display = 'block';
+          CS.showToast('Sign in failed: check your email and password.');
+          return;
+        }
+
+        CS.queueFlashToast('Signed in as ' + result.account.name + '.');
+        window.location.href = 'dashboard.html';
+      });
+
+      document.getElementById('demo-signin-btn').addEventListener('click', function () {
+        const current = CS.getState();
+        current.user.loggedIn = true;
+        CS.saveState(current);
+        CS.queueFlashToast('Welcome back, ' + current.user.name + '!');
+        window.location.href = 'dashboard.html';
+      });
+
+      document.getElementById('forgot-link').addEventListener('click', function (e) {
+        e.preventDefault();
+        CS.showToast('Demo login: ayesha.khan@clearspend.pk / clearspend123 (or click Demo Account).', { duration: 6000 });
+      });
+    })();
+  </script>
+</body>
+</html>

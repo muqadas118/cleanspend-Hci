@@ -1,0 +1,12 @@
+# Dependencies & local caches
+mobile-app/node_modules/
+mobile-app/.expo/
+mobile-app/dist/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Local submission ZIPs & intermediate report drafts
+submission/
+report/screenshots/
+*.log

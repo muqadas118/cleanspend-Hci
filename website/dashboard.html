@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview Dashboard — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to dashboard content</a>
+
+  <div class="app-shell">
+    <div id="app-sidebar-mount"></div>
+
+    <main id="main-content" class="main-content">
+      <!-- Editorial Header -->
+      <header class="page-header">
+        <div>
+          <div class="eyebrow" id="dash-month-badge">CURRENT MONTH LEDGER</div>
+          <h1 class="page-title" id="dash-greeting">Good day, Ayesha</h1>
+          <p class="page-desc">Your spending pace, wallet balances, and budget warnings at a glance.</p>
+        </div>
+
+        <div class="header-actions">
+          <a href="transactions.html" class="btn btn-secondary" id="hdr-ledger-btn">Full Ledger</a>
+          <a href="add-expense.html" class="btn btn-primary" id="hdr-add-btn">+ Log Transaction</a>
+        </div>
+      </header>
+
+      <!-- Live Smart Budget Alert Banner (Visibility of System Status) -->
+      <div id="budget-alert-slot"></div>
+
+      <!-- 4-Card KPI Strip -->
+      <section class="kpi-grid" aria-label="Monthly financial summary">
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Net Balance</span>
+            <span class="kpi-icon" id="kpi-ico-1"></span>
+          </div>
+          <div class="kpi-value tabular" id="kpi-balance">PKR 0</div>
+          <div class="kpi-foot" id="kpi-balance-sub">Across 4 active wallets</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Spent This Month</span>
+            <span class="kpi-icon" style="color:var(--accent);" id="kpi-ico-2"></span>
+          </div>
+          <div class="kpi-value tabular" id="kpi-spent">PKR 0</div>
+          <div class="kpi-foot" id="kpi-spent-sub">0% of monthly budget</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Monthly Income</span>
+            <span class="kpi-icon" id="kpi-ico-3"></span>
+          </div>
+          <div class="kpi-value tabular" id="kpi-income">PKR 0</div>
+          <div class="kpi-foot" id="kpi-income-sub">Savings rate: 0%</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Budget Remaining</span>
+            <span class="kpi-icon" id="kpi-ico-4"></span>
+          </div>
+          <div class="kpi-value tabular" id="kpi-remaining">PKR 0</div>
+          <div class="kpi-foot" id="kpi-remaining-sub">Monthly cap: PKR 95,000</div>
+        </article>
+      </section>
+
+      <!-- Main 2-Column Workspace -->
+      <div class="workspace-grid">
+        <!-- Left Primary Column -->
+        <div class="stack-col">
+          <!-- Monthly Budget Pace -->
+          <section class="card" aria-labelledby="budget-pace-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="budget-pace-title">Monthly Budget Pace</h2>
+                <p class="card-subtitle">Track overall spend and your highest-activity categories</p>
+              </div>
+              <a href="budget.html" class="btn btn-secondary btn-sm">Adjust Limits &rarr;</a>
+            </div>
+
+            <div style="padding:14px 16px;background-color:var(--bg-canvas);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+                <span style="font-size:0.86rem;font-weight:600;">Overall Monthly Spending</span>
+                <span class="tabular" style="font-size:0.88rem;font-weight:700;" id="overall-pace-label">PKR 0 / PKR 95,000</span>
+              </div>
+              <div class="progress-track lg">
+                <div class="progress-fill" id="overall-pace-bar" style="width:0%;"></div>
+              </div>
+            </div>
+
+            <div id="top-category-budgets" style="display:flex;flex-direction:column;gap:14px;"></div>
+          </section>
+
+          <!-- Recent Transactions Ledger -->
+          <section class="card" aria-labelledby="recent-tx-title">
+            <div class="card-header" style="flex-wrap:wrap;">
+              <div>
+                <h2 class="card-title" id="recent-tx-title">Recent Transactions</h2>
+                <p class="card-subtitle">Click any entry to inspect or jump to edit</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="segmented" role="group" aria-label="Filter recent transactions" style="padding:3px;">
+                  <button type="button" class="segmented-btn active recent-filter-btn" data-recent="all" style="padding:5px 11px;font-size:0.78rem;">All</button>
+                  <button type="button" class="segmented-btn recent-filter-btn" data-recent="expense" style="padding:5px 11px;font-size:0.78rem;">Expenses</button>
+                  <button type="button" class="segmented-btn recent-filter-btn" data-recent="income" style="padding:5px 11px;font-size:0.78rem;">Income</button>
+                </div>
+                <a href="transactions.html" class="btn btn-ghost btn-sm">View All &rarr;</a>
+              </div>
+            </div>
+
+            <div class="ledger-list" id="dashboard-recent-list"></div>
+          </section>
+        </div>
+
+        <!-- Right Focused Rail -->
+        <div class="stack-col">
+          <!-- Quick Expense Entry (Fitts's Law Shortcut) -->
+          <section class="card" aria-labelledby="quick-log-title">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <h2 class="card-title" id="quick-log-title">Quick Log Expense</h2>
+                <p class="card-subtitle">Record a daily purchase in seconds</p>
+              </div>
+            </div>
+
+            <form id="quick-expense-form" novalidate>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label class="form-label" for="qe-title">Description</label>
+                <input type="text" id="qe-title" class="form-control" placeholder="e.g., Chai &amp; snacks" required />
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="qe-amount">Amount</label>
+                  <input type="number" id="qe-amount" class="form-control tabular" placeholder="1200" min="1" required />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="qe-category">Category</label>
+                  <select id="qe-category" class="form-control"></select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label class="form-label" for="qe-wallet">Paid From</label>
+                <select id="qe-wallet" class="form-control"></select>
+              </div>
+
+              <div style="display:flex;gap:8px;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">Save Expense</button>
+                <a href="add-expense.html" class="btn btn-secondary" title="Open full form with live impact preview">Full Form</a>
+              </div>
+            </form>
+          </section>
+
+          <!-- Spending Mix Pure SVG Donut -->
+          <section class="card" aria-labelledby="mix-title">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <h2 class="card-title" id="mix-title">Spending Mix</h2>
+                <p class="card-subtitle">Top categories this month</p>
+              </div>
+              <a href="analytics.html" class="btn btn-ghost btn-sm">Reports</a>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;">
+              <div id="dash-donut-slot"></div>
+              <div id="dash-donut-legend" style="flex:1;min-width:130px;display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </section>
+
+          <!-- Upcoming Bills Preview -->
+          <section class="card" aria-labelledby="bills-preview-title">
+            <div class="card-header" style="margin-bottom:12px;">
+              <div>
+                <h2 class="card-title" id="bills-preview-title">Upcoming Bills</h2>
+                <p class="card-subtitle">Due later this month</p>
+              </div>
+              <a href="bills.html" class="btn btn-ghost btn-sm">Manage</a>
+            </div>
+            <div id="dash-bills-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick Transaction Detail Preview Modal -->
+  <div class="modal-backdrop" id="tx-detail-modal" role="dialog" aria-modal="true" aria-labelledby="tx-detail-heading">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="tx-detail-heading">Transaction Details</h3>
+        <button type="button" class="btn btn-ghost btn-icon" id="close-detail-modal" aria-label="Close transaction details"></button>
+      </div>
+      <div class="modal-body" id="tx-detail-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="dismiss-detail-btn">Close</button>
+        <a href="transactions.html" class="btn btn-primary" id="detail-edit-link">Edit in Ledger &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      let recentTypeFilter = 'all';
+
+      function getDaysLeftInMonth() {
+        const now = new Date();
+        const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        return Math.max(1, lastDay - now.getDate() + 1);
+      }
+
+      function getTimeGreeting() {
+        const h = new Date().getHours();
+        if (h < 12) return 'Good morning';
+        if (h < 17) return 'Good afternoon';
+        return 'Good evening';
+      }
+
+      function renderDashboard() {
+        CS.renderAppShell('dashboard');
+        const state = CS.getState();
+        const mk = CS.currentMonthKey();
+        const summary = CS.getMonthSummary(state, mk);
+        const totalBal = CS.getTotalBalance(state);
+        const warnings = CS.getBudgetWarnings(state, mk);
+
+        // Header
+        const firstName = (state.user.name || 'User').split(' ')[0];
+        document.getElementById('dash-month-badge').textContent = CS.formatMonthLabel(mk).toUpperCase() + ' LEDGER';
+        document.getElementById('dash-greeting').textContent = `${getTimeGreeting()}, ${firstName}`;
+        document.getElementById('hdr-add-btn').innerHTML = CS.ICONS.plusCircle + '<span>Log Transaction</span>';
+
+        // KPI Icons
+        document.getElementById('kpi-ico-1').innerHTML = CS.ICONS.wallet;
+        document.getElementById('kpi-ico-2').innerHTML = CS.ICONS.arrowUpRight;
+        document.getElementById('kpi-ico-3').innerHTML = CS.ICONS.arrowDownLeft;
+        document.getElementById('kpi-ico-4').innerHTML = CS.ICONS.target;
+
+        // KPI Values
+        document.getElementById('kpi-balance').textContent = CS.formatMoney(totalBal);
+        document.getElementById('kpi-balance-sub').textContent = `Across ${state.wallets.length} active wallets`;
+
+        document.getElementById('kpi-spent').textContent = CS.formatMoney(summary.expense);
+        document.getElementById('kpi-spent-sub').innerHTML = `<span class="badge ${summary.budgetPct >= 100 ? 'badge-danger' : summary.budgetPct >= state.user.alertThreshold ? 'badge-warn' : 'badge-safe'} tabular">${summary.budgetPct}% of budget</span>`;
+
+        document.getElementById('kpi-income').textContent = CS.formatMoney(summary.income);
+        document.getElementById('kpi-income-sub').textContent = `Net savings rate: ${summary.savingsRate}%`;
+
+        const remEl = document.getElementById('kpi-remaining');
+        remEl.textContent = CS.formatMoney(summary.remaining);
+        remEl.style.color = summary.remaining < 0 ? 'var(--danger)' : 'var(--primary)';
+        const daysLeft = getDaysLeftInMonth();
+        const dailySafe = Math.max(0, Math.floor(summary.remaining / daysLeft));
+        document.getElementById('kpi-remaining-sub').innerHTML = summary.remaining >= 0
+          ? `<span class="badge badge-safe tabular">Safe: ${CS.formatMoney(dailySafe)} / day</span>`
+          : `<span class="badge badge-danger tabular">Over cap (${daysLeft}d left)</span>`;
+
+        // Smart Budget Alert Banner
+        const alertSlot = document.getElementById('budget-alert-slot');
+        if (warnings.length > 0) {
+          const top = warnings[0];
+          const isOver = top.exceeded;
+          alertSlot.innerHTML = `
+            <div class="alert-banner ${isOver ? 'danger' : ''}" role="alert">
+              <div class="alert-banner-left">
+                <span class="alert-banner-icon">${CS.ICONS.alert}</span>
+                <div>
+                  <strong>${isOver ? 'Budget Limit Exceeded' : 'Approaching Monthly Category Limit'}: ${CS.escapeHtml(top.category.name)} (${top.pct}%)</strong>
+                  <p>You have spent <span class="tabular" style="font-weight:600;">${CS.formatMoney(top.spent)}</span> out of your <span class="tabular" style="font-weight:600;">${CS.formatMoney(top.budget)}</span> limit${warnings.length > 1 ? ` — plus ${warnings.length - 1} more category warning(s).` : '.'}</p>
+                </div>
+              </div>
+              <a href="budget.html" class="btn btn-secondary btn-sm">Review Budget</a>
+            </div>
+          `;
+        } else {
+          alertSlot.innerHTML = '';
+        }
+
+        // Overall Budget Bar
+        document.getElementById('overall-pace-label').textContent = `${CS.formatMoney(summary.expense)} / ${CS.formatMoney(summary.budget)}`;
+        const overallBar = document.getElementById('overall-pace-bar');
+        overallBar.style.width = Math.min(summary.budgetPct, 100) + '%';
+        overallBar.className = 'progress-fill ' + (summary.budgetPct >= 100 ? 'danger' : summary.budgetPct >= state.user.alertThreshold ? 'warn' : '');
+
+        // Top 4 Category Budget Bars
+        const expCats = state.categories
+          .filter(c => c.type === 'expense' && c.budget > 0)
+          .map(c => {
+            const spent = CS.getCategorySpending(state, c.id, mk);
+            const pct = Math.round((spent / c.budget) * 100);
+            return { ...c, spent, pct };
+          })
+          .sort((a, b) => b.pct - a.pct)
+          .slice(0, 4);
+
+        document.getElementById('top-category-budgets').innerHTML = expCats.map(c => {
+          const statusClass = c.pct >= 100 ? 'danger' : c.pct >= state.user.alertThreshold ? 'warn' : '';
+          const badgeClass = c.pct >= 100 ? 'badge-danger' : c.pct >= state.user.alertThreshold ? 'badge-warn' : 'badge-neutral';
+          return `
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  <span style="width:10px;height:10px;border-radius:50%;background-color:${c.color};flex-shrink:0;"></span>
+                  <span style="font-size:0.88rem;font-weight:600;">${CS.escapeHtml(c.name)}</span>
+                  <span class="badge ${badgeClass} tabular">${c.pct}%</span>
+                </div>
+                <span class="tabular text-secondary" style="font-size:0.83rem;white-space:nowrap;">
+                  <strong style="color:var(--text-primary);">${CS.formatMoney(c.spent)}</strong> / ${CS.formatMoney(c.budget)}
+                </span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${statusClass}" style="width:${Math.min(c.pct, 100)}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Recent Transactions (top 6, respects All / Expenses / Income filter)
+        const recent = [...state.transactions]
+          .filter(tx => recentTypeFilter === 'all' || tx.type === recentTypeFilter)
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 6);
+
+        const recentContainer = document.getElementById('dashboard-recent-list');
+        recentContainer.innerHTML = recent.length === 0
+          ? `<div class="text-muted" style="padding:18px 8px;font-size:0.86rem;">No ${recentTypeFilter} transactions recorded yet.</div>`
+          : recent.map(tx => {
+          const cat = CS.getCategory(state, tx.categoryId);
+          const wallet = CS.getWallet(state, tx.walletId);
+          const sign = tx.type === 'income' ? '+' : '-';
+          return `
+            <div class="ledger-row ledger-row-clickable" data-tx-id="${tx.id}" role="button" tabindex="0" aria-label="Inspect ${CS.escapeHtml(tx.title)}">
+              <div class="ledger-left">
+                <span class="cat-dot-icon" style="color:${cat.color};">${CS.ICONS[cat.icon] || CS.ICONS.list}</span>
+                <div style="min-width:0;">
+                  <div class="ledger-title">${CS.escapeHtml(tx.title)}</div>
+                  <div class="ledger-sub">
+                    <span>${CS.escapeHtml(cat.name)}</span>
+                    <span>&middot;</span>
+                    <span>${CS.escapeHtml(wallet.name)}</span>
+                    <span>&middot;</span>
+                    <span>${CS.formatDateShort(tx.date)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ledger-amount tabular ${tx.type}">${sign}${CS.formatMoney(tx.amount)}</div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.recent-filter-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.recent === recentTypeFilter);
+        });
+
+        document.querySelectorAll('#dashboard-recent-list .ledger-row-clickable').forEach(row => {
+          const openHandler = () => openTransactionDetail(row.dataset.txId);
+          row.addEventListener('click', openHandler);
+          row.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openHandler();
+            }
+          });
+        });
+
+        // Quick Add Selects
+        const qeCat = document.getElementById('qe-category');
+        const qeWal = document.getElementById('qe-wallet');
+        qeCat.innerHTML = state.categories
+          .filter(c => c.type === 'expense')
+          .map(c => `<option value="${c.id}">${CS.escapeHtml(c.name)}</option>`)
+          .join('');
+        qeWal.innerHTML = state.wallets
+          .map(w => `<option value="${w.id}">${CS.escapeHtml(w.name)} (${CS.formatMoney(w.balance)})</option>`)
+          .join('');
+
+        // Spending Mix Donut
+        const mixData = state.categories
+          .filter(c => c.type === 'expense')
+          .map(c => ({ label: c.name, color: c.color, value: CS.getCategorySpending(state, c.id, mk) }))
+          .filter(d => d.value > 0)
+          .sort((a, b) => b.value - a.value);
+
+        document.getElementById('dash-donut-slot').innerHTML = CS.renderDonutSVG(
+          mixData,
+          'Total Spent',
+          CS.formatMoney(summary.expense)
+        );
+
+        document.getElementById('dash-donut-legend').innerHTML = mixData.slice(0, 5).map(seg => {
+          const share = summary.expense > 0 ? Math.round((seg.value / summary.expense) * 100) : 0;
+          return `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.81rem;">
+              <span style="display:flex;align-items:center;gap:7px;color:var(--text-secondary);min-width:0;">
+                <span style="width:9px;height:9px;border-radius:3px;background:${seg.color};flex-shrink:0;"></span>
+                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${CS.escapeHtml(seg.label)}</span>
+              </span>
+              <span class="tabular" style="font-weight:600;color:var(--text-primary);">${share}%</span>
+            </div>
+          `;
+        }).join('');
+
+        // Upcoming Bills
+        const unpaid = state.bills.filter(b => b.paidMonth !== mk).sort((a, b) => a.dueDay - b.dueDay);
+        const billsEl = document.getElementById('dash-bills-list');
+        if (unpaid.length === 0) {
+          billsEl.innerHTML = `<div class="text-muted" style="font-size:0.86rem;padding:8px 0;">All recurring bills for this month are paid.</div>`;
+        } else {
+          billsEl.innerHTML = unpaid.slice(0, 3).map(b => `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background-color:var(--bg-canvas);">
+              <div>
+                <div style="font-size:0.87rem;font-weight:600;">${CS.escapeHtml(b.name)}</div>
+                <div class="text-muted" style="font-size:0.76rem;">Due on day ${b.dueDay} of month</div>
+              </div>
+              <div class="tabular" style="font-weight:700;font-size:0.88rem;">${CS.formatMoney(b.amount)}</div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Quick Log Expense Handler
+      document.getElementById('quick-expense-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = document.getElementById('qe-title').value.trim();
+        const amount = Number(document.getElementById('qe-amount').value);
+        const categoryId = document.getElementById('qe-category').value;
+        const walletId = document.getElementById('qe-wallet').value;
+
+        if (!title || !amount || amount <= 0) {
+          CS.showToast('Please enter a description and a valid amount above 0.');
+          return;
+        }
+
+        const tx = CS.addTransaction({ type: 'expense', title, amount, categoryId, walletId });
+        this.reset();
+        const detailModal = document.getElementById('tx-detail-modal');
+      document.getElementById('close-detail-modal').innerHTML = CS.ICONS.close;
+
+      function openTransactionDetail(txId) {
+        const state = CS.getState();
+        const tx = state.transactions.find(t => t.id === txId);
+        if (!tx) return;
+        const cat = CS.getCategory(state, tx.categoryId);
+        const wallet = CS.getWallet(state, tx.walletId);
+        const sign = tx.type === 'income' ? '+' : '-';
+
+        document.getElementById('tx-detail-body').innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="cat-dot-icon" style="width:44px;height:44px;color:${cat.color};">${CS.ICONS[cat.icon] || CS.ICONS.list}</span>
+              <div>
+                <span class="badge ${tx.type === 'income' ? 'badge-safe' : 'badge-warn'}">${tx.type === 'income' ? 'Income' : 'Expense'}</span>
+                <div style="font-weight:700;font-size:1.05rem;margin-top:4px;">${CS.escapeHtml(tx.title)}</div>
+              </div>
+            </div>
+            <div class="tabular" style="font-size:1.35rem;font-weight:700;color:${tx.type === 'income' ? 'var(--primary)' : 'var(--text-primary)'};">
+              ${sign}${CS.formatMoney(tx.amount)}
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-cell">
+              <div class="detail-cell-label">Category</div>
+              <div class="detail-cell-val">${CS.escapeHtml(cat.name)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Wallet / Account</div>
+              <div class="detail-cell-val">${CS.escapeHtml(wallet.name)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Date Recorded</div>
+              <div class="detail-cell-val tabular">${CS.formatDateShort(tx.date)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Entry Reference</div>
+              <div class="detail-cell-val mono" style="font-size:0.82rem;">${CS.escapeHtml(tx.id)}</div>
+            </div>
+          </div>
+
+          ${tx.note ? `
+            <div class="detail-cell" style="margin-top:12px;">
+              <div class="detail-cell-label">Notes</div>
+              <div class="detail-cell-val" style="font-weight:400;color:var(--text-secondary);">${CS.escapeHtml(tx.note)}</div>
+            </div>
+          ` : ''}
+        `;
+
+        document.getElementById('detail-edit-link').href = `transactions.html?edit=${encodeURIComponent(tx.id)}`;
+        detailModal.classList.add('open');
+      }
+
+      document.getElementById('close-detail-modal').addEventListener('click', () => detailModal.classList.remove('open'));
+      document.getElementById('dismiss-detail-btn').addEventListener('click', () => detailModal.classList.remove('open'));
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) detailModal.classList.remove('open');
+      });
+
+      document.querySelectorAll('.recent-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          recentTypeFilter = btn.dataset.recent;
+          renderDashboard();
+        });
+      });
+
+      renderDashboard();
+        CS.showToast(`Logged ${CS.formatMoney(tx.amount)} for "${tx.title}".`, {
+          actionLabel: 'Undo',
+          onAction: () => {
+            CS.deleteTransaction(tx.id);
+            const detailModal = document.getElementById('tx-detail-modal');
+      document.getElementById('close-detail-modal').innerHTML = CS.ICONS.close;
+
+      function openTransactionDetail(txId) {
+        const state = CS.getState();
+        const tx = state.transactions.find(t => t.id === txId);
+        if (!tx) return;
+        const cat = CS.getCategory(state, tx.categoryId);
+        const wallet = CS.getWallet(state, tx.walletId);
+        const sign = tx.type === 'income' ? '+' : '-';
+
+        document.getElementById('tx-detail-body').innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="cat-dot-icon" style="width:44px;height:44px;color:${cat.color};">${CS.ICONS[cat.icon] || CS.ICONS.list}</span>
+              <div>
+                <span class="badge ${tx.type === 'income' ? 'badge-safe' : 'badge-warn'}">${tx.type === 'income' ? 'Income' : 'Expense'}</span>
+                <div style="font-weight:700;font-size:1.05rem;margin-top:4px;">${CS.escapeHtml(tx.title)}</div>
+              </div>
+            </div>
+            <div class="tabular" style="font-size:1.35rem;font-weight:700;color:${tx.type === 'income' ? 'var(--primary)' : 'var(--text-primary)'};">
+              ${sign}${CS.formatMoney(tx.amount)}
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-cell">
+              <div class="detail-cell-label">Category</div>
+              <div class="detail-cell-val">${CS.escapeHtml(cat.name)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Wallet / Account</div>
+              <div class="detail-cell-val">${CS.escapeHtml(wallet.name)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Date Recorded</div>
+              <div class="detail-cell-val tabular">${CS.formatDateShort(tx.date)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Entry Reference</div>
+              <div class="detail-cell-val mono" style="font-size:0.82rem;">${CS.escapeHtml(tx.id)}</div>
+            </div>
+          </div>
+
+          ${tx.note ? `
+            <div class="detail-cell" style="margin-top:12px;">
+              <div class="detail-cell-label">Notes</div>
+              <div class="detail-cell-val" style="font-weight:400;color:var(--text-secondary);">${CS.escapeHtml(tx.note)}</div>
+            </div>
+          ` : ''}
+        `;
+
+        document.getElementById('detail-edit-link').href = `transactions.html?edit=${encodeURIComponent(tx.id)}`;
+        detailModal.classList.add('open');
+      }
+
+      document.getElementById('close-detail-modal').addEventListener('click', () => detailModal.classList.remove('open'));
+      document.getElementById('dismiss-detail-btn').addEventListener('click', () => detailModal.classList.remove('open'));
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) detailModal.classList.remove('open');
+      });
+
+      document.querySelectorAll('.recent-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          recentTypeFilter = btn.dataset.recent;
+          renderDashboard();
+        });
+      });
+
+      renderDashboard();
+            CS.showToast('Quick entry undone.');
+          }
+        });
+      });
+
+      const detailModal = document.getElementById('tx-detail-modal');
+      document.getElementById('close-detail-modal').innerHTML = CS.ICONS.close;
+
+      function openTransactionDetail(txId) {
+        const state = CS.getState();
+        const tx = state.transactions.find(t => t.id === txId);
+        if (!tx) return;
+        const cat = CS.getCategory(state, tx.categoryId);
+        const wallet = CS.getWallet(state, tx.walletId);
+        const sign = tx.type === 'income' ? '+' : '-';
+
+        document.getElementById('tx-detail-body').innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="cat-dot-icon" style="width:44px;height:44px;color:${cat.color};">${CS.ICONS[cat.icon] || CS.ICONS.list}</span>
+              <div>
+                <span class="badge ${tx.type === 'income' ? 'badge-safe' : 'badge-warn'}">${tx.type === 'income' ? 'Income' : 'Expense'}</span>
+                <div style="font-weight:700;font-size:1.05rem;margin-top:4px;">${CS.escapeHtml(tx.title)}</div>
+              </div>
+            </div>
+            <div class="tabular" style="font-size:1.35rem;font-weight:700;color:${tx.type === 'income' ? 'var(--primary)' : 'var(--text-primary)'};">
+              ${sign}${CS.formatMoney(tx.amount)}
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-cell">
+              <div class="detail-cell-label">Category</div>
+              <div class="detail-cell-val">${CS.escapeHtml(cat.name)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Wallet / Account</div>
+              <div class="detail-cell-val">${CS.escapeHtml(wallet.name)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Date Recorded</div>
+              <div class="detail-cell-val tabular">${CS.formatDateShort(tx.date)}</div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-cell-label">Entry Reference</div>
+              <div class="detail-cell-val mono" style="font-size:0.82rem;">${CS.escapeHtml(tx.id)}</div>
+            </div>
+          </div>
+
+          ${tx.note ? `
+            <div class="detail-cell" style="margin-top:12px;">
+              <div class="detail-cell-label">Notes</div>
+              <div class="detail-cell-val" style="font-weight:400;color:var(--text-secondary);">${CS.escapeHtml(tx.note)}</div>
+            </div>
+          ` : ''}
+        `;
+
+        document.getElementById('detail-edit-link').href = `transactions.html?edit=${encodeURIComponent(tx.id)}`;
+        detailModal.classList.add('open');
+      }
+
+      document.getElementById('close-detail-modal').addEventListener('click', () => detailModal.classList.remove('open'));
+      document.getElementById('dismiss-detail-btn').addEventListener('click', () => detailModal.classList.remove('open'));
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) detailModal.classList.remove('open');
+      });
+
+      document.querySelectorAll('.recent-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          recentTypeFilter = btn.dataset.recent;
+          renderDashboard();
+        });
+      });
+
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>

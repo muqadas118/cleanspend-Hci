@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Budget Planner — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to budget planner</a>
+
+  <div class="app-shell">
+    <div id="app-sidebar-mount"></div>
+
+    <main id="main-content" class="main-content">
+      <header class="page-header">
+        <div>
+          <div class="eyebrow" id="budget-month-eyebrow">MONTHLY BUDGET PLANNER</div>
+          <h1 class="page-title">Monthly Budget Planner</h1>
+          <p class="page-desc">Set your overall spending ceiling and fine-tune category limits with instant overspend alerts.</p>
+        </div>
+        <div class="header-actions">
+          <a href="add-expense.html" class="btn btn-secondary">+ Log Expense</a>
+          <button type="button" class="btn btn-primary" id="save-all-budgets-btn">Save Budget Plan</button>
+        </div>
+      </header>
+
+      <!-- Overall Budget Summary Strip -->
+      <section class="kpi-grid" aria-label="Overall budget metrics">
+        <article class="kpi-card">
+          <div class="kpi-label">Monthly Spending Cap</div>
+          <div class="kpi-value tabular" id="kpi-cap">PKR 0</div>
+          <div class="kpi-foot" id="kpi-cap-sub">Editable cap below</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Spent So Far</div>
+          <div class="kpi-value tabular" id="kpi-spent">PKR 0</div>
+          <div class="kpi-foot" id="kpi-spent-pct">0% of cap</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Allocated to Categories</div>
+          <div class="kpi-value tabular" id="kpi-allocated">PKR 0</div>
+          <div class="kpi-foot" id="kpi-alloc-note">Across 8 expense categories</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Safe Remaining Buffer</div>
+          <div class="kpi-value tabular" id="kpi-remaining">PKR 0</div>
+          <div class="kpi-foot" id="kpi-rem-note">Before reaching monthly cap</div>
+        </article>
+      </section>
+
+      <!-- Allocation Mismatch Warning Slot -->
+      <div id="alloc-warning-slot"></div>
+
+      <div class="workspace-grid">
+        <!-- Left: Overall Cap + Per-Category Editors -->
+        <div class="stack-col">
+          <!-- Overall Cap Editor -->
+          <section class="card" aria-labelledby="cap-editor-title">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <h2 class="card-title" id="cap-editor-title">Overall Monthly Spending Cap</h2>
+                <p class="card-subtitle">Controls your dashboard progress bar and remaining monthly allowance</p>
+              </div>
+              <span class="badge badge-safe tabular" id="overall-status-pill">On Track</span>
+            </div>
+
+            <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+              <div class="form-group" style="margin-bottom:0;flex:1;min-width:210px;">
+                <label class="form-label" for="overall-budget-input">Total Monthly Limit</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix" id="cap-currency">PKR</span>
+                  <input type="number" id="overall-budget-input" class="form-control tabular" min="1000" step="1000" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary" id="match-categories-btn">Match Category Sum</button>
+              <button type="button" class="btn btn-primary" id="apply-cap-btn">Update Cap</button>
+            </div>
+
+            <div class="progress-track lg">
+              <div class="progress-fill" id="overall-progress-fill" style="width:0%;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-top:8px;">
+              <span class="tabular" id="overall-spent-caption">Spent: PKR 0</span>
+              <span class="tabular" id="overall-threshold-caption">Alert threshold: 80%</span>
+            </div>
+          </section>
+
+          <!-- Category Budgets -->
+          <section class="card" aria-labelledby="cat-budgets-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="cat-budgets-title">Category Limits</h2>
+                <p class="card-subtitle">Adjust any category limit below — bars and status cues update instantly</p>
+              </div>
+              <span class="eyebrow tabular" id="cat-count-label">8 Categories</span>
+            </div>
+
+            <div id="category-budget-list" style="display:flex;flex-direction:column;gap:16px;"></div>
+          </section>
+        </div>
+
+        <!-- Right Rail: Health Summary & 50/30/20 Guide -->
+        <aside class="stack-col">
+          <section class="card" aria-labelledby="health-title">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <h2 class="card-title" id="health-title">Budget Health Summary</h2>
+                <p class="card-subtitle">Traffic-light status across categories</p>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;" id="health-breakdown"></div>
+          </section>
+
+          <section class="card" aria-labelledby="rule-title">
+            <div class="eyebrow" style="margin-bottom:6px;">Planning Benchmark</div>
+            <h2 class="card-title" id="rule-title" style="margin-bottom:6px;">50 / 30 / 20 Guide</h2>
+            <p class="text-secondary" style="font-size:0.84rem;margin:0 0 16px;">
+              Based on your expected monthly income of <strong class="tabular" id="guide-income">PKR 155,000</strong>:
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:12px;" id="rule-guide-list"></div>
+          </section>
+
+          <section class="card" style="background-color:var(--bg-sidebar);">
+            <div class="eyebrow" style="margin-bottom:6px;">Next Step</div>
+            <p style="margin:0 0 12px;font-size:0.84rem;color:var(--text-secondary);">
+              Want to inspect how this month compares to previous months or export your ledger to CSV?
+            </p>
+            <a href="analytics.html" class="btn btn-secondary btn-sm">Open Analytics &amp; Reports &rarr;</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+
+      function renderBudgetPage() {
+        CS.renderAppShell('budget');
+        const state = CS.getState();
+        const mk = CS.currentMonthKey();
+        const summary = CS.getMonthSummary(state, mk);
+        const threshold = Number(state.user.alertThreshold) || 80;
+
+        document.getElementById('budget-month-eyebrow').textContent = CS.formatMonthLabel(mk).toUpperCase() + ' BUDGET PLAN';
+        document.getElementById('cap-currency').textContent = state.user.currency;
+
+        const expCats = state.categories.filter(c => c.type === 'expense');
+        const totalAllocated = expCats.reduce((s, c) => s + Number(c.budget || 0), 0);
+
+        // KPIs
+        document.getElementById('kpi-cap').textContent = CS.formatMoney(summary.budget);
+        document.getElementById('kpi-cap-sub').textContent = `Alert trigger at ${threshold}%`;
+        document.getElementById('kpi-spent').textContent = CS.formatMoney(summary.expense);
+        document.getElementById('kpi-spent-pct').innerHTML = `<span class="badge ${summary.budgetPct >= 100 ? 'badge-danger' : summary.budgetPct >= threshold ? 'badge-warn' : 'badge-safe'} tabular">${summary.budgetPct}% of monthly cap</span>`;
+        document.getElementById('kpi-allocated').textContent = CS.formatMoney(totalAllocated);
+        document.getElementById('kpi-alloc-note').textContent = `Across ${expCats.length} expense categories`;
+
+        const remEl = document.getElementById('kpi-remaining');
+        remEl.textContent = CS.formatMoney(summary.remaining);
+        remEl.style.color = summary.remaining < 0 ? 'var(--danger)' : 'var(--primary)';
+        document.getElementById('kpi-rem-note').textContent = summary.remaining < 0 ? 'Over monthly spending cap' : 'Available safely this month';
+
+        // Allocation mismatch warning (Error Prevention)
+        const warnSlot = document.getElementById('alloc-warning-slot');
+        if (totalAllocated > summary.budget) {
+          const diff = totalAllocated - summary.budget;
+          warnSlot.innerHTML = `
+            <div class="alert-banner" role="alert">
+              <div class="alert-banner-left">
+                <span class="alert-banner-icon">${CS.ICONS.alert}</span>
+                <div>
+                  <strong>Category limits exceed your overall monthly cap by ${CS.formatMoney(diff)}</strong>
+                  <p>Your category budgets sum to <span class="tabular" style="font-weight:600;">${CS.formatMoney(totalAllocated)}</span>, while your overall cap is <span class="tabular" style="font-weight:600;">${CS.formatMoney(summary.budget)}</span>. Trim categories or click "Match Category Sum".</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="banner-sync-btn">Match Sum</button>
+            </div>
+          `;
+          document.getElementById('banner-sync-btn').addEventListener('click', () => {
+            const st = CS.getState();
+            st.user.monthlyBudget = totalAllocated;
+            CS.saveState(st);
+            renderBudgetPage();
+            CS.showToast(`Monthly cap synced to ${CS.formatMoney(totalAllocated)}.`);
+          });
+        } else {
+          warnSlot.innerHTML = '';
+        }
+
+        // Overall cap editor
+        document.getElementById('overall-budget-input').value = summary.budget;
+        const statusPill = document.getElementById('overall-status-pill');
+        const fill = document.getElementById('overall-progress-fill');
+        fill.style.width = Math.min(summary.budgetPct, 100) + '%';
+        if (summary.budgetPct >= 100) {
+          statusPill.className = 'badge badge-danger tabular';
+          statusPill.textContent = `${summary.budgetPct}% · Over Cap`;
+          fill.className = 'progress-fill danger';
+        } else if (summary.budgetPct >= threshold) {
+          statusPill.className = 'badge badge-warn tabular';
+          statusPill.textContent = `${summary.budgetPct}% · Watch Pace`;
+          fill.className = 'progress-fill warn';
+        } else {
+          statusPill.className = 'badge badge-safe tabular';
+          statusPill.textContent = `${summary.budgetPct}% · On Track`;
+          fill.className = 'progress-fill';
+        }
+        document.getElementById('overall-spent-caption').textContent = `Spent: ${CS.formatMoney(summary.expense)} of ${CS.formatMoney(summary.budget)}`;
+        document.getElementById('overall-threshold-caption').textContent = `Early alert threshold: ${threshold}%`;
+        document.getElementById('cat-count-label').textContent = `${expCats.length} Categories`;
+
+        // Category Budget Rows
+        let safeCount = 0, warnCount = 0, overCount = 0;
+        const listEl = document.getElementById('category-budget-list');
+
+        listEl.innerHTML = expCats.map(cat => {
+          const spent = CS.getCategorySpending(state, cat.id, mk);
+          const limit = Number(cat.budget) || 0;
+          const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
+          const left = limit - spent;
+
+          let badgeCls = 'badge-safe';
+          let badgeText = `${pct}% · Safe`;
+          let barCls = '';
+          if (limit > 0 && pct >= 100) {
+            badgeCls = 'badge-danger';
+            badgeText = `${pct}% · Over Limit`;
+            barCls = 'danger';
+            overCount++;
+          } else if (limit > 0 && pct >= threshold) {
+            badgeCls = 'badge-warn';
+            badgeText = `${pct}% · Near Limit`;
+            barCls = 'warn';
+            warnCount++;
+          } else {
+            safeCount++;
+          }
+
+          return `
+            <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius-sm);background-color:var(--bg-canvas);" data-cat-row="${cat.id}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="cat-dot-icon" style="color:${cat.color};background-color:var(--bg-surface);">${CS.ICONS[cat.icon] || CS.ICONS.list}</span>
+                  <div>
+                    <div style="font-weight:700;font-size:0.94rem;">${CS.escapeHtml(cat.name)}</div>
+                    <div class="text-muted tabular" style="font-size:0.79rem;">
+                      Spent <strong>${CS.formatMoney(spent)}</strong> &middot; ${left >= 0 ? CS.formatMoney(left) + ' left' : CS.formatMoney(Math.abs(left)) + ' over'}
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="badge ${badgeCls} tabular">${badgeText}</span>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label for="cat-limit-${cat.id}" class="sr-only">Monthly limit for ${CS.escapeHtml(cat.name)}</label>
+                    <input
+                      type="number"
+                      id="cat-limit-${cat.id}"
+                      class="form-control tabular cat-limit-input"
+                      data-cat-id="${cat.id}"
+                      value="${limit}"
+                      min="0"
+                      step="500"
+                      style="width:124px;padding:7px 10px;font-weight:600;background-color:var(--bg-surface);"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${barCls}" style="width:${Math.min(pct, 100)}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Health summary breakdown
+        document.getElementById('health-breakdown').innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:var(--radius-sm);background-color:var(--primary-soft);border:1px solid var(--primary-border);">
+            <span style="font-weight:600;font-size:0.88rem;color:var(--primary);">Within Safe Pace (&lt; ${threshold}%)</span>
+            <strong class="tabular" style="font-size:1.05rem;color:var(--primary);">${safeCount}</strong>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:var(--radius-sm);background-color:var(--accent-soft);border:1px solid var(--accent-border);">
+            <span style="font-weight:600;font-size:0.88rem;color:var(--accent);">Near Limit (${threshold}%–99%)</span>
+            <strong class="tabular" style="font-size:1.05rem;color:var(--accent);">${warnCount}</strong>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:var(--radius-sm);background-color:var(--danger-soft);border:1px solid var(--danger-border);">
+            <span style="font-weight:600;font-size:0.88rem;color:var(--danger);">Exceeded (100%+)</span>
+            <strong class="tabular" style="font-size:1.05rem;color:var(--danger);">${overCount}</strong>
+          </div>
+        `;
+
+        // 50/30/20 Reference Guide
+        const inc = Number(state.user.monthlyIncome) || 155000;
+        document.getElementById('guide-income').textContent = CS.formatMoney(inc);
+        document.getElementById('rule-guide-list').innerHTML = [
+          { label: '50% Essentials (Housing, Groceries, Utilities)', amt: inc * 0.5, color: 'var(--primary)' },
+          { label: '30% Lifestyle (Dining, Shopping, Leisure)', amt: inc * 0.3, color: 'var(--accent)' },
+          { label: '20% Savings & Goals', amt: inc * 0.2, color: '#2D6A6A' }
+        ].map(row => `
+          <div style="padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background-color:var(--bg-canvas);">
+            <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:3px;">${row.label}</div>
+            <div class="tabular" style="font-weight:700;font-size:0.98rem;color:${row.color};">${CS.formatMoney(row.amt)} / mo</div>
+          </div>
+        `).join('');
+      }
+
+      function persistAllBudgets(message) {
+        const state = CS.getState();
+        const capVal = Number(document.getElementById('overall-budget-input').value);
+        if (capVal > 0) state.user.monthlyBudget = Math.round(capVal);
+
+        document.querySelectorAll('.cat-limit-input').forEach(inp => {
+          const cat = state.categories.find(c => c.id === inp.dataset.catId);
+          const val = Math.max(0, Math.round(Number(inp.value) || 0));
+          if (cat) cat.budget = val;
+        });
+
+        CS.saveState(state);
+        renderBudgetPage();
+        CS.showToast(message || 'Monthly budget plan saved across ClearSpend.');
+      }
+
+      document.getElementById('apply-cap-btn').addEventListener('click', () => {
+        const capVal = Number(document.getElementById('overall-budget-input').value);
+        if (!capVal || capVal < 500) {
+          CS.showToast('Please enter a valid monthly spending cap.');
+          return;
+        }
+        persistAllBudgets(`Monthly cap updated to ${CS.formatMoney(capVal)}.`);
+      });
+
+      document.getElementById('match-categories-btn').addEventListener('click', () => {
+        const state = CS.getState();
+        let sum = 0;
+        document.querySelectorAll('.cat-limit-input').forEach(inp => {
+          const val = Math.max(0, Math.round(Number(inp.value) || 0));
+          sum += val;
+          const cat = state.categories.find(c => c.id === inp.dataset.catId);
+          if (cat) cat.budget = val;
+        });
+        if (sum > 0) state.user.monthlyBudget = sum;
+        CS.saveState(state);
+        renderBudgetPage();
+        CS.showToast(`Monthly cap matched to category sum (${CS.formatMoney(sum)}).`);
+      });
+
+      document.getElementById('save-all-budgets-btn').addEventListener('click', () => {
+        persistAllBudgets('All monthly and category limits updated.');
+      });
+
+      renderBudgetPage();
+    })();
+  </script>
+</body>
+</html>

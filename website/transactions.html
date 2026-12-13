@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transactions History — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to transactions ledger</a>
+
+  <div class="app-shell">
+    <div id="app-sidebar-mount"></div>
+
+    <main id="main-content" class="main-content">
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">Financial Ledger</div>
+          <h1 class="page-title">Transactions History</h1>
+          <p class="page-desc">Search, filter, inspect, edit, or safely undo any entry across your accounts.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="tx-print-btn">Print Ledger</button>
+          <a href="add-expense.html" class="btn btn-primary" id="tx-add-btn">+ Log Transaction</a>
+        </div>
+      </header>
+
+      <!-- Dynamic Filtered Summary Strip -->
+      <section class="kpi-grid" aria-label="Filtered transaction totals" style="margin-bottom:20px;">
+        <article class="kpi-card">
+          <div class="kpi-label">Matching Entries</div>
+          <div class="kpi-value tabular" id="sum-count" style="margin-top:6px;">0</div>
+          <div class="kpi-foot">Based on active filters</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Filtered Income</div>
+          <div class="kpi-value tabular text-primary" id="sum-income" style="margin-top:6px;">PKR 0</div>
+          <div class="kpi-foot">Total inflows shown</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Filtered Expenses</div>
+          <div class="kpi-value tabular" id="sum-expense" style="margin-top:6px;">PKR 0</div>
+          <div class="kpi-foot">Total outflows shown</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Net Cash Flow</div>
+          <div class="kpi-value tabular" id="sum-net" style="margin-top:6px;">PKR 0</div>
+          <div class="kpi-foot">Income minus expenses</div>
+        </article>
+      </section>
+
+      <!-- Filter & Table Card -->
+      <section class="card" aria-label="Transactions filter and ledger">
+        <div class="filter-toolbar">
+          <div class="search-wrap">
+            <span id="search-icon-slot"></span>
+            <input
+              type="search"
+              id="filter-search"
+              class="form-control"
+              placeholder="Search merchant, title, category, or note..."
+              aria-label="Search transactions"
+            />
+          </div>
+
+          <div class="segmented" role="group" aria-label="Filter by transaction type">
+            <button type="button" class="segmented-btn active" data-type="all">All</button>
+            <button type="button" class="segmented-btn" data-type="expense">Expenses</button>
+            <button type="button" class="segmented-btn" data-type="income">Income</button>
+          </div>
+
+          <select id="filter-period" class="form-control" style="width:auto;min-width:142px;" aria-label="Filter by month">
+            <option value="all">All Dates</option>
+            <option value="current">This Month</option>
+            <option value="previous">Last Month</option>
+          </select>
+
+          <select id="filter-category" class="form-control" style="width:auto;min-width:165px;" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+
+          <select id="filter-wallet" class="form-control" style="width:auto;min-width:165px;" aria-label="Filter by wallet">
+            <option value="all">All Wallets</option>
+          </select>
+
+          <select id="filter-sort" class="form-control" style="width:auto;min-width:155px;" aria-label="Sort transactions">
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="amount-desc">Highest Amount</option>
+            <option value="amount-asc">Lowest Amount</option>
+          </select>
+
+          <button type="button" id="reset-filters-btn" class="btn btn-ghost btn-sm" style="display:none;">
+            Clear Filters
+          </button>
+        </div>
+
+        <div class="table-wrap" id="ledger-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Transaction</th>
+                <th>Category</th>
+                <th>Wallet</th>
+                <th>Date</th>
+                <th class="text-right">Amount</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tx-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="tx-empty-state" class="empty-state" style="display:none;">
+          <div class="empty-state-icon" id="empty-icon"></div>
+          <h3>No matching transactions found</h3>
+          <p>Try adjusting your search keywords or clearing one of the active filters.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="empty-clear-btn">Reset All Filters</button>
+            <a href="add-expense.html" class="btn btn-primary">+ Log New Transaction</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit / Inspect Transaction Modal -->
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="edit-modal-title">Edit Transaction</h3>
+        <button type="button" class="btn btn-ghost btn-icon" id="close-edit-modal" aria-label="Close modal"></button>
+      </div>
+      <form id="edit-tx-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-id" />
+          <div class="form-group">
+            <label class="form-label" for="edit-title">Title / Merchant</label>
+            <input type="text" id="edit-title" class="form-control" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="edit-amount">Amount</label>
+              <input type="number" id="edit-amount" class="form-control tabular" min="1" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-date">Date</label>
+              <input type="date" id="edit-date" class="form-control tabular" required />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="edit-category">Category</label>
+              <select id="edit-category" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-wallet">Wallet</label>
+              <select id="edit-wallet" class="form-control"></select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="edit-note">Notes</label>
+            <textarea id="edit-note" class="form-control" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-edit-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      CS.renderAppShell('transactions');
+
+      document.getElementById('tx-add-btn').innerHTML = CS.ICONS.plusCircle + '<span>Log Transaction</span>';
+      document.getElementById('tx-print-btn').innerHTML = CS.ICONS.printer + '<span>Print Ledger</span>';
+      document.getElementById('tx-print-btn').addEventListener('click', () => window.print());
+      document.getElementById('search-icon-slot').innerHTML = CS.ICONS.search;
+      document.getElementById('empty-icon').innerHTML = CS.ICONS.search;
+      document.getElementById('close-edit-modal').innerHTML = CS.ICONS.close;
+
+      let typeFilter = 'all';
+      const searchEl = document.getElementById('filter-search');
+      const periodEl = document.getElementById('filter-period');
+      const catEl = document.getElementById('filter-category');
+      const walletEl = document.getElementById('filter-wallet');
+      const sortEl = document.getElementById('filter-sort');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      function getOffsetMonth(offset) {
+        const now = new Date();
+        const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function highlightMatch(text, rawQuery) {
+        const safe = CS.escapeHtml(text);
+        if (!rawQuery) return safe;
+        const escapedQ = rawQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(${escapedQ})`, 'ig');
+        return safe.replace(re, '<mark style="background-color:var(--accent-soft);color:var(--accent);padding:0 3px;border-radius:4px;font-weight:700;">$1</mark>');
+      }
+
+      const modal = document.getElementById('edit-modal');
+
+      function populateDropdowns() {
+        const state = CS.getState();
+        catEl.innerHTML = '<option value="all">All Categories</option>' +
+          state.categories.map(c => `<option value="${c.id}">${CS.escapeHtml(c.name)}</option>`).join('');
+        walletEl.innerHTML = '<option value="all">All Wallets</option>' +
+          state.wallets.map(w => `<option value="${w.id}">${CS.escapeHtml(w.name)}</option>`).join('');
+      }
+
+      function renderLedger() {
+        const state = CS.getState();
+        const query = searchEl.value.trim().toLowerCase();
+        const periodFilter = periodEl.value;
+        const catFilter = catEl.value;
+        const walFilter = walletEl.value;
+        const sortBy = sortEl.value;
+
+        const hasActiveFilter = query !== '' || periodFilter !== 'all' || typeFilter !== 'all' || catFilter !== 'all' || walFilter !== 'all';
+        resetBtn.style.display = hasActiveFilter ? 'inline-flex' : 'none';
+
+        const curMonthKey = getOffsetMonth(0);
+        const prevMonthKey = getOffsetMonth(-1);
+
+        let items = state.transactions.filter(tx => {
+          if (periodFilter === 'current' && !(tx.date || '').startsWith(curMonthKey)) return false;
+          if (periodFilter === 'previous' && !(tx.date || '').startsWith(prevMonthKey)) return false;
+          if (typeFilter !== 'all' && tx.type !== typeFilter) return false;
+          if (catFilter !== 'all' && tx.categoryId !== catFilter) return false;
+          if (walFilter !== 'all' && tx.walletId !== walFilter) return false;
+          if (query) {
+            const cat = CS.getCategory(state, tx.categoryId);
+            const wal = CS.getWallet(state, tx.walletId);
+            const haystack = `${tx.title} ${tx.note} ${cat.name} ${wal.name}`.toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        items.sort((a, b) => {
+          if (sortBy === 'date-asc') return a.date.localeCompare(b.date);
+          if (sortBy === 'amount-desc') return Number(b.amount) - Number(a.amount);
+          if (sortBy === 'amount-asc') return Number(a.amount) - Number(b.amount);
+          return b.date.localeCompare(a.date);
+        });
+
+        // Update dynamic summary strip
+        const totalInc = items.filter(i => i.type === 'income').reduce((s, i) => s + Number(i.amount), 0);
+        const totalExp = items.filter(i => i.type === 'expense').reduce((s, i) => s + Number(i.amount), 0);
+        const net = totalInc - totalExp;
+
+        document.getElementById('sum-count').textContent = String(items.length);
+        document.getElementById('sum-income').textContent = CS.formatMoney(totalInc);
+        document.getElementById('sum-expense').textContent = CS.formatMoney(totalExp);
+        const netEl = document.getElementById('sum-net');
+        netEl.textContent = (net >= 0 ? '+' : '') + CS.formatMoney(net);
+        netEl.style.color = net >= 0 ? 'var(--primary)' : 'var(--danger)';
+
+        const tbody = document.getElementById('tx-table-body');
+        const tableWrap = document.getElementById('ledger-table-wrap');
+        const emptyState = document.getElementById('tx-empty-state');
+
+        if (items.length === 0) {
+          tableWrap.style.display = 'none';
+          emptyState.style.display = 'block';
+          return;
+        }
+
+        tableWrap.style.display = 'block';
+        emptyState.style.display = 'none';
+
+        tbody.innerHTML = items.map(tx => {
+          const cat = CS.getCategory(state, tx.categoryId);
+          const wal = CS.getWallet(state, tx.walletId);
+          const sign = tx.type === 'income' ? '+' : '-';
+          return `
+            <tr>
+              <td>
+                <div class="ledger-left">
+                  <span class="cat-dot-icon" style="color:${cat.color};">${CS.ICONS[cat.icon] || CS.ICONS.list}</span>
+                  <div>
+                    <div class="ledger-title">${highlightMatch(tx.title, searchEl.value.trim())}</div>
+                    ${tx.note ? `<div class="text-muted" style="font-size:0.78rem;">${highlightMatch(tx.note, searchEl.value.trim())}</div>` : ''}
+                  </div>
+                </div>
+              </td>
+              <td><span class="badge badge-neutral">${CS.escapeHtml(cat.name)}</span></td>
+              <td class="text-secondary" style="font-size:0.86rem;">${CS.escapeHtml(wal.name)}</td>
+              <td class="tabular text-secondary" style="font-size:0.85rem;white-space:nowrap;">${CS.formatDateShort(tx.date)}</td>
+              <td class="text-right tabular">
+                <span class="ledger-amount ${tx.type}">${sign}${CS.formatMoney(tx.amount)}</span>
+              </td>
+              <td class="text-right" style="white-space:nowrap;">
+                <button type="button" class="btn btn-ghost btn-icon edit-btn" data-id="${tx.id}" title="Edit transaction" aria-label="Edit ${CS.escapeHtml(tx.title)}">
+                  ${CS.ICONS.edit}
+                </button>
+                <button type="button" class="btn btn-ghost btn-icon delete-btn" data-id="${tx.id}" title="Delete transaction" aria-label="Delete ${CS.escapeHtml(tx.title)}" style="color:var(--danger);">
+                  ${CS.ICONS.trash}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('.edit-btn').forEach(btn => {
+          btn.addEventListener('click', () => openEditModal(btn.dataset.id));
+        });
+
+        tbody.querySelectorAll('.delete-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleDelete(btn.dataset.id));
+        });
+      }
+
+      function handleDelete(id) {
+        const res = CS.deleteTransaction(id);
+        if (!res) return;
+        renderLedger();
+        CS.showToast(`Deleted "${res.removed.title}".`, {
+          actionLabel: 'Undo',
+          onAction: () => {
+            CS.restoreTransaction(res.removed, res.index);
+            renderLedger();
+            CS.showToast(`Restored "${res.removed.title}".`);
+          }
+        });
+      }
+
+      function openEditModal(id) {
+        const state = CS.getState();
+        const tx = state.transactions.find(t => t.id === id);
+        if (!tx) return;
+
+        document.getElementById('edit-id').value = tx.id;
+        document.getElementById('edit-title').value = tx.title;
+        document.getElementById('edit-amount').value = tx.amount;
+        document.getElementById('edit-date').value = tx.date;
+        document.getElementById('edit-note').value = tx.note || '';
+
+        document.getElementById('edit-category').innerHTML = state.categories
+          .filter(c => c.type === tx.type)
+          .map(c => `<option value="${c.id}" ${c.id === tx.categoryId ? 'selected' : ''}>${CS.escapeHtml(c.name)}</option>`)
+          .join('');
+
+        document.getElementById('edit-wallet').innerHTML = state.wallets
+          .map(w => `<option value="${w.id}" ${w.id === tx.walletId ? 'selected' : ''}>${CS.escapeHtml(w.name)}</option>`)
+          .join('');
+
+        modal.classList.add('open');
+        document.getElementById('edit-title').focus();
+      }
+
+      function closeEditModal() {
+        modal.classList.remove('open');
+      }
+
+      document.getElementById('close-edit-modal').addEventListener('click', closeEditModal);
+      document.getElementById('cancel-edit-btn').addEventListener('click', closeEditModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeEditModal();
+      });
+
+      document.getElementById('edit-tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('edit-id').value;
+        const title = document.getElementById('edit-title').value.trim();
+        const amount = Number(document.getElementById('edit-amount').value);
+        if (!title || !amount || amount <= 0) {
+          CS.showToast('Title and positive amount are required.');
+          return;
+        }
+        CS.updateTransaction(id, {
+          title,
+          amount,
+          date: document.getElementById('edit-date').value,
+          categoryId: document.getElementById('edit-category').value,
+          walletId: document.getElementById('edit-wallet').value,
+          note: document.getElementById('edit-note').value.trim()
+        });
+        closeEditModal();
+        renderLedger();
+        CS.showToast('Transaction updated and wallet balance reconciled.');
+      });
+
+      // Filter listeners
+      document.querySelectorAll('.segmented-btn[data-type]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          typeFilter = btn.dataset.type;
+          document.querySelectorAll('.segmented-btn[data-type]').forEach(b => b.classList.toggle('active', b === btn));
+          renderLedger();
+        });
+      });
+
+      searchEl.addEventListener('input', renderLedger);
+      periodEl.addEventListener('change', renderLedger);
+      catEl.addEventListener('change', renderLedger);
+      walletEl.addEventListener('change', renderLedger);
+      sortEl.addEventListener('change', renderLedger);
+
+      function resetAllFilters() {
+        searchEl.value = '';
+        periodEl.value = 'all';
+        typeFilter = 'all';
+        catEl.value = 'all';
+        walletEl.value = 'all';
+        sortEl.value = 'date-desc';
+        document.querySelectorAll('.segmented-btn[data-type]').forEach(b => b.classList.toggle('active', b.dataset.type === 'all'));
+        renderLedger();
+      }
+
+      resetBtn.addEventListener('click', resetAllFilters);
+      document.getElementById('empty-clear-btn').addEventListener('click', resetAllFilters);
+
+      populateDropdowns();
+      renderLedger();
+
+      // Support keyboard '/' redirect (?focus=search) and Dashboard deep-link (?edit=txId)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('focus') === 'search') {
+        searchEl.focus();
+      }
+      const editTarget = params.get('edit');
+      if (editTarget) {
+        openEditModal(editTarget);
+      }
+    })();
+  </script>
+</body>
+</html>

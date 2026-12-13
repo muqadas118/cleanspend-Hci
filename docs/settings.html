@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Accessibility Settings — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to settings</a>
+
+  <div class="app-shell">
+    <div id="app-sidebar-mount"></div>
+
+    <main id="main-content" class="main-content">
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">Preferences &amp; Inclusive Design</div>
+          <h1 class="page-title">Profile &amp; Accessibility Settings</h1>
+          <p class="page-desc">Customize currency, alert thresholds, readability controls, theme contrast, and data backup.</p>
+        </div>
+        <div class="header-actions">
+          <a href="dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+      </header>
+
+      <div class="grid-2" style="align-items:start;">
+        <!-- Left Column: Profile & Alerts -->
+        <div class="stack-col">
+          <section class="card" aria-labelledby="profile-card-title">
+            <div class="card-header" style="margin-bottom:16px;">
+              <div>
+                <h2 class="card-title" id="profile-card-title">Account Profile &amp; Currency</h2>
+                <p class="card-subtitle">Changes sync instantaneously across all 12 pages</p>
+              </div>
+            </div>
+
+            <form id="profile-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="set-name">Full Name <span class="required">*</span></label>
+                <input type="text" id="set-name" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="set-email">Email Address <span class="required">*</span></label>
+                <input type="email" id="set-email" class="form-control" required />
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="set-currency">Display Currency</label>
+                  <select id="set-currency" class="form-control">
+                    <option value="PKR">PKR (Rs.)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="set-income">Monthly Income</label>
+                  <input type="number" id="set-income" class="form-control tabular" min="1000" step="500" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Save Profile Settings</button>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="alert-pref-title">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <h2 class="card-title" id="alert-pref-title">Proactive Budget Alerts</h2>
+                <p class="card-subtitle">Control how early ClearSpend warns you about category spending</p>
+              </div>
+              <span class="badge badge-warn tabular" id="set-threshold-pill">80%</span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="form-label" for="set-threshold">
+                <span>Early Warning Trigger Level</span>
+                <span class="tabular text-primary" id="set-threshold-label">80% of category limit</span>
+              </label>
+              <input type="range" id="set-threshold" min="50" max="95" step="5" value="80" style="width:100%;accent-color:var(--primary);" />
+              <div class="form-hint">When any category crosses this percentage, Dashboard banners and Budget Planner pills switch to amber warning.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Accessibility & Data Safety -->
+        <div class="stack-col">
+          <section class="card" aria-labelledby="a11y-card-title">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <h2 class="card-title" id="a11y-card-title">Appearance &amp; Accessibility</h2>
+                <p class="card-subtitle">Inclusive HCI controls for visual comfort and WCAG AAA legibility</p>
+              </div>
+              <span class="kpi-icon" id="a11y-icon"></span>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong style="display:block;font-size:0.93rem;">Calm Slate Dark Theme</strong>
+                <span class="text-muted" style="font-size:0.81rem;">Switch between Warm Ledger light paper and low-glare dark mode.</span>
+              </div>
+              <label class="switch" aria-label="Toggle dark theme">
+                <input type="checkbox" id="toggle-dark" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong style="display:block;font-size:0.93rem;">High-Contrast Mode (WCAG AAA)</strong>
+                <span class="text-muted" style="font-size:0.81rem;">Maximizes border definition and text contrast for visual accessibility.</span>
+              </div>
+              <label class="switch" aria-label="Toggle high contrast mode">
+                <input type="checkbox" id="toggle-contrast" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong style="display:block;font-size:0.93rem;">Large Readable Typography</strong>
+                <span class="text-muted" style="font-size:0.81rem;">Scales body text and tabular numbers up by 13% across all pages.</span>
+              </div>
+              <label class="switch" aria-label="Toggle large readable text">
+                <input type="checkbox" id="toggle-fontsize" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <!-- Live Readability & Contrast Preview Card -->
+            <div style="margin-top:16px;padding:14px 16px;border-radius:var(--radius-sm);background-color:var(--bg-canvas);border:1px solid var(--border);" aria-label="Live readability preview">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+                <span class="eyebrow">Live Readability Preview</span>
+                <span class="badge badge-warn tabular">87% · Near Limit</span>
+              </div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;">
+                <strong style="font-size:0.95rem;">Groceries &amp; Dining</strong>
+                <span class="tabular" style="font-weight:700;color:var(--primary);">PKR 19,100 / 22,000</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill warn" style="width:87%;"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="data-card-title">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <h2 class="card-title" id="data-card-title">Data Backup &amp; Safety</h2>
+                <p class="card-subtitle">Your ledger lives locally in your browser with full portability</p>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background-color:var(--bg-canvas);flex-wrap:wrap;">
+                <div>
+                  <strong style="display:block;font-size:0.9rem;">Download Ledger Backup (JSON)</strong>
+                  <span class="text-muted" style="font-size:0.79rem;">Save a snapshot of wallets, goals, bills, and transactions.</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="export-json-btn">Export JSON</button>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--danger-border);border-radius:var(--radius-sm);background-color:var(--danger-soft);flex-wrap:wrap;">
+                <div>
+                  <strong style="display:block;font-size:0.9rem;color:var(--danger);">Reset Demo Data</strong>
+                  <span class="text-secondary" style="font-size:0.79rem;">Restore the default pre-loaded PKR sample workspace.</span>
+                </div>
+                <button type="button" class="btn btn-danger-soft btn-sm" id="open-reset-modal-btn">Reset Data</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal for Destructive Reset (HCI Error Prevention) -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="reset-modal-title">Confirm Workspace Reset</h3>
+        <button type="button" class="btn btn-ghost btn-icon" id="close-reset-modal" aria-label="Close modal"></button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:0.93rem;color:var(--text-secondary);line-height:1.6;">
+          Are you sure you want to reset ClearSpend to the initial sample dataset? Any custom transactions, goals, or budget changes you entered will be replaced.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancel-reset-btn">Keep My Data</button>
+        <button type="button" class="btn btn-danger" id="confirm-reset-btn">Yes, Reset Demo Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      document.getElementById('a11y-icon').innerHTML = CS.ICONS.contrast;
+      document.getElementById('export-json-btn').innerHTML = CS.ICONS.download + '<span>Export JSON</span>';
+      document.getElementById('open-reset-modal-btn').innerHTML = CS.ICONS.refresh + '<span>Reset Data</span>';
+      document.getElementById('close-reset-modal').innerHTML = CS.ICONS.close;
+
+      function loadSettings() {
+        CS.renderAppShell('settings');
+        const state = CS.getState();
+        document.getElementById('set-name').value = state.user.name || '';
+        document.getElementById('set-email').value = state.user.email || '';
+        document.getElementById('set-currency').value = state.user.currency || 'PKR';
+        document.getElementById('set-income').value = state.user.monthlyIncome || 155000;
+
+        const thr = Number(state.user.alertThreshold) || 80;
+        document.getElementById('set-threshold').value = thr;
+        document.getElementById('set-threshold-pill').textContent = thr + '%';
+        document.getElementById('set-threshold-label').textContent = `${thr}% of category limit`;
+
+        document.getElementById('toggle-dark').checked = state.user.theme === 'dark';
+        document.getElementById('toggle-contrast').checked = Boolean(state.user.highContrast);
+        document.getElementById('toggle-fontsize').checked = state.user.fontSize === 'large';
+      }
+
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('set-name').value.trim();
+        const email = document.getElementById('set-email').value.trim();
+        const currency = document.getElementById('set-currency').value;
+        const income = Math.round(Number(document.getElementById('set-income').value));
+
+        if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          CS.showToast('Please enter a valid name and email address.');
+          return;
+        }
+        const st = CS.getState();
+        st.user.name = name;
+        st.user.email = email;
+        st.user.currency = currency;
+        if (income > 0) st.user.monthlyIncome = income;
+        CS.saveState(st);
+        loadSettings();
+        CS.showToast(`Profile saved. Active currency: ${currency}.`);
+      });
+
+      document.getElementById('set-threshold').addEventListener('input', function () {
+        const val = Number(this.value);
+        document.getElementById('set-threshold-pill').textContent = val + '%';
+        document.getElementById('set-threshold-label').textContent = `${val}% of category limit`;
+        const st = CS.getState();
+        st.user.alertThreshold = val;
+        CS.saveState(st);
+      });
+
+      document.getElementById('toggle-dark').addEventListener('change', function () {
+        const st = CS.getState();
+        st.user.theme = this.checked ? 'dark' : 'light';
+        if (this.checked) {
+          st.user.highContrast = false;
+          document.getElementById('toggle-contrast').checked = false;
+        }
+        CS.saveState(st);
+        CS.applyPreferences(st);
+        CS.showToast(this.checked ? 'Switched to Calm Slate Dark theme.' : 'Switched to Warm Ledger Light theme.');
+      });
+
+      document.getElementById('toggle-contrast').addEventListener('change', function () {
+        const st = CS.getState();
+        st.user.highContrast = this.checked;
+        if (this.checked) {
+          st.user.theme = 'light';
+          document.getElementById('toggle-dark').checked = false;
+        }
+        CS.saveState(st);
+        CS.applyPreferences(st);
+        CS.showToast(this.checked ? 'High-Contrast WCAG AAA mode enabled.' : 'Standard Warm Ledger contrast restored.');
+      });
+
+      document.getElementById('toggle-fontsize').addEventListener('change', function () {
+        const st = CS.getState();
+        st.user.fontSize = this.checked ? 'large' : 'normal';
+        CS.saveState(st);
+        CS.applyPreferences(st);
+        CS.showToast(this.checked ? 'Large readable typography enabled.' : 'Standard typography size restored.');
+      });
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(CS.getState(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ClearSpend_Backup_${CS.currentMonthKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        CS.showToast('Full ClearSpend backup exported as JSON.');
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('open-reset-modal-btn').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('close-reset-modal').addEventListener('click', () => resetModal.classList.remove('open'));
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => resetModal.classList.remove('open'));
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        CS.resetDemo();
+        resetModal.classList.remove('open');
+        loadSettings();
+        CS.showToast('Workspace reset to default PKR demo data.');
+      });
+
+      loadSettings();
+    })();
+  </script>
+</body>
+</html>

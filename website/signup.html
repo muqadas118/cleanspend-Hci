@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account &amp; Budget Setup — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#signup-card" class="skip-link">Skip to registration form</a>
+
+  <div class="auth-shell">
+    <!-- Left Editorial Forest Panel -->
+    <aside class="auth-aside" aria-label="Onboarding guidance">
+      <a href="index.html" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;">
+        <span class="brand-mark" style="background-color:rgba(255,255,255,0.16);" id="aside-logo"></span>
+        <span class="brand-name" style="color:#FFFFFF;">ClearSpend</span>
+      </a>
+
+      <div>
+        <div class="eyebrow" style="color:rgba(244,247,244,0.72);margin-bottom:14px;">2-Step Guided Setup</div>
+        <h1 class="auth-aside-quote">
+          Build a monthly budget you can actually stick to.
+        </h1>
+        <p class="auth-aside-sub">
+          Tell us your monthly income and target spending cap. ClearSpend automatically calculates your safe savings buffer and sets early category warnings.
+        </p>
+
+        <div class="auth-stat-list">
+          <div class="auth-stat">
+            <strong>Step 1</strong>
+            <span>Personal account details</span>
+          </div>
+          <div class="auth-stat">
+            <strong>Step 2</strong>
+            <span>Currency &amp; monthly limit</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:0.82rem;color:rgba(244,247,244,0.7);">
+        Already registered? <a href="login.html" style="color:#FFFFFF;text-decoration:underline;">Sign In instead</a>
+      </div>
+    </aside>
+
+    <!-- Right Onboarding Form -->
+    <main class="auth-main">
+      <div class="auth-card" id="signup-card">
+        <div class="stepper" role="list" aria-label="Onboarding progress">
+          <div class="stepper-step active" id="step-ind-1" role="listitem">
+            <span class="stepper-dot">1</span>
+            <span>Account Info</span>
+          </div>
+          <div class="stepper-step" id="step-ind-2" role="listitem">
+            <span class="stepper-dot">2</span>
+            <span>Monthly Budget</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: Account Details -->
+        <form id="step1-form" novalidate>
+          <div style="margin-bottom:20px;">
+            <h2 class="font-display" style="margin:0 0 5px;font-size:1.58rem;font-weight:600;">Create your ledger account</h2>
+            <p class="text-secondary" style="margin:0;font-size:0.89rem;">Step 1 of 2 &middot; Basic profile information</p>
+          </div>
+
+          <div class="form-group" id="g-name">
+            <label class="form-label" for="full-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="full-name" class="form-control" placeholder="e.g., Ayesha Khan" autocomplete="name" required />
+            <div class="form-error">Please enter your full name (at least 2 characters).</div>
+          </div>
+
+          <div class="form-group" id="g-email">
+            <label class="form-label" for="su-email">Email Address <span class="required">*</span></label>
+            <input type="email" id="su-email" class="form-control" placeholder="name@example.com" autocomplete="email" required />
+            <div class="form-error">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group" id="g-pw">
+            <label class="form-label" for="su-pw">
+              <span>Password <span class="required">*</span></span>
+              <span id="pw-strength-label" class="text-muted" style="font-size:0.76rem;font-weight:600;">Min. 6 characters</span>
+            </label>
+            <input type="password" id="su-pw" class="form-control" placeholder="Create a strong password" autocomplete="new-password" required />
+            <div class="progress-track" style="margin-top:8px;height:5px;">
+              <div class="progress-fill" id="pw-strength-bar" style="width:0%;"></div>
+            </div>
+            <div class="form-error">Password must be at least 6 characters long.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+            Continue to Budget Setup &rarr;
+          </button>
+        </form>
+
+        <!-- STEP 2: Monthly Budget Onboarding -->
+        <form id="step2-form" style="display:none;" novalidate>
+          <div style="margin-bottom:20px;">
+            <h2 class="font-display" style="margin:0 0 5px;font-size:1.58rem;font-weight:600;">Personalize your monthly budget</h2>
+            <p class="text-secondary" style="margin:0;font-size:0.89rem;">Step 2 of 2 &middot; You can adjust these numbers anytime</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="su-currency">Preferred Currency</label>
+            <select id="su-currency" class="form-control">
+              <option value="PKR" selected>PKR — Pakistani Rupee</option>
+              <option value="USD">USD — US Dollar ($)</option>
+              <option value="EUR">EUR — Euro (€)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="g-income">
+            <label class="form-label" for="su-income">Expected Monthly Income <span class="required">*</span></label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix" id="cur-prefix-1">PKR</span>
+              <input type="number" id="su-income" class="form-control tabular" value="150000" min="1000" step="500" required />
+            </div>
+            <div class="form-error">Enter a valid monthly income greater than 0.</div>
+          </div>
+
+          <div class="form-group" id="g-budget">
+            <label class="form-label" for="su-budget">Monthly Spending Limit <span class="required">*</span></label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix" id="cur-prefix-2">PKR</span>
+              <input type="number" id="su-budget" class="form-control tabular" value="95000" min="500" step="500" required />
+            </div>
+            <div class="form-hint">Recommended: 60%–70% of monthly income so you save consistently.</div>
+            <div class="form-error">Enter a valid spending limit greater than 0.</div>
+          </div>
+
+          <!-- Live Savings Buffer Preview Card -->
+          <div style="padding:14px 16px;border-radius:var(--radius-sm);background-color:var(--primary-soft);border:1px solid var(--primary-border);margin-bottom:18px;" id="onboarding-preview-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--primary);">PROJECTED MONTHLY SAVINGS</span>
+              <span class="badge badge-safe tabular" id="preview-save-rate">37%</span>
+            </div>
+            <div class="tabular" style="font-size:1.25rem;font-weight:700;color:var(--text-primary);" id="preview-save-amt">PKR 55,000 / month</div>
+            <div style="font-size:0.79rem;color:var(--text-secondary);margin-top:2px;" id="preview-save-msg">Healthy savings margin before discretionary alerts.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="su-threshold">
+              <span>Early Warning Alert Threshold</span>
+              <span class="tabular text-primary" id="threshold-val">80%</span>
+            </label>
+            <input type="range" id="su-threshold" min="60" max="95" step="5" value="80" style="width:100%;accent-color:var(--primary);" />
+            <div class="form-hint">ClearSpend alerts you as soon as a category crosses this percentage.</div>
+          </div>
+
+          <div style="display:flex;gap:10px;">
+            <button type="button" id="back-step1" class="btn btn-secondary">
+              &larr; Back
+            </button>
+            <button type="submit" class="btn btn-primary btn-lg" style="flex:1;">
+              Launch My Dashboard
+            </button>
+          </div>
+        </form>
+
+        <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:0.86rem;color:var(--text-secondary);">
+          Already have an account? <a href="login.html" style="font-weight:600;">Sign in</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      document.getElementById('aside-logo').innerHTML = CS.ICONS.logo;
+
+      const step1Form = document.getElementById('step1-form');
+      const step2Form = document.getElementById('step2-form');
+      const ind1 = document.getElementById('step-ind-1');
+      const ind2 = document.getElementById('step-ind-2');
+
+      const nameEl = document.getElementById('full-name');
+      const emailEl = document.getElementById('su-email');
+      const pwEl = document.getElementById('su-pw');
+      const pwBar = document.getElementById('pw-strength-bar');
+      const pwLabel = document.getElementById('pw-strength-label');
+
+      const curEl = document.getElementById('su-currency');
+      const incomeEl = document.getElementById('su-income');
+      const budgetEl = document.getElementById('su-budget');
+      const thresholdEl = document.getElementById('su-threshold');
+
+      // Live password strength feedback
+      pwEl.addEventListener('input', () => {
+        const v = pwEl.value;
+        let score = 0;
+        if (v.length >= 6) score += 35;
+        if (v.length >= 10) score += 25;
+        if (/[0-9]/.test(v)) score += 20;
+        if (/[A-Z]/.test(v) || /[^A-Za-z0-9]/.test(v)) score += 20;
+
+        pwBar.style.width = score + '%';
+        if (score === 0) {
+          pwLabel.textContent = 'Min. 6 characters';
+          pwBar.className = 'progress-fill';
+        } else if (score < 50) {
+          pwLabel.textContent = 'Weak';
+          pwBar.className = 'progress-fill danger';
+        } else if (score < 80) {
+          pwLabel.textContent = 'Fair';
+          pwBar.className = 'progress-fill warn';
+        } else {
+          pwLabel.textContent = 'Strong';
+          pwBar.className = 'progress-fill';
+        }
+      });
+
+      function updateSavingsPreview() {
+        const cur = curEl.value;
+        document.getElementById('cur-prefix-1').textContent = cur;
+        document.getElementById('cur-prefix-2').textContent = cur;
+
+        const inc = Number(incomeEl.value) || 0;
+        const bud = Number(budgetEl.value) || 0;
+        const diff = inc - bud;
+        const rate = inc > 0 ? Math.round((diff / inc) * 100) : 0;
+
+        const box = document.getElementById('onboarding-preview-box');
+        const rateBadge = document.getElementById('preview-save-rate');
+        const amtEl = document.getElementById('preview-save-amt');
+        const msgEl = document.getElementById('preview-save-msg');
+
+        amtEl.textContent = CS.formatMoney(diff, cur) + ' / month';
+        rateBadge.textContent = rate + '%';
+
+        if (diff < 0) {
+          box.style.backgroundColor = 'var(--danger-soft)';
+          box.style.borderColor = 'var(--danger-border)';
+          rateBadge.className = 'badge badge-danger tabular';
+          msgEl.textContent = 'Warning: Your planned budget exceeds your expected monthly income.';
+        } else if (rate < 15) {
+          box.style.backgroundColor = 'var(--accent-soft)';
+          box.style.borderColor = 'var(--accent-border)';
+          rateBadge.className = 'badge badge-warn tabular';
+          msgEl.textContent = 'Tight margin — consider lowering discretionary limits slightly.';
+        } else {
+          box.style.backgroundColor = 'var(--primary-soft)';
+          box.style.borderColor = 'var(--primary-border)';
+          rateBadge.className = 'badge badge-safe tabular';
+          msgEl.textContent = 'Healthy savings buffer aligned with sustainable monthly spending.';
+        }
+      }
+
+      curEl.addEventListener('change', updateSavingsPreview);
+      incomeEl.addEventListener('input', updateSavingsPreview);
+      budgetEl.addEventListener('input', updateSavingsPreview);
+      thresholdEl.addEventListener('input', () => {
+        document.getElementById('threshold-val').textContent = thresholdEl.value + '%';
+      });
+
+      // Honor estimated budget passed from index.html estimator
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('currency') && ['PKR', 'USD', 'EUR'].includes(qs.get('currency'))) {
+        curEl.value = qs.get('currency');
+      }
+      if (Number(qs.get('income')) > 0) incomeEl.value = Math.round(Number(qs.get('income')));
+      if (Number(qs.get('budget')) > 0) budgetEl.value = Math.round(Number(qs.get('budget')));
+      updateSavingsPreview();
+
+      step1Form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const okName = nameEl.value.trim().length >= 2;
+        const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim());
+        const okPw = pwEl.value.trim().length >= 6;
+
+        document.getElementById('g-name').classList.toggle('has-error', !okName);
+        document.getElementById('g-email').classList.toggle('has-error', !okEmail);
+        document.getElementById('g-pw').classList.toggle('has-error', !okPw);
+
+        if (!okName || !okEmail || !okPw) {
+          CS.showToast('Please complete all required account fields.');
+          return;
+        }
+
+        const emailClean = emailEl.value.trim().toLowerCase();
+        const exists = CS.getState().accounts.some(a => a.email.toLowerCase() === emailClean);
+        if (exists) {
+          document.getElementById('g-email').classList.add('has-error');
+          document.querySelector('#g-email .form-error').textContent = 'This email is already registered. Please sign in instead.';
+          CS.showToast('An account with this email already exists.');
+          return;
+        }
+
+        step1Form.style.display = 'none';
+        step2Form.style.display = 'block';
+        ind1.classList.remove('active');
+        ind1.classList.add('done');
+        ind2.classList.add('active');
+        incomeEl.focus();
+      });
+
+      document.getElementById('back-step1').addEventListener('click', () => {
+        step2Form.style.display = 'none';
+        step1Form.style.display = 'block';
+        ind2.classList.remove('active');
+        ind1.classList.add('active');
+      });
+
+      step2Form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inc = Number(incomeEl.value);
+        const bud = Number(budgetEl.value);
+        const okInc = inc > 0;
+        const okBud = bud > 0;
+
+        document.getElementById('g-income').classList.toggle('has-error', !okInc);
+        document.getElementById('g-budget').classList.toggle('has-error', !okBud);
+        if (!okInc || !okBud) return;
+
+        const reg = CS.registerAccount({
+          name: nameEl.value.trim(),
+          email: emailEl.value.trim(),
+          password: pwEl.value,
+          currency: curEl.value,
+          monthlyIncome: Math.round(inc),
+          monthlyBudget: Math.round(bud),
+          alertThreshold: Number(thresholdEl.value)
+        });
+        if (!reg.ok) {
+          CS.showToast(reg.error);
+          return;
+        }
+
+        CS.queueFlashToast('Welcome, ' + reg.account.name + '! Your account and monthly budget are saved.');
+        window.location.href = 'dashboard.html';
+      });
+    })();
+  </script>
+</body>
+</html>

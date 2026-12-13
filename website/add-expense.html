@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Transaction — ClearSpend</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to add transaction form</a>
+
+  <div class="app-shell">
+    <div id="app-sidebar-mount"></div>
+
+    <main id="main-content" class="main-content">
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">Ledger Entry</div>
+          <h1 class="page-title">Record a Transaction</h1>
+          <p class="page-desc">Log an expense or income entry with instant validation and live monthly budget impact preview.</p>
+        </div>
+        <div class="header-actions">
+          <a href="transactions.html" class="btn btn-secondary">View All Transactions</a>
+        </div>
+      </header>
+
+      <div class="workspace-grid">
+        <!-- Left Form Card -->
+        <section class="card" aria-label="Transaction entry form">
+          <form id="tx-form" novalidate>
+            <!-- Type Toggle + Copy Last Expense Shortcut -->
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:22px;">
+              <div class="segmented" role="tablist" aria-label="Transaction type">
+                <button type="button" class="segmented-btn active expense" id="tab-expense" role="tab" aria-selected="true">Expense</button>
+                <button type="button" class="segmented-btn income" id="tab-income" role="tab" aria-selected="false">Income</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-last-btn" title="Auto-fill from your most recent expense">
+                  Copy Last Expense
+                </button>
+                <span class="badge badge-neutral" id="tx-mode-hint">Deducts from selected wallet</span>
+              </div>
+            </div>
+
+            <!-- Amount + Quick Presets (Hick's & Fitts's Law) -->
+            <div class="form-group" id="g-amount">
+              <label class="form-label" for="tx-amount">
+                <span>Amount <span class="required">*</span></span>
+                <span class="text-muted" style="font-size:0.78rem;font-weight:500;">Quick add presets below</span>
+              </label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix" id="amount-currency">PKR</span>
+                <input
+                  type="number"
+                  id="tx-amount"
+                  class="form-control tabular"
+                  style="font-size:1.3rem;font-weight:700;padding-top:12px;padding-bottom:12px;"
+                  placeholder="0"
+                  min="1"
+                  step="1"
+                  required
+                />
+              </div>
+              <div class="chip-row" style="margin-top:10px;" aria-label="Quick amount presets">
+                <button type="button" class="chip preset-btn" data-add="500">+500</button>
+                <button type="button" class="chip preset-btn" data-add="1000">+1,000</button>
+                <button type="button" class="chip preset-btn" data-add="2500">+2,500</button>
+                <button type="button" class="chip preset-btn" data-add="5000">+5,000</button>
+                <button type="button" class="chip preset-btn" data-add="10000">+10,000</button>
+              </div>
+              <div class="form-error" role="alert">Please enter a positive amount greater than 0.</div>
+            </div>
+
+            <!-- Title / Merchant -->
+            <div class="form-group" id="g-title">
+              <label class="form-label" for="tx-title">Title / Merchant <span class="required">*</span></label>
+              <input
+                type="text"
+                id="tx-title"
+                class="form-control"
+                placeholder="e.g., Imtiaz Grocery Run or PSO Fuel Refill"
+                maxlength="80"
+                required
+              />
+              <div class="form-error" role="alert">Please enter a short description (at least 2 characters).</div>
+            </div>
+
+            <!-- Visual Category Selector (Recognition rather than Recall) -->
+            <div class="form-group" id="g-category">
+              <label class="form-label">
+                <span>Category <span class="required">*</span></span>
+                <span class="text-primary" style="font-size:0.8rem;" id="selected-cat-label">Groceries &amp; Dining</span>
+              </label>
+              <div class="category-grid" id="category-grid" role="radiogroup" aria-label="Transaction category"></div>
+              <div class="form-error" role="alert">Please choose a category.</div>
+            </div>
+
+            <!-- Wallet & Date Row -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:14px;">
+              <div class="form-group" id="g-wallet">
+                <label class="form-label" for="tx-wallet">Wallet / Account <span class="required">*</span></label>
+                <select id="tx-wallet" class="form-control" required></select>
+                <div class="form-error" role="alert">Select a wallet for this transaction.</div>
+              </div>
+
+              <div class="form-group" id="g-date">
+                <label class="form-label" for="tx-date">Date <span class="required">*</span></label>
+                <input type="date" id="tx-date" class="form-control tabular" required />
+                <div class="form-error" role="alert">Please select a valid date.</div>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+              <label class="form-label" for="tx-note">
+                <span>Notes</span>
+                <span class="text-muted tabular" id="note-char-count" style="font-weight:500;font-size:0.78rem;">0 / 140</span>
+              </label>
+              <textarea id="tx-note" class="form-control" rows="2" maxlength="140" placeholder="Add receipt detail, split info, or context..."></textarea>
+            </div>
+
+            <!-- Action Row -->
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+              <button type="submit" class="btn btn-primary btn-lg" id="submit-tx-btn">Save Expense</button>
+              <button type="button" class="btn btn-secondary" id="save-another-btn">Save &amp; Add Another</button>
+              <a href="dashboard.html" class="btn btn-ghost" style="margin-left:auto;">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column: Real-Time Budget Impact Preview (HCI Error Prevention) -->
+        <aside class="stack-col" aria-label="Live budget and wallet impact preview">
+          <section class="card" id="impact-card">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <div class="eyebrow">Live Feedback</div>
+                <h2 class="card-title" style="margin-top:3px;">Budget Impact Preview</h2>
+              </div>
+              <span class="badge badge-safe" id="impact-status-badge">Within Limit</span>
+            </div>
+
+            <div id="impact-expense-view">
+              <div style="padding:14px;background-color:var(--bg-canvas);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;">
+                <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:4px;" id="impact-cat-name">Groceries &amp; Dining</div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                  <span class="tabular" style="font-size:1.35rem;font-weight:700;" id="impact-projected-amt">PKR 0</span>
+                  <span class="tabular text-muted" style="font-size:0.82rem;" id="impact-limit-amt">of PKR 22,000 limit</span>
+                </div>
+                <div class="progress-track lg">
+                  <div class="progress-fill" id="impact-bar" style="width:0%;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-top:7px;">
+                  <span class="tabular" id="impact-current-note">Current: PKR 0</span>
+                  <span class="tabular" id="impact-pct-note">0% after entry</span>
+                </div>
+              </div>
+
+              <div id="impact-guidance" style="font-size:0.86rem;color:var(--text-secondary);line-height:1.55;margin-bottom:16px;">
+                Enter an amount to preview how this transaction affects your category and monthly budget.
+              </div>
+            </div>
+
+            <div id="impact-income-view" style="display:none;margin-bottom:16px;">
+              <div style="padding:14px;background-color:var(--primary-soft);border:1px solid var(--primary-border);border-radius:var(--radius-sm);">
+                <div style="font-size:0.8rem;font-weight:700;color:var(--primary);margin-bottom:4px;">INCOME ADDITION</div>
+                <div class="tabular" style="font-size:1.3rem;font-weight:700;" id="impact-income-amt">+PKR 0</div>
+                <p style="margin:5px 0 0;font-size:0.83rem;color:var(--text-secondary);">Increases your selected wallet balance and improves your monthly savings rate.</p>
+              </div>
+            </div>
+
+            <!-- Wallet Balance Before / After -->
+            <div style="padding-top:14px;border-top:1px solid var(--border);">
+              <div class="eyebrow" style="margin-bottom:10px;">Wallet Balance Change</div>
+              <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:6px;">
+                <span class="text-secondary" id="impact-wallet-name">HBL Current Account</span>
+                <span class="tabular" id="impact-wallet-before">PKR 0</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:700;">
+                <span>Balance After Entry</span>
+                <span class="tabular" id="impact-wallet-after">PKR 0</span>
+              </div>
+              <div id="impact-wallet-warn" style="display:none;margin-top:10px;padding:9px 11px;border-radius:var(--radius-xs);background-color:var(--danger-soft);border:1px solid var(--danger-border);color:var(--danger);font-size:0.8rem;font-weight:600;">
+                Warning: This expense exceeds the selected wallet's available balance.
+              </div>
+            </div>
+          </section>
+
+          <section class="card" style="background-color:var(--bg-sidebar);">
+            <div class="eyebrow" style="margin-bottom:6px;">HCI Usability Tip</div>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);line-height:1.6;">
+              Every transaction logged here immediately updates your <strong>Dashboard</strong>, <strong>Monthly Budget Planner</strong>, and <strong>Transactions History</strong> — and can always be edited or undone later.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const CS = window.ClearSpend;
+      CS.renderAppShell('add-expense');
+
+      const state = CS.getState();
+      let txType = 'expense';
+      let selectedCategoryId = 'groceries';
+
+      const amountEl = document.getElementById('tx-amount');
+      const titleEl = document.getElementById('tx-title');
+      const walletEl = document.getElementById('tx-wallet');
+      const dateEl = document.getElementById('tx-date');
+      const noteEl = document.getElementById('tx-note');
+      const catGridEl = document.getElementById('category-grid');
+      const tabExpense = document.getElementById('tab-expense');
+      const tabIncome = document.getElementById('tab-income');
+
+      document.getElementById('amount-currency').textContent = state.user.currency;
+      dateEl.value = CS.relDate(new Date().getDate());
+
+      function populateWallets() {
+        const s = CS.getState();
+        const prev = walletEl.value;
+        walletEl.innerHTML = s.wallets.map(w =>
+          `<option value="${w.id}">${CS.escapeHtml(w.name)} (${CS.formatMoney(w.balance)})</option>`
+        ).join('');
+        if (prev && s.wallets.some(w => w.id === prev)) walletEl.value = prev;
+      }
+
+      function renderCategories() {
+        const s = CS.getState();
+        const cats = s.categories.filter(c => c.type === txType);
+        if (!cats.some(c => c.id === selectedCategoryId)) {
+          selectedCategoryId = cats[0] ? cats[0].id : '';
+        }
+
+        catGridEl.innerHTML = cats.map(c => `
+          <button
+            type="button"
+            class="category-option ${c.id === selectedCategoryId ? 'selected' : ''}"
+            data-cat="${c.id}"
+            role="radio"
+            aria-checked="${c.id === selectedCategoryId}"
+          >
+            <span style="color:${c.color};">${CS.ICONS[c.icon] || CS.ICONS.list}</span>
+            <span>${CS.escapeHtml(c.name)}</span>
+          </button>
+        `).join('');
+
+        const activeCat = CS.getCategory(s, selectedCategoryId);
+        document.getElementById('selected-cat-label').textContent = activeCat.name;
+
+        catGridEl.querySelectorAll('.category-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedCategoryId = btn.dataset.cat;
+            renderCategories();
+            updateImpactPreview();
+          });
+        });
+      }
+
+      function updateImpactPreview() {
+        const s = CS.getState();
+        const amt = Math.max(0, Number(amountEl.value) || 0);
+        const wallet = CS.getWallet(s, walletEl.value);
+        const cat = CS.getCategory(s, selectedCategoryId);
+
+        const expView = document.getElementById('impact-expense-view');
+        const incView = document.getElementById('impact-income-view');
+        const statusBadge = document.getElementById('impact-status-badge');
+
+        if (txType === 'expense') {
+          expView.style.display = 'block';
+          incView.style.display = 'none';
+
+          const currentSpent = CS.getCategorySpending(s, cat.id);
+          const projected = currentSpent + amt;
+          const limit = Number(cat.budget) || 0;
+          const pct = limit > 0 ? Math.round((projected / limit) * 100) : 0;
+
+          document.getElementById('impact-cat-name').textContent = cat.name;
+          document.getElementById('impact-projected-amt').textContent = CS.formatMoney(projected);
+          document.getElementById('impact-limit-amt').textContent = limit > 0 ? `of ${CS.formatMoney(limit)} limit` : 'No fixed category cap';
+          document.getElementById('impact-current-note').textContent = `Current: ${CS.formatMoney(currentSpent)}`;
+          document.getElementById('impact-pct-note').textContent = limit > 0 ? `${pct}% after entry` : 'Untracked limit';
+
+          const bar = document.getElementById('impact-bar');
+          const guidance = document.getElementById('impact-guidance');
+          bar.style.width = Math.min(pct, 100) + '%';
+
+          if (limit > 0 && pct >= 100) {
+            bar.className = 'progress-fill danger';
+            statusBadge.className = 'badge badge-danger';
+            statusBadge.textContent = 'Over Budget';
+            guidance.innerHTML = `<strong class="text-danger">Over limit by ${CS.formatMoney(projected - limit)}:</strong> Saving this entry pushes <strong>${CS.escapeHtml(cat.name)}</strong> above its monthly target.`;
+          } else if (limit > 0 && pct >= s.user.alertThreshold) {
+            bar.className = 'progress-fill warn';
+            statusBadge.className = 'badge badge-warn';
+            statusBadge.textContent = 'Near Limit';
+            guidance.innerHTML = `<strong class="text-accent">Approaching cap:</strong> You will have <strong>${CS.formatMoney(limit - projected)}</strong> left in ${CS.escapeHtml(cat.name)} for the rest of the month.`;
+          } else {
+            bar.className = 'progress-fill';
+            statusBadge.className = 'badge badge-safe';
+            statusBadge.textContent = 'Within Limit';
+            guidance.innerHTML = limit > 0
+              ? `Comfortable pace: <strong>${CS.formatMoney(limit - projected)}</strong> will remain available in ${CS.escapeHtml(cat.name)}.`
+              : 'This transaction will be recorded in your monthly ledger.';
+          }
+        } else {
+          expView.style.display = 'none';
+          incView.style.display = 'block';
+          statusBadge.className = 'badge badge-safe';
+          statusBadge.textContent = 'Income Entry';
+          document.getElementById('impact-income-amt').textContent = '+' + CS.formatMoney(amt);
+        }
+
+        // Wallet Before / After
+        const afterBal = Number(wallet.balance) + (txType === 'income' ? amt : -amt);
+        document.getElementById('impact-wallet-name').textContent = wallet.name;
+        document.getElementById('impact-wallet-before').textContent = CS.formatMoney(wallet.balance);
+        const afterEl = document.getElementById('impact-wallet-after');
+        afterEl.textContent = CS.formatMoney(afterBal);
+        afterEl.style.color = afterBal < 0 ? 'var(--danger)' : 'var(--text-primary)';
+        document.getElementById('impact-wallet-warn').style.display = (txType === 'expense' && afterBal < 0) ? 'block' : 'none';
+      }
+
+      function setMode(mode) {
+        txType = mode;
+        const isExp = mode === 'expense';
+        tabExpense.classList.toggle('active', isExp);
+        tabExpense.setAttribute('aria-selected', String(isExp));
+        tabIncome.classList.toggle('active', !isExp);
+        tabIncome.setAttribute('aria-selected', String(!isExp));
+
+        document.getElementById('tx-mode-hint').textContent = isExp
+          ? 'Deducts from selected wallet'
+          : 'Adds to selected wallet';
+        document.getElementById('submit-tx-btn').textContent = isExp ? 'Save Expense' : 'Save Income';
+
+        renderCategories();
+        updateImpactPreview();
+      }
+
+      tabExpense.addEventListener('click', () => setMode('expense'));
+      tabIncome.addEventListener('click', () => setMode('income'));
+
+      // Quick amount presets
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const add = Number(btn.dataset.add);
+          const current = Math.max(0, Number(amountEl.value) || 0);
+          amountEl.value = current + add;
+          document.getElementById('g-amount').classList.remove('has-error');
+          updateImpactPreview();
+        });
+      });
+
+      amountEl.addEventListener('input', () => {
+        if (Number(amountEl.value) > 0) document.getElementById('g-amount').classList.remove('has-error');
+        updateImpactPreview();
+      });
+      titleEl.addEventListener('input', () => {
+        if (titleEl.value.trim().length >= 2) document.getElementById('g-title').classList.remove('has-error');
+      });
+      walletEl.addEventListener('change', updateImpactPreview);
+
+      function validateAndSave(stayOnPage) {
+        const amt = Number(amountEl.value);
+        const title = titleEl.value.trim();
+        const date = dateEl.value;
+
+        const okAmt = amt > 0 && isFinite(amt);
+        const okTitle = title.length >= 2;
+        const okCat = Boolean(selectedCategoryId);
+        const okDate = Boolean(date);
+
+        document.getElementById('g-amount').classList.toggle('has-error', !okAmt);
+        document.getElementById('g-title').classList.toggle('has-error', !okTitle);
+        document.getElementById('g-category').classList.toggle('has-error', !okCat);
+        document.getElementById('g-date').classList.toggle('has-error', !okDate);
+
+        if (!okAmt || !okTitle || !okCat || !okDate) {
+          CS.showToast('Please fix the highlighted fields before saving.');
+          return;
+        }
+
+        const saved = CS.addTransaction({
+          type: txType,
+          title,
+          amount: amt,
+          categoryId: selectedCategoryId,
+          walletId: walletEl.value,
+          date,
+          note: noteEl.value.trim()
+        });
+
+        if (stayOnPage) {
+          amountEl.value = '';
+          titleEl.value = '';
+          noteEl.value = '';
+          populateWallets();
+          updateImpactPreview();
+          amountEl.focus();
+          CS.showToast(`Saved ${CS.formatMoney(saved.amount)} — ready for next entry.`, {
+            actionLabel: 'View Ledger',
+            onAction: () => { window.location.href = 'transactions.html'; }
+          });
+        } else {
+          CS.queueFlashToast(`Recorded ${txType}: "${saved.title}" (${CS.formatMoney(saved.amount)}).`);
+          window.location.href = 'transactions.html';
+        }
+      }
+
+      const noteCountEl = document.getElementById('note-char-count');
+      function syncNoteCounter() {
+        const len = noteEl.value.length;
+        noteCountEl.textContent = `${len} / 140`;
+        noteCountEl.style.color = len >= 125 ? 'var(--accent)' : 'var(--text-muted)';
+      }
+      noteEl.addEventListener('input', syncNoteCounter);
+
+      document.getElementById('copy-last-btn').addEventListener('click', () => {
+        const s = CS.getState();
+        const lastExp = s.transactions.find(t => t.type === 'expense');
+        if (!lastExp) {
+          CS.showToast('No previous expense found to copy.');
+          return;
+        }
+        setMode('expense');
+        amountEl.value = lastExp.amount;
+        titleEl.value = lastExp.title;
+        selectedCategoryId = lastExp.categoryId;
+        walletEl.value = lastExp.walletId;
+        noteEl.value = (lastExp.note || '').slice(0, 140);
+        document.getElementById('g-amount').classList.remove('has-error');
+        document.getElementById('g-title').classList.remove('has-error');
+        renderCategories();
+        updateImpactPreview();
+        syncNoteCounter();
+        CS.showToast(`Filled from "${lastExp.title}" (${CS.formatMoney(lastExp.amount)}).`);
+      });
+
+      document.getElementById('tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        validateAndSave(false);
+      });
+
+      document.getElementById('save-another-btn').addEventListener('click', () => {
+        validateAndSave(true);
+      });
+
+      populateWallets();
+      renderCategories();
+      updateImpactPreview();
+      syncNoteCounter();
+    })();
+  </script>
+</body>
+</html>

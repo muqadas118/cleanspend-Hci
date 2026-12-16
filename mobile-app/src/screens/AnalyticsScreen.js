@@ -308,11 +308,11 @@ export default function AnalyticsScreen() {
             </View>
             <View style={{ flexDirection: 'row', gap: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                <View style={{ width: 9, height: 9, borderRadius: 2, backgroundColor: '#14532D' }} />
+                <View style={{ width: 9, height: 9, borderRadius: 2, backgroundColor: '#0F5132' }} />
                 <Text style={{ fontSize: fs(11), color: colors.textSecondary }}>In</Text>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                <View style={{ width: 9, height: 9, borderRadius: 2, backgroundColor: '#C2591A' }} />
+                <View style={{ width: 9, height: 9, borderRadius: 2, backgroundColor: '#A16207' }} />
                 <Text style={{ fontSize: fs(11), color: colors.textSecondary }}>Out</Text>
               </View>
             </View>
@@ -347,11 +347,11 @@ export default function AnalyticsScreen() {
                 const expY = 20 + 132 - expH;
                 return (
                   <React.Fragment key={g.label}>
-                    <Rect x={cx - bw - 4} y={incY} width={bw} height={incH} rx="5" fill="#14532D" />
+                    <Rect x={cx - bw - 4} y={incY} width={bw} height={incH} rx="5" fill="#0F5132" />
                     <SvgText x={cx - bw / 2 - 4} y={incY - 5} textAnchor="middle" fill={colors.textSecondary} fontSize="10" fontWeight="700">
                       {Math.round(g.income / 1000)}k
                     </SvgText>
-                    <Rect x={cx + 4} y={expY} width={bw} height={expH} rx="5" fill="#C2591A" />
+                    <Rect x={cx + 4} y={expY} width={bw} height={expH} rx="5" fill="#A16207" />
                     <SvgText x={cx + bw / 2 + 4} y={expY - 5} textAnchor="middle" fill={colors.textSecondary} fontSize="10" fontWeight="700">
                       {Math.round(g.expense / 1000)}k
                     </SvgText>
@@ -403,12 +403,12 @@ export default function AnalyticsScreen() {
               y1={capY}
               x2={tW - padR}
               y2={capY}
-              stroke="#C2591A"
+              stroke="#A16207"
               strokeWidth="1.5"
               strokeDasharray="5 4"
             />
-            <Path d={areaPath} fill="rgba(20, 83, 45, 0.08)" />
-            <Path d={linePath} fill="none" stroke="#14532D" strokeWidth="2.4" />
+            <Path d={areaPath} fill="rgba(15, 81, 50, 0.08)" />
+            <Path d={linePath} fill="none" stroke="#0F5132" strokeWidth="2.4" />
 
             {trendPts.map((p, idx) => {
               const lbl = `${Math.round(p.value / 1000)}k`;
@@ -420,7 +420,7 @@ export default function AnalyticsScreen() {
                     cx={p.x}
                     cy={p.y}
                     r={idx === trendPts.length - 1 ? 5 : 3.8}
-                    fill={p.value > cap ? '#B91C1C' : '#14532D'}
+                    fill={p.value > cap ? '#A62626' : '#0F5132'}
                     stroke={colors.bgSurface}
                     strokeWidth="2"
                   />

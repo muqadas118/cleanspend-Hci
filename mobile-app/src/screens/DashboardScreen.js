@@ -44,13 +44,6 @@ export default function DashboardScreen() {
     .join('')
     .toUpperCase();
 
-  const budgetTone =
-    summary.budgetPct >= 100
-      ? 'danger'
-      : summary.budgetPct >= state.user.alertThreshold
-      ? 'warn'
-      : 'safe';
-
   const topCategories = state.categories
     .filter((c) => c.type === 'expense' && c.budget > 0)
     .map((c) => {
@@ -67,21 +60,24 @@ export default function DashboardScreen() {
     .slice(0, 5);
 
   const quickNav = [
-    { label: 'Log Entry', icon: 'plus-circle', route: 'AddTransaction', color: colors.primary },
-    { label: 'Budget', icon: 'sliders', route: 'Budget', color: '#7C4A2D' },
-    { label: 'Analytics', icon: 'bar-chart-2', route: 'Analytics', color: '#2D6A6A' },
-    { label: 'Bills', icon: 'calendar', route: 'Bills', color: colors.accent },
+    { label: 'Add Entry', icon: 'plus-circle', route: 'AddTransaction', color: '#0F5132', bg: '#E6F4EC' },
+    { label: 'Budget', icon: 'sliders', route: 'Budget', color: '#A16207', bg: '#FEF9E7' },
+    { label: 'Reports', icon: 'bar-chart-2', route: 'Analytics', color: '#115E59', bg: '#E6F3F2' },
+    { label: 'Bills', icon: 'calendar', route: 'Bills', color: '#334155', bg: '#EEF2F5' },
   ];
+
+  const isDark = state.user.theme === 'dark';
+  const heroBg = isDark ? '#153423' : '#0F5132';
 
   return (
     <ScreenScroll contentContainerStyle={{ paddingTop: 14 }}>
-      {/* Editorial Greeting Bar */}
+      {/* Clean Top Bar */}
       <View style={styles.topRow}>
         <View style={{ flex: 1 }}>
           <Text style={{ fontSize: fs(11), fontWeight: '700', color: colors.textMuted, letterSpacing: 0.7 }}>
             {formatMonthLabel(mk).toUpperCase()}
           </Text>
-          <Text style={{ fontSize: fs(22), fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.4 }}>
+          <Text style={{ fontSize: fs(22), fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.5 }}>
             Hello, {firstName}
           </Text>
         </View>
@@ -107,6 +103,129 @@ export default function DashboardScreen() {
         </View>
       </View>
 
+      {/* Signature Deep Pine Hero Balance Card */}
+      <View style={[styles.heroCard, { backgroundColor: heroBg }]}>
+        {/* Subtle decorative botanical corner highlight */}
+        <View style={styles.heroGlowCircle} />
+
+        <View style={styles.rowBetween}>
+          <Text style={{ fontSize: fs(11), fontWeight: '700', color: 'rgba(255,255,255,0.72)', letterSpacing: 0.8 }}>
+            TOTAL NET BALANCE
+          </Text>
+          <TouchableOpacity
+            onPress={() => navigate('Wallets')}
+            style={styles.heroWalletPill}
+          >
+            <Text style={{ fontSize: fs(11.5), fontWeight: '700', color: '#DDF9A8' }}>
+              {state.wallets.length} Wallets &rarr;
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <Text
+          style={[
+            TABULAR,
+            {
+              fontSize: fs(30),
+              fontWeight: '800',
+              color: '#FFFFFF',
+              letterSpacing: -0.8,
+              marginTop: 6,
+              marginBottom: 14,
+            },
+          ]}
+        >
+          {formatMoney(totalBalance)}
+        </Text>
+
+        {/* Embedded Monthly Spending Pace */}
+        <View style={styles.heroPaceBox}>
+          <View style={[styles.rowBetween, { marginBottom: 8 }]}>
+            <Text style={{ fontSize: fs(12), fontWeight: '700', color: 'rgba(255,255,255,0.88)' }}>
+              Monthly Spending Pace
+            </Text>
+            <View
+              style={[
+                styles.heroPctChip,
+                {
+                  backgroundColor:
+                    summary.budgetPct >= 100
+                      ? '#E06666'
+                      : summary.budgetPct >= state.user.alertThreshold
+                      ? '#EAB308'
+                      : '#9FE870',
+                },
+              ]}
+            >
+              <Text style={[TABULAR, { fontSize: fs(11), fontWeight: '800', color: '#0B2416' }]}>
+                {summary.budgetPct}% of cap
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.heroProgressTrack}>
+            <View
+              style={[
+                styles.heroProgressFill,
+                {
+                  width: `${Math.min(100, Math.max(0, summary.budgetPct))}%`,
+                  backgroundColor:
+                    summary.budgetPct >= 100
+                      ? '#FCA5A5'
+                      : summary.budgetPct >= state.user.alertThreshold
+                      ? '#FDE047'
+                      : '#9FE870',
+                },
+              ]}
+            />
+          </View>
+
+          <View style={[styles.rowBetween, { marginTop: 9 }]}>
+            <Text style={[TABULAR, { fontSize: fs(12), color: 'rgba(255,255,255,0.8)' }]}>
+              Spent: <Text style={{ fontWeight: '800', color: '#FFFFFF' }}>{formatMoney(summary.expense)}</Text>
+            </Text>
+            <Text style={[TABULAR, { fontSize: fs(12), fontWeight: '800', color: '#9FE870' }]}>
+              {summary.remaining >= 0
+                ? `${formatMoney(summary.remaining)} left`
+                : `${formatMoney(Math.abs(summary.remaining))} over`}
+            </Text>
+          </View>
+
+          <View style={styles.heroDailyRow}>
+            <Text style={{ fontSize: fs(11.5), color: 'rgba(255,255,255,0.75)', fontWeight: '600' }}>
+              Daily safe allowance ({daysLeft}d left)
+            </Text>
+            <View style={styles.heroDailyPill}>
+              <Text style={[TABULAR, { fontSize: fs(11.5), fontWeight: '800', color: '#0B2416' }]}>
+                {summary.remaining >= 0 ? `${formatMoney(dailySafe)} / day` : 'Cap Reached'}
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+
+      {/* Clean Income & Savings Pair */}
+      <View style={styles.kpiPair}>
+        <View style={[styles.miniKpi, { borderColor: colors.border, backgroundColor: colors.bgSurface }]}>
+          <View style={styles.rowBetween}>
+            <Text style={{ fontSize: fs(11), color: colors.textMuted, fontWeight: '700' }}>INCOME</Text>
+            <Feather name="arrow-down-left" size={14} color={colors.primary} />
+          </View>
+          <Text style={[TABULAR, { fontSize: fs(17), fontWeight: '800', color: colors.primary, marginTop: 4 }]}>
+            {formatMoney(summary.income)}
+          </Text>
+        </View>
+        <View style={[styles.miniKpi, { borderColor: colors.border, backgroundColor: colors.bgSurface }]}>
+          <View style={styles.rowBetween}>
+            <Text style={{ fontSize: fs(11), color: colors.textMuted, fontWeight: '700' }}>SAVED</Text>
+            <Feather name="trending-up" size={14} color="#115E59" />
+          </View>
+          <Text style={[TABULAR, { fontSize: fs(17), fontWeight: '800', color: colors.textPrimary, marginTop: 4 }]}>
+            {summary.savingsRate}% retained
+          </Text>
+        </View>
+      </View>
+
       {/* Proactive Budget Alert Card */}
       {warnings.length > 0 && (
         <TouchableOpacity
@@ -124,121 +243,22 @@ export default function DashboardScreen() {
             name="alert-triangle"
             size={18}
             color={warnings[0].exceeded ? colors.danger : colors.accent}
-            style={{ marginTop: 2 }}
+            style={{ marginTop: 1 }}
           />
           <View style={{ flex: 1 }}>
             <Text style={{ fontSize: fs(13), fontWeight: '700', color: colors.textPrimary }}>
               {warnings[0].exceeded ? 'Limit Exceeded' : 'Near Limit'}: {warnings[0].category.name} ({warnings[0].pct}%)
             </Text>
-            <Text style={[TABULAR, { fontSize: fs(12), color: colors.textSecondary, marginTop: 2 }]}>
+            <Text style={[TABULAR, { fontSize: fs(11.5), color: colors.textSecondary, marginTop: 2 }]}>
               {formatMoney(warnings[0].spent)} of {formatMoney(warnings[0].budget)} used
-              {warnings.length > 1 ? ` · +${warnings.length - 1} more alert` : ''}
+              {warnings.length > 1 ? ` · +${warnings.length - 1} more` : ''}
             </Text>
           </View>
           <Feather name="chevron-right" size={18} color={colors.textSecondary} />
         </TouchableOpacity>
       )}
 
-      {/* Main Balance & Monthly Pace Hero Card */}
-      <Card style={{ padding: 18 }}>
-        <View style={styles.rowBetween}>
-          <Text style={{ fontSize: fs(11.5), fontWeight: '700', color: colors.textMuted, letterSpacing: 0.6 }}>
-            TOTAL NET BALANCE
-          </Text>
-          <TouchableOpacity onPress={() => navigate('Wallets')}>
-            <Text style={{ fontSize: fs(12), fontWeight: '700', color: colors.primary }}>
-              {state.wallets.length} Wallets &rarr;
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        <Text
-          style={[
-            TABULAR,
-            {
-              fontSize: fs(28),
-              fontWeight: '800',
-              color: colors.textPrimary,
-              letterSpacing: -0.6,
-              marginTop: 4,
-              marginBottom: 14,
-            },
-          ]}
-        >
-          {formatMoney(totalBalance)}
-        </Text>
-
-        {/* Spent vs Budget Bar */}
-        <View
-          style={[
-            styles.paceBox,
-            { backgroundColor: colors.bgCanvas, borderColor: colors.border },
-          ]}
-        >
-          <View style={[styles.rowBetween, { marginBottom: 8 }]}>
-            <Text style={{ fontSize: fs(12), fontWeight: '700', color: colors.textSecondary }}>
-              Monthly Spending Pace
-            </Text>
-            <Badge label={`${summary.budgetPct}% of cap`} tone={budgetTone} />
-          </View>
-          <ProgressBar pct={summary.budgetPct} tone={budgetTone} height={9} />
-          <View style={[styles.rowBetween, { marginTop: 8 }]}>
-            <Text style={[TABULAR, { fontSize: fs(12), color: colors.textSecondary }]}>
-              Spent: <Text style={{ fontWeight: '700', color: colors.textPrimary }}>{formatMoney(summary.expense)}</Text>
-            </Text>
-            <Text
-              style={[
-                TABULAR,
-                {
-                  fontSize: fs(12),
-                  fontWeight: '700',
-                  color: summary.remaining < 0 ? colors.danger : colors.primary,
-                },
-              ]}
-            >
-              {summary.remaining >= 0
-                ? `${formatMoney(summary.remaining)} left`
-                : `${formatMoney(Math.abs(summary.remaining))} over`}
-            </Text>
-          </View>
-          <View
-            style={[
-              styles.rowBetween,
-              { marginTop: 8, paddingTop: 8, borderTopWidth: 1, borderTopColor: colors.border },
-            ]}
-          >
-            <Text style={{ fontSize: fs(11.5), color: colors.textMuted, fontWeight: '600' }}>
-              Daily safe allowance ({daysLeft}d left)
-            </Text>
-            <Badge
-              label={summary.remaining >= 0 ? `${formatMoney(dailySafe)} / day` : 'Cap Reached'}
-              tone={summary.remaining >= 0 ? 'safe' : 'danger'}
-            />
-          </View>
-        </View>
-
-        {/* Income & Savings Mini KPI Pair */}
-        <View style={styles.kpiPair}>
-          <View style={[styles.miniKpi, { borderColor: colors.border, backgroundColor: colors.bgCanvas }]}>
-            <Text style={{ fontSize: fs(11), color: colors.textMuted, fontWeight: '600' }}>
-              Monthly Income
-            </Text>
-            <Text style={[TABULAR, { fontSize: fs(15), fontWeight: '800', color: colors.primary, marginTop: 2 }]}>
-              {formatMoney(summary.income)}
-            </Text>
-          </View>
-          <View style={[styles.miniKpi, { borderColor: colors.border, backgroundColor: colors.bgCanvas }]}>
-            <Text style={{ fontSize: fs(11), color: colors.textMuted, fontWeight: '600' }}>
-              Savings Rate
-            </Text>
-            <Text style={[TABULAR, { fontSize: fs(15), fontWeight: '800', color: colors.textPrimary, marginTop: 2 }]}>
-              {summary.savingsRate}% retained
-            </Text>
-          </View>
-        </View>
-      </Card>
-
-      {/* Thumb-Friendly Quick Actions */}
+      {/* Fresh Botanical Quick Action Tiles */}
       <View style={styles.quickGrid}>
         {quickNav.map((item) => (
           <TouchableOpacity
@@ -251,8 +271,13 @@ export default function DashboardScreen() {
               { backgroundColor: colors.bgSurface, borderColor: colors.border },
             ]}
           >
-            <View style={[styles.quickIcon, { backgroundColor: colors.bgCanvas }]}>
-              <Feather name={item.icon} size={18} color={item.color} />
+            <View
+              style={[
+                styles.quickIcon,
+                { backgroundColor: isDark ? colors.bgSubtle : item.bg },
+              ]}
+            >
+              <Feather name={item.icon} size={18} color={isDark ? colors.primary : item.color} />
             </View>
             <Text style={{ fontSize: fs(11.5), fontWeight: '700', color: colors.textPrimary, marginTop: 6 }}>
               {item.label}
@@ -320,7 +345,7 @@ export default function DashboardScreen() {
               Recent Activity
             </Text>
             <Text style={{ fontSize: fs(12), color: colors.textMuted }}>
-              Tap any entry to inspect in ledger
+              Tap any entry to view or edit
             </Text>
           </View>
           <TouchableOpacity
@@ -449,12 +474,89 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  heroCard: {
+    borderRadius: 20,
+    padding: 18,
+    marginBottom: 12,
+    overflow: 'hidden',
+    position: 'relative',
+    shadowColor: '#0F5132',
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 4,
+  },
+  heroGlowCircle: {
+    position: 'absolute',
+    top: -42,
+    right: -36,
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    backgroundColor: 'rgba(159, 232, 112, 0.14)',
+  },
+  heroWalletPill: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.18)',
+  },
+  heroPaceBox: {
+    padding: 13,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.09)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.15)',
+  },
+  heroPctChip: {
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  heroProgressTrack: {
+    height: 8,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    overflow: 'hidden',
+  },
+  heroProgressFill: {
+    height: '100%',
+    borderRadius: 999,
+  },
+  heroDailyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 10,
+    paddingTop: 9,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255,255,255,0.14)',
+  },
+  heroDailyPill: {
+    backgroundColor: '#9FE870',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  kpiPair: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 12,
+  },
+  miniKpi: {
+    flex: 1,
+    padding: 13,
+    borderRadius: 14,
+    borderWidth: 1,
+  },
   alertCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     padding: 13,
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
     marginBottom: 14,
   },
@@ -464,22 +566,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 8,
   },
-  paceBox: {
-    padding: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-    marginBottom: 12,
-  },
-  kpiPair: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  miniKpi: {
-    flex: 1,
-    padding: 11,
-    borderRadius: 10,
-    borderWidth: 1,
-  },
   quickGrid: {
     flexDirection: 'row',
     gap: 9,
@@ -487,17 +573,17 @@ const styles = StyleSheet.create({
   },
   quickTile: {
     flex: 1,
-    minHeight: 74,
-    borderRadius: 12,
+    minHeight: 78,
+    borderRadius: 14,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,
   },
   quickIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 9,
+    width: 38,
+    height: 38,
+    borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
   },

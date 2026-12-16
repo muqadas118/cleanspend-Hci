@@ -30,14 +30,14 @@ export function PhoneShell({ children }) {
   const frameHeight = Math.min(height - 32, 860);
 
   return (
-    <View style={[styles.webBackdrop, { backgroundColor: '#E7E3DA' }]}>
+    <View style={[styles.webBackdrop, { backgroundColor: '#E4EBE6' }]}>
       <View
         style={[
           styles.phoneFrame,
           {
             height: frameHeight,
             backgroundColor: theme.colors.bgCanvas,
-            borderColor: '#C8C2B5',
+            borderColor: '#C4D0C7',
           },
         ]}
       >
@@ -54,7 +54,7 @@ export function PhoneShell({ children }) {
           <Text style={[styles.mockTime, TABULAR, { color: theme.colors.textPrimary }]}>
             9:41
           </Text>
-          <View style={styles.mockPill} />
+          <View style={[styles.mockPill, { backgroundColor: '#C8D3CB' }]} />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <Feather name="wifi" size={12} color={theme.colors.textSecondary} />
             <Feather name="battery" size={14} color={theme.colors.textSecondary} />
@@ -300,14 +300,14 @@ export function InputField({
   );
 }
 
-export function CategoryIcon({ icon = 'tag', color = '#14532D', size = 38 }) {
+export function CategoryIcon({ icon = 'tag', color = '#0F5132', size = 38 }) {
   const { theme } = useClearSpend();
   return (
     <View
       style={{
         width: size,
         height: size,
-        borderRadius: 10,
+        borderRadius: 12,
         backgroundColor: theme.colors.bgCanvas,
         borderWidth: 1,
         borderColor: theme.colors.border,
@@ -360,7 +360,16 @@ export function BottomTabBar() {
               accessibilityLabel="Add Transaction"
               style={styles.centerTabSlot}
             >
-              <View style={[styles.centerFab, { backgroundColor: colors.primary }]}>
+              <View
+                style={[
+                  styles.centerFab,
+                  {
+                    backgroundColor: colors.primary,
+                    borderWidth: 2,
+                    borderColor: colors.spark || '#9FE870',
+                  },
+                ]}
+              >
                 <Feather name="plus" size={22} color={colors.textOnPrimary} />
               </View>
               <Text style={{ fontSize: fs(10), fontWeight: '700', color: colors.primary, marginTop: 2 }}>
@@ -380,10 +389,15 @@ export function BottomTabBar() {
             accessibilityLabel={tab.label}
             style={styles.tabItem}
           >
-            <View style={{ position: 'relative' }}>
+            <View
+              style={[
+                styles.tabIconPill,
+                isActive && { backgroundColor: colors.primarySoft },
+              ]}
+            >
               <Feather
                 name={tab.icon}
-                size={20}
+                size={19}
                 color={isActive ? colors.primary : colors.textMuted}
               />
               {tab.badge > 0 && (
@@ -399,7 +413,7 @@ export function BottomTabBar() {
                 fontSize: fs(10.5),
                 fontWeight: isActive ? '700' : '500',
                 color: isActive ? colors.primary : colors.textMuted,
-                marginTop: 3,
+                marginTop: 2,
               }}
             >
               {tab.label}
@@ -482,13 +496,13 @@ const styles = StyleSheet.create({
   phoneFrame: {
     width: '100%',
     maxWidth: 420,
-    borderRadius: 28,
+    borderRadius: 32,
     borderWidth: 1.5,
     overflow: 'hidden',
-    shadowColor: '#1A1D1A',
-    shadowOpacity: 0.14,
-    shadowRadius: 24,
-    shadowOffset: { width: 0, height: 10 },
+    shadowColor: '#0F5132',
+    shadowOpacity: 0.12,
+    shadowRadius: 28,
+    shadowOffset: { width: 0, height: 12 },
     elevation: 8,
   },
   mockStatusBar: {
@@ -533,10 +547,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   card: {
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     padding: 16,
     marginBottom: 14,
+    shadowColor: '#0F5132',
+    shadowOpacity: 0.04,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 1,
   },
   badge: {
     paddingHorizontal: 9,
@@ -583,28 +602,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  tabIconPill: {
+    position: 'relative',
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   centerTabSlot: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: -12,
+    marginTop: -14,
   },
   centerFab: {
-    width: 46,
-    height: 46,
-    borderRadius: 14,
+    width: 48,
+    height: 48,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#14532D',
-    shadowOpacity: 0.22,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 4,
+    shadowColor: '#0F5132',
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 5,
   },
   tabBadge: {
     position: 'absolute',
-    top: -5,
-    right: -9,
+    top: -2,
+    right: 2,
     minWidth: 16,
     height: 16,
     borderRadius: 8,

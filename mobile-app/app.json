@@ -26,8 +26,8 @@
       "output": "single",
       "name": "ClearSpend - Expense & Budget Planner",
       "shortName": "ClearSpend",
-      "themeColor": "#14532D",
-      "backgroundColor": "#F6F5F0"
+      "backgroundColor": "#F7F9F7",
+      "themeColor": "#0F5132"
     }
   }
 }

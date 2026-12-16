@@ -62,9 +62,9 @@ export default function MoreScreen() {
     },
     {
       icon: 'eye',
-      color: '#2D6A6A',
-      title: 'Inclusive Accessibility Controls',
-      body: 'Open Settings anytime to switch between Warm Ledger Light, Calm Slate Dark, WCAG AAA High-Contrast mode, and +13% Large Readable Typography.',
+      color: '#115E59',
+      title: 'Display & Accessibility',
+      body: 'Open Settings anytime to switch between Light Mode, Dark Mode, WCAG AAA High-Contrast view, and +13% Larger Text.',
     },
   ];
 

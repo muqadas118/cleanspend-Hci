@@ -47,12 +47,12 @@ export default function SettingsScreen() {
 
   function toggleDark(val) {
     updateUser({ theme: val ? 'dark' : 'light', highContrast: val ? false : state.user.highContrast });
-    showSnackbar(val ? 'Switched to Calm Slate Dark theme.' : 'Switched to Warm Ledger Light theme.');
+    showSnackbar(val ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
   }
 
   function toggleHighContrast(val) {
     updateUser({ highContrast: val, theme: val ? 'light' : state.user.theme });
-    showSnackbar(val ? 'WCAG AAA High-Contrast mode enabled.' : 'Standard Warm Ledger contrast restored.');
+    showSnackbar(val ? 'WCAG AAA High-Contrast mode enabled.' : 'Standard contrast restored.');
   }
 
   function toggleLargeFont(val) {
@@ -189,10 +189,10 @@ export default function SettingsScreen() {
           <View style={[styles.toggleRow, { borderBottomColor: colors.border }]}>
             <View style={{ flex: 1, marginRight: 12 }}>
               <Text style={{ fontSize: fs(13.5), fontWeight: '700', color: colors.textPrimary }}>
-                Calm Slate Dark Theme
+                Dark Mode
               </Text>
               <Text style={{ fontSize: fs(11.5), color: colors.textMuted, marginTop: 2 }}>
-                Low-glare warm dark interface for night use
+                Low-glare dark appearance for night use
               </Text>
             </View>
             <Switch

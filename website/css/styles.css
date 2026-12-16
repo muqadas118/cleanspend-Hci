@@ -1985,171 +1985,166 @@ select.form-control {
 }
 
 /* ==========================================================================
-   Interactive Cute 3D Clay Piggy-Bank & Spinning Golden Rupee Coins Diorama
+   Interactive 3D Glass Savings Jar, Stacked Coins & Growing Sprout Diorama
    ========================================================================== */
 .hero-3d-stage {
-  perspective: 1100px;
+  perspective: 1150px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 12px 0 8px;
+  padding: 10px 0 6px;
 }
 
-.piggy-scene {
+.jar-scene {
   position: relative;
   width: 100%;
-  max-width: 470px;
-  min-height: 410px;
+  max-width: 472px;
+  min-height: 430px;
   border-radius: 26px;
-  background: radial-gradient(circle at 30% 24%, #FFFFFF 0%, #EDF5EE 62%, #E2EDE4 100%);
+  background:
+    radial-gradient(circle at 26% 18%, #FFFFFF 0%, #EEF6F0 54%, #E1EFE5 100%);
   border: 1px solid var(--border-strong);
   box-shadow:
-    0 24px 48px rgba(15, 81, 50, 0.09),
-    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    0 24px 50px rgba(15, 81, 50, 0.09),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   transform-style: preserve-3d;
   transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   overflow: visible;
-  padding: 26px 22px 22px;
+  padding: 24px 22px 20px;
   cursor: pointer;
   user-select: none;
 }
 
-.piggy-pedestal {
+.jar-pedestal {
   position: relative;
-  width: 268px;
-  height: 230px;
+  width: 280px;
+  height: 286px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateZ(34px);
+  transform: translateZ(36px);
   transform-style: preserve-3d;
 }
 
-.piggy-ground-shadow {
+.jar-ground-shadow {
   position: absolute;
   bottom: 12px;
-  width: 185px;
-  height: 28px;
+  width: 190px;
+  height: 30px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(15, 81, 50, 0.24) 0%, rgba(15, 81, 50, 0) 72%);
-  animation: shadow-breathe 3.6s ease-in-out infinite;
+  background: radial-gradient(ellipse at center, rgba(15, 81, 50, 0.22) 0%, rgba(15, 81, 50, 0) 74%);
+  animation: shadow-breathe 3.8s ease-in-out infinite;
 }
 
-.piggy-svg-wrap {
+.jar-svg-wrap {
   position: relative;
-  width: 244px;
-  height: 210px;
-  animation: piggy-float 3.6s ease-in-out infinite;
-  filter: drop-shadow(0 18px 20px rgba(15, 81, 50, 0.16));
-  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 256px;
+  height: 274px;
+  animation: jar-float 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 18px 24px rgba(15, 81, 50, 0.14));
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.piggy-scene:hover .piggy-svg-wrap {
-  transform: scale(1.035);
+.jar-scene:hover .jar-svg-wrap {
+  transform: scale(1.03);
 }
 
-.piggy-svg-wrap.squish {
-  animation: piggy-squish 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+.jar-svg-wrap.bounce-grow {
+  animation: jar-bounce 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sprout-group {
+  transform-origin: 140px 142px;
+  animation: sprout-sway 4.4s ease-in-out infinite;
 }
 
 /* Spinning 3D Golden Rupee Coins */
 .coin-3d {
   position: absolute;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, #FFF7CC 0%, #F4C430 48%, #C48B11 100%);
   border: 2.5px solid #FFE58F;
   box-shadow:
     inset -3px -3px 6px rgba(133, 77, 14, 0.35),
-    inset 2px 2px 5px rgba(255, 255, 255, 0.75),
-    0 10px 18px rgba(161, 98, 7, 0.28);
+    inset 2px 2px 5px rgba(255, 255, 255, 0.78),
+    0 10px 18px rgba(161, 98, 7, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #6B4105;
   transform-style: preserve-3d;
   pointer-events: none;
 }
 
-.coin-3d-main {
-  top: -8px;
-  left: 50%;
-  margin-left: -22px;
-  animation: coin-hover 2.8s ease-in-out infinite;
+.coin-3d-top {
+  top: 2px;
+  right: 34px;
+  animation: coin-hover 3.2s ease-in-out infinite;
   transform: translateZ(56px);
 }
 
 .coin-3d-left {
-  width: 34px;
-  height: 34px;
-  font-size: 0.68rem;
-  top: 40px;
-  left: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 0.66rem;
+  top: 102px;
+  left: 4px;
   animation: coin-orbit-left 4.2s ease-in-out infinite;
   transform: translateZ(48px);
 }
 
-.coin-3d-right {
-  width: 30px;
-  height: 30px;
-  font-size: 0.62rem;
-  bottom: 54px;
-  right: 10px;
-  animation: coin-orbit-right 3.8s ease-in-out infinite;
-  transform: translateZ(44px);
-}
-
 .coin-drop-anim {
   position: absolute;
-  top: -22px;
+  top: 10px;
   left: 50%;
-  margin-left: -18px;
-  width: 36px;
-  height: 36px;
+  margin-left: -17px;
+  width: 34px;
+  height: 34px;
   z-index: 12;
-  animation: coin-drop-into-slot 520ms cubic-bezier(0.45, 0, 0.55, 1) forwards;
+  animation: coin-drop-jar 560ms cubic-bezier(0.45, 0, 0.55, 1) forwards;
 }
 
-/* Floating 3D Depth Pills */
+/* Floating 3D Depth Pills (Cleanly positioned — zero overlap!) */
 .float-pill-3d {
   position: absolute;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(255, 255, 255, 0.97);
   border: 1px solid var(--border-strong);
   border-radius: 14px;
-  padding: 10px 14px;
-  box-shadow: 0 14px 28px rgba(20, 28, 23, 0.1);
+  padding: 9px 13px;
+  box-shadow: 0 14px 28px rgba(20, 28, 23, 0.09);
   display: flex;
   align-items: center;
-  gap: 10px;
-  transform: translateZ(62px);
+  gap: 9px;
+  transform: translateZ(60px);
   pointer-events: none;
 }
 
 .float-pill-tl {
-  top: 18px;
+  top: 22px;
   left: -14px;
   animation: pill-bob-a 4.4s ease-in-out infinite;
 }
 
-.float-pill-br {
-  bottom: 112px;
+.float-pill-mr {
+  top: 162px;
   right: -14px;
   animation: pill-bob-b 4.8s ease-in-out infinite;
 }
 
 .float-pill-icon {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 9px;
   background-color: var(--primary-soft);
   color: var(--primary);
@@ -2160,16 +2155,16 @@ select.form-control {
 }
 
 .float-pill-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
-.piggy-interactive-bar {
+.jar-interactive-bar {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 6px;
   padding: 11px 15px;
   border-radius: 14px;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -2180,29 +2175,34 @@ select.form-control {
 
 .coin-spark-pop {
   position: absolute;
-  top: 6px;
+  top: 20px;
   left: 50%;
   transform: translateX(-50%) translateZ(75px);
   background-color: var(--primary);
   color: #FFFFFF;
   font-size: 0.78rem;
   font-weight: 700;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
   pointer-events: none;
-  animation: pop-up-fade 850ms ease-out forwards;
+  animation: pop-up-fade 880ms ease-out forwards;
 }
 
-@keyframes piggy-float {
+@keyframes jar-float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
+  50% { transform: translateY(-8px); }
 }
 
-@keyframes piggy-squish {
+@keyframes jar-bounce {
   0% { transform: scale(1, 1); }
-  30% { transform: scale(1.09, 0.88) translateY(5px); }
-  65% { transform: scale(0.96, 1.05) translateY(-6px); }
+  28% { transform: scale(1.06, 0.92) translateY(4px); }
+  62% { transform: scale(0.97, 1.04) translateY(-6px); }
   100% { transform: scale(1, 1); }
+}
+
+@keyframes sprout-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
 }
 
 @keyframes shadow-breathe {
@@ -2217,39 +2217,34 @@ select.form-control {
 
 @keyframes coin-orbit-left {
   0%, 100% { transform: translateZ(48px) translateY(0px) rotate(-8deg); }
-  50% { transform: translateZ(48px) translateY(-11px) rotate(10deg); }
+  50% { transform: translateZ(48px) translateY(-9px) rotate(8deg); }
 }
 
-@keyframes coin-orbit-right {
-  0%, 100% { transform: translateZ(44px) translateY(0px) rotate(10deg); }
-  50% { transform: translateZ(44px) translateY(-8px) rotate(-10deg); }
-}
-
-@keyframes coin-drop-into-slot {
-  0% { transform: translateY(-28px) scale(1.1) rotateY(0deg); opacity: 1; }
-  75% { transform: translateY(34px) scale(0.85) rotateY(320deg); opacity: 1; }
-  100% { transform: translateY(48px) scale(0.4) rotateY(360deg); opacity: 0; }
+@keyframes coin-drop-jar {
+  0% { transform: translateY(-16px) scale(1.05) rotateY(0deg); opacity: 1; }
+  70% { transform: translateY(120px) scale(0.82) rotateY(300deg); opacity: 0.95; }
+  100% { transform: translateY(156px) scale(0.55) rotateY(360deg); opacity: 0; }
 }
 
 @keyframes pill-bob-a {
-  0%, 100% { transform: translateZ(62px) translateY(0px); }
-  50% { transform: translateZ(62px) translateY(-6px); }
+  0%, 100% { transform: translateZ(60px) translateY(0px); }
+  50% { transform: translateZ(60px) translateY(-6px); }
 }
 
 @keyframes pill-bob-b {
-  0%, 100% { transform: translateZ(62px) translateY(0px); }
-  50% { transform: translateZ(62px) translateY(6px); }
+  0%, 100% { transform: translateZ(60px) translateY(0px); }
+  50% { transform: translateZ(60px) translateY(6px); }
 }
 
 @keyframes pop-up-fade {
   0% { opacity: 0; transform: translate(-50%, 6px) translateZ(75px); }
-  20% { opacity: 1; transform: translate(-50%, -6px) translateZ(75px); }
+  22% { opacity: 1; transform: translate(-50%, -6px) translateZ(75px); }
   100% { opacity: 0; transform: translate(-50%, -34px) translateZ(75px); }
 }
 
 @media (max-width: 860px) {
   .float-pill-tl { left: 6px; top: 10px; }
-  .float-pill-br { right: 6px; bottom: 72px; }
+  .float-pill-mr { right: 6px; top: 150px; }
 }
 
 @media print {

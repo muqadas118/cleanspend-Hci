@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'clearspend_ledger_v2';
+  const STORAGE_KEY = 'clearspend_ledger_v3';
 
   // Build YYYY-MM-DD relative to current month so demo data is always fresh
   function relDate(dayOfMonth, monthOffset = 0) {
@@ -111,23 +111,23 @@
         loggedIn: true
       },
       wallets: [
-        { id: 'w-hbl', name: 'HBL Current Account', type: 'Bank', balance: 164500, accent: '#14532D' },
-        { id: 'w-meezan', name: 'Meezan Savings', type: 'Savings', balance: 92000, accent: '#2D6A6A' },
-        { id: 'w-sadapay', name: 'SadaPay Digital', type: 'Digital', balance: 23400, accent: '#C2591A' },
-        { id: 'w-cash', name: 'Cash Wallet', type: 'Cash', balance: 9600, accent: '#6B5B3E' }
+        { id: 'w-hbl', name: 'HBL Current Account', type: 'Bank', balance: 164500, accent: '#0F5132' },
+        { id: 'w-meezan', name: 'Meezan Savings', type: 'Savings', balance: 92000, accent: '#115E59' },
+        { id: 'w-sadapay', name: 'SadaPay Digital', type: 'Digital', balance: 23400, accent: '#A16207' },
+        { id: 'w-cash', name: 'Cash Wallet', type: 'Cash', balance: 9600, accent: '#475569' }
       ],
       categories: [
-        { id: 'groceries', name: 'Groceries & Dining', type: 'expense', icon: 'groceries', color: '#14532D', budget: 22000 },
-        { id: 'housing', name: 'Rent & Housing', type: 'expense', icon: 'housing', color: '#7C4A2D', budget: 38000 },
-        { id: 'transport', name: 'Transport & Fuel', type: 'expense', icon: 'transport', color: '#B45309', budget: 12000 },
-        { id: 'utilities', name: 'Utilities & Wi-Fi', type: 'expense', icon: 'utilities', color: '#2D6A6A', budget: 14000 },
-        { id: 'health', name: 'Health & Pharmacy', type: 'expense', icon: 'health', color: '#9F3A3A', budget: 6000 },
-        { id: 'shopping', name: 'Shopping & Clothing', type: 'expense', icon: 'shopping', color: '#C2591A', budget: 8000 },
-        { id: 'education', name: 'Education & Books', type: 'expense', icon: 'education', color: '#3F5E3C', budget: 5000 },
-        { id: 'leisure', name: 'Leisure & Coffee', type: 'expense', icon: 'leisure', color: '#6B5B3E', budget: 5000 },
-        { id: 'salary', name: 'Monthly Salary', type: 'income', icon: 'salary', color: '#166534', budget: 0 },
-        { id: 'freelance', name: 'Freelance Design', type: 'income', icon: 'freelance', color: '#2D6A6A', budget: 0 },
-        { id: 'bonus', name: 'Bonus & Returns', type: 'income', icon: 'bonus', color: '#3F5E3C', budget: 0 }
+        { id: 'groceries', name: 'Groceries & Dining', type: 'expense', icon: 'groceries', color: '#0F5132', budget: 22000 },
+        { id: 'housing', name: 'Rent & Housing', type: 'expense', icon: 'housing', color: '#334155', budget: 38000 },
+        { id: 'transport', name: 'Transport & Fuel', type: 'expense', icon: 'transport', color: '#A16207', budget: 12000 },
+        { id: 'utilities', name: 'Utilities & Wi-Fi', type: 'expense', icon: 'utilities', color: '#115E59', budget: 14000 },
+        { id: 'health', name: 'Health & Pharmacy', type: 'expense', icon: 'health', color: '#3F6212', budget: 6000 },
+        { id: 'shopping', name: 'Shopping & Clothing', type: 'expense', icon: 'shopping', color: '#854D0E', budget: 8000 },
+        { id: 'education', name: 'Education & Books', type: 'expense', icon: 'education', color: '#1E4E4A', budget: 5000 },
+        { id: 'leisure', name: 'Leisure & Coffee', type: 'expense', icon: 'leisure', color: '#475569', budget: 5000 },
+        { id: 'salary', name: 'Monthly Salary', type: 'income', icon: 'salary', color: '#15803D', budget: 0 },
+        { id: 'freelance', name: 'Freelance Design', type: 'income', icon: 'freelance', color: '#115E59', budget: 0 },
+        { id: 'bonus', name: 'Bonus & Returns', type: 'income', icon: 'bonus', color: '#3F6212', budget: 0 }
       ],
       transactions: [
         { id: 'tx-101', type: 'income', title: 'Monthly Salary — Studio Pulse', amount: 125000, categoryId: 'salary', walletId: 'w-hbl', date: relDate(1), note: 'Direct bank deposit' },
@@ -495,7 +495,7 @@
             <span class="brand-mark">${ICONS.logo}</span>
             <div>
               <span class="brand-name">ClearSpend</span>
-              <span class="brand-tag">Warm Ledger · ${escapeHtml(state.user.currency)}</span>
+              <span class="brand-tag">Personal Finance · ${escapeHtml(state.user.currency)}</span>
             </div>
           </a>
 
@@ -589,11 +589,11 @@
             </div>
           </div>
 
-          <div class="eyebrow" style="margin-bottom:8px;">ClearSpend Usability Tips</div>
+          <div class="eyebrow" style="margin-bottom:8px;">Quick Tips</div>
           <ul style="margin:0;padding-left:18px;font-size:0.86rem;color:var(--text-secondary);line-height:1.65;">
-            <li><strong>Proactive Error Prevention:</strong> On <em>Add Transaction</em>, watch the Live Budget Impact panel before saving.</li>
-            <li><strong>Safe Error Recovery:</strong> Deleting transactions, paying bills, or transferring funds shows an <strong>Undo</strong> toast.</li>
-            <li><strong>Accessibility Controls:</strong> Visit <em>Settings</em> for Dark Theme, WCAG AAA High-Contrast mode, and Large Typography.</li>
+            <li><strong>Budget Preview:</strong> On <em>Add Transaction</em>, check the live budget bar on the right before hitting Save.</li>
+            <li><strong>Instant Undo:</strong> Deleted an entry or paid a bill by mistake? Tap <strong>Undo</strong> on the popup right away.</li>
+            <li><strong>Display Options:</strong> Visit <em>Settings</em> anytime for Dark Mode, High-Contrast view, or Larger Text.</li>
           </ul>
         </div>
         <div class="modal-footer">

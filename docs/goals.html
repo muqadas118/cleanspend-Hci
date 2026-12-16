@@ -155,7 +155,7 @@
         const circ = 2 * Math.PI * r;
         const clamped = Math.min(Math.max(pct, 0), 100);
         const offset = circ - (clamped / 100) * circ;
-        const color = isComplete ? '#14532D' : pct >= 50 ? '#14532D' : '#C2591A';
+        const color = isComplete ? '#0F5132' : pct >= 50 ? '#0F5132' : '#A16207';
 
         return `
           <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${clamped}% goal completion">

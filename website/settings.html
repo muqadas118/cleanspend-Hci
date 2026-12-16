@@ -98,8 +98,8 @@
 
             <div class="setting-row">
               <div>
-                <strong style="display:block;font-size:0.93rem;">Calm Slate Dark Theme</strong>
-                <span class="text-muted" style="font-size:0.81rem;">Switch between Warm Ledger light paper and low-glare dark mode.</span>
+                <strong style="display:block;font-size:0.93rem;">Dark Mode</strong>
+                <span class="text-muted" style="font-size:0.81rem;">Switch between crisp daylight mode and low-glare dark mode.</span>
               </div>
               <label class="switch" aria-label="Toggle dark theme">
                 <input type="checkbox" id="toggle-dark" />
@@ -261,7 +261,7 @@
         }
         CS.saveState(st);
         CS.applyPreferences(st);
-        CS.showToast(this.checked ? 'Switched to Calm Slate Dark theme.' : 'Switched to Warm Ledger Light theme.');
+        CS.showToast(this.checked ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
       });
 
       document.getElementById('toggle-contrast').addEventListener('change', function () {
@@ -273,7 +273,7 @@
         }
         CS.saveState(st);
         CS.applyPreferences(st);
-        CS.showToast(this.checked ? 'High-Contrast WCAG AAA mode enabled.' : 'Standard Warm Ledger contrast restored.');
+        CS.showToast(this.checked ? 'High-Contrast WCAG AAA mode enabled.' : 'Standard contrast restored.');
       });
 
       document.getElementById('toggle-fontsize').addEventListener('change', function () {

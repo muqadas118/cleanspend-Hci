@@ -1,56 +1,57 @@
 /* ==========================================================================
-   ClearSpend — Warm Ledger Editorial Design System
-   Personal Expense Tracker & Monthly Budget Planner (HCI Design Project)
-   Zero AI-slop palette: Warm Stone, Deep Forest Green, Terracotta, Ink Charcoal
+   ClearSpend — Fresh Botanical Fintech Design System (Human-Crafted Custom UI)
+   Crisp Alabaster, Deep Pine Green, Fresh Lime-Mint, Golden Honey, Ink Slate
+   Zero purple, zero blue gradients, zero pinkish-peach tones
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* Warm Ledger Palette */
-  --bg-canvas: #F6F5F0;
+  /* Crisp Fresh Botanical Palette (Zero pink / peach / beige slop) */
+  --bg-canvas: #F7F9F7;
   --bg-surface: #FFFFFF;
-  --bg-sidebar: #F1EFE8;
-  --bg-subtle: #EAE6DC;
-  --bg-hover: #F3F1EA;
+  --bg-sidebar: #EFF3EF;
+  --bg-subtle: #E6ECE6;
+  --bg-hover: #F1F5F1;
 
-  --border: #E2DDD2;
-  --border-strong: #CCC5B7;
+  --border: #DCE3DC;
+  --border-strong: #C2CCC2;
 
-  --primary: #14532D;
-  --primary-hover: #0E3D20;
-  --primary-soft: #E8F3EC;
-  --primary-border: #B5D9C3;
+  --primary: #0F5132;
+  --primary-hover: #0B3E26;
+  --primary-soft: #E6F4EC;
+  --primary-border: #AED7BE;
+  --spark: #9FE870;
 
-  --accent: #C2591A;
-  --accent-hover: #9F4612;
-  --accent-soft: #FDF0E7;
-  --accent-border: #F2C9AD;
+  --accent: #A16207;
+  --accent-hover: #854D0E;
+  --accent-soft: #FEF9E7;
+  --accent-border: #EDD585;
 
-  --danger: #B91C1C;
-  --danger-hover: #991B1B;
-  --danger-soft: #FDECEC;
-  --danger-border: #F5BDBD;
+  --danger: #A62626;
+  --danger-hover: #8B1E1E;
+  --danger-soft: #F9F1F1;
+  --danger-border: #E0BFBF;
 
-  --text-primary: #1A1D1A;
-  --text-secondary: #524E49;
-  --text-muted: #767068;
+  --text-primary: #141C17;
+  --text-secondary: #425048;
+  --text-muted: #64746B;
   --text-on-primary: #FFFFFF;
 
-  /* Earth-tone Category Colors (No purple / neon blue) */
-  --cat-groceries: #14532D;
-  --cat-housing: #7C4A2D;
-  --cat-transport: #B45309;
-  --cat-utilities: #2D6A6A;
-  --cat-health: #9F3A3A;
-  --cat-shopping: #C2591A;
-  --cat-education: #3F5E3C;
-  --cat-leisure: #6B5B3E;
-  --cat-income: #166534;
+  /* Botanical & Slate Category Colors (Zero pink / peach / purple / neon) */
+  --cat-groceries: #0F5132;
+  --cat-housing: #334155;
+  --cat-transport: #A16207;
+  --cat-utilities: #115E59;
+  --cat-health: #3F6212;
+  --cat-shopping: #854D0E;
+  --cat-education: #1E4E4A;
+  --cat-leisure: #475569;
+  --cat-income: #15803D;
 
-  /* Typography */
+  /* Typography — Clean Human Geometric Grotesk (No Claude Serif) */
   --font-sans: 'DM Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;
 
   /* Sizing & Radii */
@@ -71,29 +72,30 @@
 
 /* Optional Accessibility & Theme Modes (wired for Settings page) */
 [data-theme="dark"] {
-  --bg-canvas: #161816;
-  --bg-surface: #1F221F;
-  --bg-sidebar: #1A1D1A;
-  --bg-subtle: #2A2E2A;
-  --bg-hover: #252925;
-  --border: #303530;
-  --border-strong: #434A43;
-  --primary: #34A867;
-  --primary-hover: #2A9157;
-  --primary-soft: #1B3325;
-  --primary-border: #2B593E;
-  --accent: #E68045;
-  --accent-hover: #D46C31;
-  --accent-soft: #362216;
-  --accent-border: #633B22;
-  --danger: #EF5350;
-  --danger-hover: #E53935;
-  --danger-soft: #3A1D1D;
-  --danger-border: #6B2E2E;
-  --text-primary: #F3F2EC;
-  --text-secondary: #B9B5AC;
-  --text-muted: #8E8A81;
-  --text-on-primary: #0E1F14;
+  --bg-canvas: #121714;
+  --bg-surface: #1A211D;
+  --bg-sidebar: #151B18;
+  --bg-subtle: #242E28;
+  --bg-hover: #202924;
+  --border: #2B3730;
+  --border-strong: #3C4D43;
+  --primary: #34B371;
+  --primary-hover: #289A5F;
+  --primary-soft: #173324;
+  --primary-border: #25583D;
+  --spark: #9FE870;
+  --accent: #EAB308;
+  --accent-hover: #CA8A04;
+  --accent-soft: #312913;
+  --accent-border: #5E4E1C;
+  --danger: #E06666;
+  --danger-hover: #CC5252;
+  --danger-soft: #2E1D1D;
+  --danger-border: #593333;
+  --text-primary: #F1F5F2;
+  --text-secondary: #B2BEB7;
+  --text-muted: #84948B;
+  --text-on-primary: #0A1D12;
 }
 
 [data-contrast="high"] {
@@ -804,8 +806,9 @@ select.form-control {
 .page-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 600;
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
   line-height: 1.2;
 }
@@ -1143,7 +1146,7 @@ select.form-control {
    Landing Page (index.html)
    ========================================================================== */
 .public-nav {
-  background-color: rgba(246, 245, 240, 0.92);
+  background-color: rgba(247, 249, 247, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -1209,16 +1212,31 @@ select.form-control {
 .hero-title {
   margin: 0 0 18px;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 3.8vw, 3.25rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.15rem, 3.7vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   color: var(--text-primary);
 }
 
-.hero-title em {
-  font-style: italic;
+.hero-title .hero-highlight {
+  position: relative;
+  display: inline-block;
   color: var(--primary);
+  z-index: 1;
+}
+
+.hero-title .hero-highlight::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 4px;
+  height: 11px;
+  background-color: var(--spark);
+  opacity: 0.65;
+  border-radius: 4px;
+  z-index: -1;
 }
 
 .hero-lead {
@@ -1404,13 +1422,13 @@ select.form-control {
 }
 
 .auth-aside {
-  background-color: #14532D;
-  color: #F4F7F4;
+  background-color: #0F5132;
+  color: #F4F8F5;
   padding: 40px 44px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(159, 232, 112, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -1964,6 +1982,274 @@ select.form-control {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Interactive Cute 3D Clay Piggy-Bank & Spinning Golden Rupee Coins Diorama
+   ========================================================================== */
+.hero-3d-stage {
+  perspective: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 12px 0 8px;
+}
+
+.piggy-scene {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  min-height: 410px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 30% 24%, #FFFFFF 0%, #EDF5EE 62%, #E2EDE4 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 24px 48px rgba(15, 81, 50, 0.09),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: visible;
+  padding: 26px 22px 22px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.piggy-pedestal {
+  position: relative;
+  width: 268px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(34px);
+  transform-style: preserve-3d;
+}
+
+.piggy-ground-shadow {
+  position: absolute;
+  bottom: 12px;
+  width: 185px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15, 81, 50, 0.24) 0%, rgba(15, 81, 50, 0) 72%);
+  animation: shadow-breathe 3.6s ease-in-out infinite;
+}
+
+.piggy-svg-wrap {
+  position: relative;
+  width: 244px;
+  height: 210px;
+  animation: piggy-float 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 18px 20px rgba(15, 81, 50, 0.16));
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.piggy-scene:hover .piggy-svg-wrap {
+  transform: scale(1.035);
+}
+
+.piggy-svg-wrap.squish {
+  animation: piggy-squish 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Spinning 3D Golden Rupee Coins */
+.coin-3d {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFF7CC 0%, #F4C430 48%, #C48B11 100%);
+  border: 2.5px solid #FFE58F;
+  box-shadow:
+    inset -3px -3px 6px rgba(133, 77, 14, 0.35),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.75),
+    0 10px 18px rgba(161, 98, 7, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #6B4105;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.coin-3d-main {
+  top: -8px;
+  left: 50%;
+  margin-left: -22px;
+  animation: coin-hover 2.8s ease-in-out infinite;
+  transform: translateZ(56px);
+}
+
+.coin-3d-left {
+  width: 34px;
+  height: 34px;
+  font-size: 0.68rem;
+  top: 40px;
+  left: 8px;
+  animation: coin-orbit-left 4.2s ease-in-out infinite;
+  transform: translateZ(48px);
+}
+
+.coin-3d-right {
+  width: 30px;
+  height: 30px;
+  font-size: 0.62rem;
+  bottom: 54px;
+  right: 10px;
+  animation: coin-orbit-right 3.8s ease-in-out infinite;
+  transform: translateZ(44px);
+}
+
+.coin-drop-anim {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  margin-left: -18px;
+  width: 36px;
+  height: 36px;
+  z-index: 12;
+  animation: coin-drop-into-slot 520ms cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+/* Floating 3D Depth Pills */
+.float-pill-3d {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 14px 28px rgba(20, 28, 23, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateZ(62px);
+  pointer-events: none;
+}
+
+.float-pill-tl {
+  top: 18px;
+  left: -14px;
+  animation: pill-bob-a 4.4s ease-in-out infinite;
+}
+
+.float-pill-br {
+  bottom: 112px;
+  right: -14px;
+  animation: pill-bob-b 4.8s ease-in-out infinite;
+}
+
+.float-pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.float-pill-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.piggy-interactive-bar {
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px 15px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transform: translateZ(26px);
+}
+
+.coin-spark-pop {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(75px);
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: pop-up-fade 850ms ease-out forwards;
+}
+
+@keyframes piggy-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes piggy-squish {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.09, 0.88) translateY(5px); }
+  65% { transform: scale(0.96, 1.05) translateY(-6px); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes shadow-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(0.86); opacity: 0.55; }
+}
+
+@keyframes coin-hover {
+  0%, 100% { transform: translateZ(56px) translateY(0px) rotateY(0deg); }
+  50% { transform: translateZ(56px) translateY(-10px) rotateY(180deg); }
+}
+
+@keyframes coin-orbit-left {
+  0%, 100% { transform: translateZ(48px) translateY(0px) rotate(-8deg); }
+  50% { transform: translateZ(48px) translateY(-11px) rotate(10deg); }
+}
+
+@keyframes coin-orbit-right {
+  0%, 100% { transform: translateZ(44px) translateY(0px) rotate(10deg); }
+  50% { transform: translateZ(44px) translateY(-8px) rotate(-10deg); }
+}
+
+@keyframes coin-drop-into-slot {
+  0% { transform: translateY(-28px) scale(1.1) rotateY(0deg); opacity: 1; }
+  75% { transform: translateY(34px) scale(0.85) rotateY(320deg); opacity: 1; }
+  100% { transform: translateY(48px) scale(0.4) rotateY(360deg); opacity: 0; }
+}
+
+@keyframes pill-bob-a {
+  0%, 100% { transform: translateZ(62px) translateY(0px); }
+  50% { transform: translateZ(62px) translateY(-6px); }
+}
+
+@keyframes pill-bob-b {
+  0%, 100% { transform: translateZ(62px) translateY(0px); }
+  50% { transform: translateZ(62px) translateY(6px); }
+}
+
+@keyframes pop-up-fade {
+  0% { opacity: 0; transform: translate(-50%, 6px) translateZ(75px); }
+  20% { opacity: 1; transform: translate(-50%, -6px) translateZ(75px); }
+  100% { opacity: 0; transform: translate(-50%, -34px) translateZ(75px); }
+}
+
+@media (max-width: 860px) {
+  .float-pill-tl { left: 6px; top: 10px; }
+  .float-pill-br { right: 6px; bottom: 72px; }
 }
 
 @media print {

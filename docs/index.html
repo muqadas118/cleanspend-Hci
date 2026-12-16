@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClearSpend — Personal Expense Tracker &amp; Monthly Budget Planner</title>
+  <title>ClearSpend &mdash; Personal Expense Tracker &amp; Monthly Budget Planner</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -19,73 +19,227 @@
 
       <nav class="public-nav-links" aria-label="Primary navigation">
         <a href="#features">Features</a>
-        <a href="#estimator">Budget Estimator</a>
+        <a href="#estimator">Budget Calculator</a>
         <a href="#how-it-works">How it Works</a>
         <a href="dashboard.html">Live Workspace</a>
       </nav>
 
       <div style="display:flex;align-items:center;gap:10px;">
         <a href="login.html" class="btn btn-ghost">Sign In</a>
-        <a href="signup.html" class="btn btn-primary">Start Budgeting</a>
+        <a href="signup.html" class="btn btn-primary">Start Free</a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Asymmetric Editorial Hero -->
+    <!-- Fresh Hero with Interactive Cute 3D Clay Piggy Bank -->
     <section class="hero-section">
       <div class="public-container hero-grid">
         <div>
           <div class="hero-pill">
-            <span>Personal Finance &amp; Monthly Budget Ledger</span>
+            <span>Personal Expense &amp; Monthly Budget Tracker</span>
           </div>
           <h1 class="hero-title">
-            Know where every <em>rupee</em> goes, before the month ends.
+            Keep every <span class="hero-highlight">rupee</span> in sight, before the month slips away.
           </h1>
           <p class="hero-lead">
-            ClearSpend replaces noisy spreadsheets and cluttered finance apps with a calm, structured ledger. Track daily expenses, set category limits, and catch overspending before it happens.
+            ClearSpend gives you one tidy place to log daily expenses, watch category limits in real time, and grow your savings&mdash;without messy spreadsheets or confusing charts.
           </p>
 
           <div class="hero-actions">
             <a href="signup.html" class="btn btn-primary btn-lg">Create Free Budget</a>
-            <a href="dashboard.html" class="btn btn-secondary btn-lg">Explore Live Demo</a>
+            <a href="dashboard.html" class="btn btn-secondary btn-lg">Open Live Demo</a>
           </div>
 
           <div class="hero-meta-row">
-            <span class="hero-meta-item" id="meta-check-1">WCAG High-Contrast UI</span>
-            <span class="hero-meta-item" id="meta-check-2">Instant Overspend Alerts</span>
-            <span class="hero-meta-item" id="meta-check-3">100% Local &amp; Private</span>
+            <span class="hero-meta-item" id="meta-check-1">Instant Budget Alerts</span>
+            <span class="hero-meta-item" id="meta-check-2">One-Click Undo Safety</span>
+            <span class="hero-meta-item" id="meta-check-3">Private Offline Storage</span>
           </div>
         </div>
 
-        <!-- Live Interactive Ledger Snapshot pulled directly from shared store -->
+        <!-- Adorable Interactive 3D Clay Piggy-Bank & Spinning Golden Coins Diorama -->
+        <div class="hero-3d-stage">
+          <div
+            class="piggy-scene"
+            id="piggy-scene"
+            role="button"
+            tabindex="0"
+            aria-label="Interactive 3D piggy bank: click or press Enter to drop a golden rupee coin"
+          >
+            <!-- Floating 3D Depth Pill: Top Left -->
+            <div class="float-pill-3d float-pill-tl">
+              <span class="float-pill-icon" id="pill-ico-1"></span>
+              <div>
+                <div style="font-size:0.68rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Safe Daily</div>
+                <div class="tabular" style="font-size:0.9rem;font-weight:800;color:var(--primary);" id="hero-3d-daily">PKR 726 / day</div>
+              </div>
+            </div>
+
+            <!-- Floating 3D Depth Pill: Bottom Right -->
+            <div class="float-pill-3d float-pill-br">
+              <span class="float-pill-icon" style="background-color:var(--accent-soft);color:var(--accent);" id="pill-ico-2"></span>
+              <div>
+                <div style="font-size:0.68rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Month Pace</div>
+                <div class="tabular" style="font-size:0.9rem;font-weight:800;color:var(--text-primary);" id="hero-3d-pct">85% of cap</div>
+              </div>
+            </div>
+
+            <!-- 3D Pedestal + Coins + Sculpted Clay Piggy SVG -->
+            <div class="piggy-pedestal" id="piggy-pedestal">
+              <div class="coin-3d coin-3d-main" aria-hidden="true">Rs</div>
+              <div class="coin-3d coin-3d-left" aria-hidden="true">Rs</div>
+              <div class="coin-3d coin-3d-right" aria-hidden="true">500</div>
+
+              <div class="piggy-ground-shadow" aria-hidden="true"></div>
+
+              <div class="piggy-svg-wrap" id="piggy-svg-wrap">
+                <svg viewBox="0 0 280 230" width="244" height="210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <!-- Soft 3D Clay Emerald Gradients (Zero pink/purple!) -->
+                    <radialGradient id="clayBody" cx="34%" cy="26%" r="72%">
+                      <stop offset="0%" stop-color="#C8F2D6" />
+                      <stop offset="38%" stop-color="#4DB67E" />
+                      <stop offset="78%" stop-color="#197247" />
+                      <stop offset="100%" stop-color="#0D472B" />
+                    </radialGradient>
+                    <radialGradient id="clayEar" cx="35%" cy="25%" r="75%">
+                      <stop offset="0%" stop-color="#9BE4B6" />
+                      <stop offset="65%" stop-color="#228656" />
+                      <stop offset="100%" stop-color="#0F5132" />
+                    </radialGradient>
+                    <radialGradient id="claySnout" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#E7FAEE" />
+                      <stop offset="55%" stop-color="#9BE4B6" />
+                      <stop offset="100%" stop-color="#409E6C" />
+                    </radialGradient>
+                    <radialGradient id="clayFoot" cx="35%" cy="25%" r="75%">
+                      <stop offset="0%" stop-color="#58BE86" />
+                      <stop offset="100%" stop-color="#0E4A2D" />
+                    </radialGradient>
+                    <linearGradient id="goldCoin" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFF4B8" />
+                      <stop offset="48%" stop-color="#F2BF27" />
+                      <stop offset="100%" stop-color="#B97D09" />
+                    </linearGradient>
+                    <radialGradient id="cheekGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#C6F68D" stop-opacity="0.72" />
+                      <stop offset="100%" stop-color="#C6F68D" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Cute Curly Tail -->
+                  <path d="M 222 118 C 242 114, 248 94, 236 92 C 226 90, 224 106, 240 108 C 250 109, 255 100, 252 92"
+                        fill="none" stroke="#197247" stroke-width="8" stroke-linecap="round" />
+                  <path d="M 222 116 C 240 112, 246 95, 236 93"
+                        fill="none" stroke="#8CE0AB" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+
+                  <!-- Back Legs (3D Depth) -->
+                  <rect x="86" y="168" width="28" height="36" rx="14" fill="#0E4A2D" />
+                  <rect x="166" y="168" width="28" height="36" rx="14" fill="#0E4A2D" />
+
+                  <!-- Back Ear -->
+                  <path d="M 118 54 C 110 26, 140 24, 144 50 Z" fill="url(#clayEar)" />
+
+                  <!-- Golden Coin Peeking Out of Top Slot -->
+                  <ellipse cx="146" cy="57" rx="22" ry="18" fill="url(#goldCoin)" stroke="#FFE58F" stroke-width="2" />
+                  <text x="146" y="61" text-anchor="middle" fill="#6E4404" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Rs</text>
+
+                  <!-- Main Chubby 3D Clay Piggy Body -->
+                  <ellipse cx="144" cy="126" rx="88" ry="70" fill="url(#clayBody)" />
+
+                  <!-- Glossy Top-Left Clay Specular Rim -->
+                  <ellipse cx="116" cy="84" rx="40" ry="16" fill="#FFFFFF" opacity="0.22" transform="rotate(-14 116 84)" />
+
+                  <!-- Coin Slot on Back -->
+                  <rect x="122" y="61" width="48" height="8" rx="4" fill="#092E1C" />
+                  <rect x="124" y="62.5" width="44" height="2" rx="1" fill="#04190F" />
+
+                  <!-- Front Cute Floppy Ear -->
+                  <path d="M 88 76 C 72 44, 108 38, 114 68 C 115 76, 100 84, 88 76 Z" fill="url(#clayEar)" />
+                  <path d="M 92 70 C 84 53, 102 49, 105 65 Z" fill="#C8F2D6" opacity="0.72" />
+
+                  <!-- Front Sculpted Feet -->
+                  <rect x="102" y="172" width="32" height="38" rx="15" fill="url(#clayFoot)" />
+                  <rect x="178" y="172" width="32" height="38" rx="15" fill="url(#clayFoot)" />
+                  <ellipse cx="112" cy="182" rx="6" ry="10" fill="#A9EBC1" opacity="0.35" />
+                  <ellipse cx="188" cy="182" rx="6" ry="10" fill="#A9EBC1" opacity="0.35" />
+
+                  <!-- Soft Fresh Mint Cheek Highlight -->
+                  <circle cx="94" cy="134" r="16" fill="url(#cheekGlow)" />
+
+                  <!-- Cute Glossy Eyes with Catchlights -->
+                  <circle cx="80" cy="112" r="8.5" fill="#0B2217" />
+                  <circle cx="77" cy="108.5" r="3" fill="#FFFFFF" />
+                  <circle cx="83" cy="115" r="1.4" fill="#FFFFFF" opacity="0.8" />
+
+                  <circle cx="114" cy="113" r="8.5" fill="#0B2217" />
+                  <circle cx="111" cy="109.5" r="3" fill="#FFFFFF" />
+                  <circle cx="117" cy="116" r="1.4" fill="#FFFFFF" opacity="0.8" />
+
+                  <!-- Happy Little Smile -->
+                  <path d="M 82 146 Q 94 155 106 146" fill="none" stroke="#0B2E1E" stroke-width="3.2" stroke-linecap="round" />
+
+                  <!-- 3D Rounded Clay Snout -->
+                  <ellipse cx="64" cy="129" rx="22" ry="18" fill="url(#claySnout)" stroke="#238254" stroke-width="1.2" />
+                  <ellipse cx="58" cy="121" rx="9" ry="4.5" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 58 121)" />
+                  <ellipse cx="57" cy="129" rx="3.2" ry="5" fill="#0E4A2D" />
+                  <ellipse cx="70" cy="129" rx="3.2" ry="5" fill="#0E4A2D" />
+
+                  <!-- Cute Leaf Sprout Emblem on Side -->
+                  <path d="M 164 134 C 164 120, 180 116, 184 126 C 178 134, 168 136, 164 134 Z" fill="#B7E85B" opacity="0.92" />
+                  <path d="M 164 134 C 154 126, 152 114, 162 114 C 168 120, 167 130, 164 134 Z" fill="#DDF9A8" opacity="0.9" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Interactive Coin-Drop Micro-Bar -->
+            <div class="piggy-interactive-bar">
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--text-primary);">Tap piggy to drop a coin!</div>
+                <div class="text-muted tabular" style="font-size:0.74rem;" id="piggy-coin-status">Playful savings streak: PKR 0 dropped</div>
+              </div>
+              <span class="badge badge-safe tabular" id="piggy-drop-badge">+PKR 500</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Synced Monthly Snapshot Strip -->
+    <section class="section-block" style="padding:40px 0;background-color:var(--bg-surface);">
+      <div class="public-container">
         <div class="preview-ledger" aria-label="Live monthly budget snapshot">
           <div class="preview-ledger-bar">
-            <span>Monthly Ledger Preview</span>
+            <span>Live Monthly Ledger Preview</span>
             <span class="tabular" id="preview-month-label">Current Month</span>
           </div>
           <div class="preview-ledger-body">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px;">
+            <div style="display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr);gap:28px;align-items:center;" class="estimator-grid">
               <div>
-                <div class="eyebrow">Spent This Month</div>
-                <div class="font-display tabular" style="font-size:2rem;font-weight:600;margin-top:4px;" id="preview-spent">PKR 0</div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:14px;">
+                  <div>
+                    <div class="eyebrow">Spent This Month</div>
+                    <div class="font-display tabular" style="font-size:2rem;font-weight:800;margin-top:4px;" id="preview-spent">PKR 0</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="badge badge-safe tabular" id="preview-pct-badge">0% used</span>
+                    <div class="text-muted tabular" style="font-size:0.8rem;margin-top:5px;" id="preview-budget-cap">of PKR 95,000 limit</div>
+                  </div>
+                </div>
+                <div class="progress-track lg" style="margin-bottom:14px;">
+                  <div class="progress-fill" id="preview-progress-fill" style="width:0%;"></div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <span class="text-muted" style="font-size:0.8rem;">Synced with your browser workspace</span>
+                  <a href="add-expense.html" style="font-size:0.85rem;font-weight:700;">+ Add Expense &rarr;</a>
+                </div>
               </div>
-              <div style="text-align:right;">
-                <span class="badge badge-safe tabular" id="preview-pct-badge">0% used</span>
-                <div class="text-muted tabular" style="font-size:0.8rem;margin-top:5px;" id="preview-budget-cap">of PKR 95,000 limit</div>
+
+              <div>
+                <div class="eyebrow" style="margin-bottom:8px;">Recent Entries</div>
+                <div class="ledger-list" id="preview-recent-list"></div>
               </div>
-            </div>
-
-            <div class="progress-track lg" style="margin-bottom:20px;">
-              <div class="progress-fill" id="preview-progress-fill" style="width:0%;"></div>
-            </div>
-
-            <div class="eyebrow" style="margin-bottom:10px;">Recent Ledger Activity</div>
-            <div class="ledger-list" id="preview-recent-list"></div>
-
-            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
-              <span class="text-muted" style="font-size:0.8rem;">Live data synced with workspace</span>
-              <a href="add-expense.html" style="font-size:0.84rem;font-weight:600;">+ Log Expense &rarr;</a>
             </div>
           </div>
         </div>
@@ -96,28 +250,28 @@
     <section class="section-block" id="features">
       <div class="public-container">
         <div class="section-heading">
-          <div class="eyebrow">Designed for Financial Calm</div>
-          <h2>Every screen built around clear human tasks</h2>
-          <p>No buried menus or cryptic charts. ClearSpend follows proven usability principles so logging a coffee takes four seconds and checking your budget takes one glance.</p>
+          <div class="eyebrow">Built for Everyday Money Habits</div>
+          <h2>Simple tools that keep your budget honest</h2>
+          <p>No buried menus or noisy charts. Recording a coffee takes four seconds and checking your monthly headroom takes a single glance.</p>
         </div>
 
         <div class="feature-grid">
           <article class="feature-card">
             <div class="feature-icon" id="feat-icon-1"></div>
-            <h3>Proactive Overspend Warnings</h3>
-            <p>See live category budget impact while typing an expense. Clear amber and crimson cues warn you before a limit is crossed—preventing errors instead of reporting them late.</p>
+            <h3>Early Overspend Warnings</h3>
+            <p>Watch your category progress update live while typing an expense. Clear amber and red cues let you know before a monthly cap is crossed.</p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon" id="feat-icon-2"></div>
-            <h3>Multi-Wallet Balance Ledger</h3>
-            <p>Keep HBL bank accounts, Meezan savings, SadaPay digital wallets, and physical cash neatly reconciled in one place with crisp tabular numerals.</p>
+            <h3>All Wallets in One Place</h3>
+            <p>Track bank accounts, savings, SadaPay digital wallets, and physical cash side by side with clean aligned numerals and instant transfers.</p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon" id="feat-icon-3"></div>
-            <h3>Forgiving Error Recovery</h3>
-            <p>Mistyped a transaction or deleted an entry by mistake? Inline editing and instant Undo toasts ensure you always stay in control of your financial records.</p>
+            <h3>Mistake-Friendly Undo</h3>
+            <p>Deleted a transaction or paid a bill by mistake? Quick inline editing and instant Undo popups keep every number safely under your control.</p>
           </article>
         </div>
       </div>
@@ -130,8 +284,8 @@
           <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:22px;">
             <div>
               <div class="eyebrow">Try Before Signing Up</div>
-              <h2 class="font-display" style="margin:6px 0 6px;font-size:1.75rem;font-weight:600;">Monthly 50 / 30 / 20 Budget Estimator</h2>
-              <p class="text-secondary" style="margin:0;font-size:0.92rem;">Slide or enter your expected monthly income to see a realistic starting split.</p>
+              <h2 class="font-display" style="margin:6px 0 6px;font-size:1.7rem;font-weight:800;letter-spacing:-0.025em;">Monthly 50 / 30 / 20 Budget Calculator</h2>
+              <p class="text-secondary" style="margin:0;font-size:0.92rem;">Slide or type your expected monthly income to see a realistic starting split.</p>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <label for="est-currency" class="sr-only">Estimator currency</label>
@@ -163,11 +317,10 @@
             </div>
 
             <div>
-              <!-- Proportional Split Bar -->
               <div style="display:flex;height:12px;border-radius:var(--radius-pill);overflow:hidden;gap:3px;margin-bottom:16px;" aria-hidden="true">
-                <div style="width:50%;background-color:#14532D;"></div>
-                <div style="width:30%;background-color:#C2591A;"></div>
-                <div style="width:20%;background-color:#2D6A6A;"></div>
+                <div style="width:50%;background-color:#0F5132;"></div>
+                <div style="width:30%;background-color:#A16207;"></div>
+                <div style="width:20%;background-color:#115E59;"></div>
               </div>
 
               <div class="grid-3" style="gap:12px;">
@@ -179,10 +332,10 @@
                 <div style="padding:15px;border-radius:var(--radius-sm);border:1px solid var(--accent-border);background-color:var(--accent-soft);">
                   <div style="font-size:0.74rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">30% Lifestyle</div>
                   <div class="tabular" style="font-size:1.25rem;font-weight:700;margin-top:4px;color:var(--text-primary);" id="est-wants">PKR 45,000</div>
-                  <div class="text-secondary" style="font-size:0.78rem;margin-top:3px;">Dining, shopping, leisure</div>
+                  <div class="text-secondary" style="font-size:0.78rem;margin-top:3px;">Dining, shopping, outings</div>
                 </div>
                 <div style="padding:15px;border-radius:var(--radius-sm);border:1px solid var(--border);background-color:var(--bg-canvas);">
-                  <div style="font-size:0.74rem;font-weight:700;color:#2D6A6A;text-transform:uppercase;letter-spacing:0.06em;">20% Savings</div>
+                  <div style="font-size:0.74rem;font-weight:700;color:#115E59;text-transform:uppercase;letter-spacing:0.06em;">20% Savings</div>
                   <div class="tabular" style="font-size:1.25rem;font-weight:700;margin-top:4px;color:var(--text-primary);" id="est-savings">PKR 30,000</div>
                   <div class="text-secondary" style="font-size:0.78rem;margin-top:3px;">Goals &amp; safety cushion</div>
                 </div>
@@ -197,35 +350,35 @@
     <section class="section-block" id="how-it-works" style="background-color:var(--bg-surface);">
       <div class="public-container">
         <div class="section-heading">
-          <div class="eyebrow">Three Simple Steps</div>
+          <div class="eyebrow">Three Quick Steps</div>
           <h2>From scattered receipts to monthly clarity</h2>
-          <p>Start with a guided two-step budget setup, log expenses effortlessly, and review category insights whenever you need them.</p>
+          <p>Start with a two-step budget setup, record daily expenses effortlessly, and check where your money goes anytime.</p>
         </div>
 
         <div class="steps-grid">
           <div class="step-item">
-            <div class="step-num">01 / ONBOARD</div>
-            <h3>Set Your Monthly Limit</h3>
-            <p>Choose your currency, enter your monthly income, and define a realistic spending ceiling with your preferred warning threshold.</p>
+            <div class="step-num">01 / SET UP</div>
+            <h3>Pick Your Monthly Limit</h3>
+            <p>Choose PKR, USD, or EUR, enter your monthly income, and set your preferred early warning threshold.</p>
           </div>
 
           <div class="step-item">
-            <div class="step-num">02 / RECORD</div>
+            <div class="step-num">02 / TRACK</div>
             <h3>Log Expenses in Seconds</h3>
-            <p>Pick a visual category icon, tap a quick-amount chip, and verify the live budget impact preview before saving to your ledger.</p>
+            <p>Tap a quick-amount chip, pick a category icon, and check the live budget preview before saving.</p>
           </div>
 
           <div class="step-item">
-            <div class="step-num">03 / PLAN</div>
+            <div class="step-num">03 / GROW</div>
             <h3>Stay Ahead of Bills &amp; Goals</h3>
-            <p>Filter past transactions instantly, track recurring monthly bills, and allocate surplus funds toward your savings goals.</p>
+            <p>Mark recurring bills paid in one click, compare monthly charts, and fund your savings milestones.</p>
           </div>
         </div>
 
         <div style="margin-top:42px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:24px 26px;background-color:var(--bg-canvas);border:1px solid var(--border);border-radius:var(--radius-md);">
           <div>
-            <strong style="font-size:1.06rem;display:block;margin-bottom:3px;">Ready to inspect the full ClearSpend ledger?</strong>
-            <span class="text-secondary" style="font-size:0.9rem;">Sign in with your own account or jump straight into the pre-loaded workspace.</span>
+            <strong style="font-size:1.06rem;display:block;margin-bottom:3px;">Ready to try ClearSpend right now?</strong>
+            <span class="text-secondary" style="font-size:0.9rem;">Sign in with your account or explore the pre-loaded workspace instantly.</span>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a href="login.html" class="btn btn-secondary">Sign In</a>
@@ -258,15 +411,77 @@
       const state = CS.getState();
       const summary = CS.getMonthSummary(state);
 
-      // Mount SVG icons cleanly
+      // Mount crisp SVG icons
       document.getElementById('nav-logo').innerHTML = CS.ICONS.logo;
-      document.getElementById('meta-check-1').innerHTML = CS.ICONS.check + ' WCAG High-Contrast UI';
-      document.getElementById('meta-check-2').innerHTML = CS.ICONS.check + ' Instant Overspend Alerts';
-      document.getElementById('meta-check-3').innerHTML = CS.ICONS.check + ' 100% Local &amp; Private';
+      document.getElementById('meta-check-1').innerHTML = CS.ICONS.check + ' Instant Budget Alerts';
+      document.getElementById('meta-check-2').innerHTML = CS.ICONS.check + ' One-Click Undo Safety';
+      document.getElementById('meta-check-3').innerHTML = CS.ICONS.check + ' Private Offline Storage';
 
+      document.getElementById('pill-ico-1').innerHTML = CS.ICONS.wallet;
+      document.getElementById('pill-ico-2').innerHTML = CS.ICONS.target;
       document.getElementById('feat-icon-1').innerHTML = CS.ICONS.alert;
       document.getElementById('feat-icon-2').innerHTML = CS.ICONS.wallet;
       document.getElementById('feat-icon-3').innerHTML = CS.ICONS.shield;
+
+      // Live stats on 3D floating pills
+      const now = new Date();
+      const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const daysLeft = Math.max(1, lastDay - now.getDate() + 1);
+      const dailySafe = Math.max(0, Math.floor(summary.remaining / daysLeft));
+      document.getElementById('hero-3d-daily').textContent = CS.formatMoney(dailySafe) + ' / day';
+      document.getElementById('hero-3d-pct').textContent = summary.budgetPct + '% of cap';
+
+      // Interactive 3D Tilt & Coin Drop on Piggy Scene
+      const scene = document.getElementById('piggy-scene');
+      const pedestal = document.getElementById('piggy-pedestal');
+      const piggyWrap = document.getElementById('piggy-svg-wrap');
+      const coinStatus = document.getElementById('piggy-coin-status');
+      let droppedTotal = 0;
+
+      scene.addEventListener('mousemove', (e) => {
+        const rect = scene.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotY = (x * 16).toFixed(2);
+        const rotX = (-y * 14).toFixed(2);
+        scene.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      });
+
+      scene.addEventListener('mouseleave', () => {
+        scene.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+
+      function dropCuteCoin() {
+        droppedTotal += 500;
+        coinStatus.textContent = `Playful savings streak: ${CS.formatMoney(droppedTotal)} dropped`;
+
+        // Spawn falling 3D golden coin into piggy slot
+        const coin = document.createElement('div');
+        coin.className = 'coin-3d coin-drop-anim';
+        coin.textContent = 'Rs';
+        pedestal.appendChild(coin);
+        setTimeout(() => coin.remove(), 560);
+
+        // Squish piggy happily
+        piggyWrap.classList.remove('squish');
+        void piggyWrap.offsetWidth;
+        piggyWrap.classList.add('squish');
+
+        // Floating "+PKR 500 saved!" sparkle badge
+        const pop = document.createElement('div');
+        pop.className = 'coin-spark-pop tabular';
+        pop.textContent = `+${CS.formatMoney(500)} saved!`;
+        scene.appendChild(pop);
+        setTimeout(() => pop.remove(), 880);
+      }
+
+      scene.addEventListener('click', dropCuteCoin);
+      scene.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          dropCuteCoin();
+        }
+      });
 
       // Populate live ledger preview
       document.getElementById('preview-month-label').textContent = CS.formatMonthLabel(CS.currentMonthKey());
@@ -288,7 +503,7 @@
 
       const recent = [...state.transactions]
         .sort((a, b) => b.date.localeCompare(a.date))
-        .slice(0, 4);
+        .slice(0, 3);
 
       const listEl = document.getElementById('preview-recent-list');
       listEl.innerHTML = recent.map(tx => {
@@ -312,7 +527,7 @@
         `;
       }).join('');
 
-      // Interactive 50/30/20 Monthly Budget Estimator
+      // Interactive 50/30/20 Monthly Budget Calculator
       const estCur = document.getElementById('est-currency');
       const estNum = document.getElementById('est-income-num');
       const estSlider = document.getElementById('est-income-slider');

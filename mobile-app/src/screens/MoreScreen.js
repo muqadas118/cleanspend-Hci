@@ -103,6 +103,8 @@ export default function MoreScreen() {
             <TouchableOpacity
               key={m.key}
               onPress={() => navigate(m.key)}
+              accessibilityRole="button"
+              accessibilityLabel={m.title}
               activeOpacity={0.75}
               style={[
                 styles.item,

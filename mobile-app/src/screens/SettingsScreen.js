@@ -196,6 +196,7 @@ export default function SettingsScreen() {
               </Text>
             </View>
             <Switch
+              accessibilityLabel="Toggle Dark Mode"
               value={state.user.theme === 'dark'}
               onValueChange={toggleDark}
               trackColor={{ false: colors.borderStrong, true: colors.primary }}
@@ -213,6 +214,7 @@ export default function SettingsScreen() {
               </Text>
             </View>
             <Switch
+              accessibilityLabel="Toggle High-Contrast WCAG AAA Mode"
               value={Boolean(state.user.highContrast)}
               onValueChange={toggleHighContrast}
               trackColor={{ false: colors.borderStrong, true: colors.primary }}
@@ -230,6 +232,7 @@ export default function SettingsScreen() {
               </Text>
             </View>
             <Switch
+              accessibilityLabel="Toggle Large Readable Typography"
               value={state.user.fontSize === 'large'}
               onValueChange={toggleLargeFont}
               trackColor={{ false: colors.borderStrong, true: colors.primary }}

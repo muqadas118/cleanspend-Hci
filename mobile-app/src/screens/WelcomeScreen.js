@@ -16,9 +16,8 @@ import { useClearSpend, currentMonthKey, formatMonthLabel } from '../store';
 import { ScreenScroll, Card, Badge, ProgressBar, PrimaryButton, TABULAR } from '../components/UI';
 
 function MobileSavingsJarArt({ droppedCount }) {
-  const scaleBoost = droppedCount > 0 ? 1.03 : 1;
   return (
-    <Svg width={186} height={198} viewBox="0 0 280 300">
+    <Svg width={156} height={164} viewBox="0 0 280 300">
       <Defs>
         <LinearGradient id="mGlassBody" x1="0%" y1="0%" x2="100%" y2="100%">
           <Stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.92" />
@@ -58,7 +57,7 @@ function MobileSavingsJarArt({ droppedCount }) {
       <Ellipse cx="140" cy="267" rx="68" ry="12" fill="#DDEEE2" />
 
       {/* Growing 3D Money-Plant Sprout */}
-      <G transform={`scale(${scaleBoost})`} origin="140, 140">
+      <G transform={droppedCount > 0 ? 'translate(-4 -4) scale(1.03)' : undefined}>
         <Path d="M 140 160 C 139 124, 142 96, 140 62" fill="none" stroke="#197247" strokeWidth="7.5" strokeLinecap="round" />
         <Path d="M 139 102 C 108 98, 84 72, 92 52 C 110 44, 136 66, 139 98 Z" fill="url(#mLeafMain)" />
         <Path d="M 141 96 C 172 90, 198 62, 188 42 C 168 35, 143 60, 141 92 Z" fill="url(#mLeafBright)" />
@@ -135,7 +134,7 @@ export default function WelcomeScreen() {
   }
 
   return (
-    <ScreenScroll contentContainerStyle={{ paddingTop: 16, paddingBottom: 34 }}>
+    <ScreenScroll contentContainerStyle={{ paddingTop: 12, paddingBottom: 22 }}>
       {/* Clean Brand Bar */}
       <View style={styles.brandRow}>
         <View style={[styles.brandMark, { backgroundColor: colors.primary }]}>
@@ -188,20 +187,20 @@ export default function WelcomeScreen() {
       </TouchableOpacity>
 
       {/* Humanized Headline */}
-      <View style={{ marginBottom: 16 }}>
+      <View style={{ marginBottom: 12 }}>
         <Text
           style={{
-            fontSize: fs(26),
+            fontSize: fs(23),
             fontWeight: '800',
-            lineHeight: fs(32),
+            lineHeight: fs(29),
             color: colors.textPrimary,
-            letterSpacing: -0.6,
-            marginBottom: 8,
+            letterSpacing: -0.5,
+            marginBottom: 6,
           }}
         >
           Keep every <Text style={{ color: colors.primary }}>rupee</Text> in sight, before the month slips away.
         </Text>
-        <Text style={{ fontSize: fs(13.5), lineHeight: fs(20), color: colors.textSecondary }}>
+        <Text style={{ fontSize: fs(13), lineHeight: fs(19), color: colors.textSecondary }}>
           Log daily expenses in seconds, spot overspending early, and grow your monthly savings—all offline and private.
         </Text>
       </View>

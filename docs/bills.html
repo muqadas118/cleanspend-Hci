@@ -52,9 +52,9 @@
       <section class="card" aria-label="Recurring bills list">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
           <div class="segmented" role="tablist" aria-label="Filter bills by status">
-            <button type="button" class="segmented-btn active" data-filter="all">All Bills</button>
-            <button type="button" class="segmented-btn" data-filter="due">Due Now</button>
-            <button type="button" class="segmented-btn" data-filter="paid">Paid This Month</button>
+            <button type="button" role="tab" aria-selected="true" class="segmented-btn active" data-filter="all">All Bills</button>
+            <button type="button" role="tab" aria-selected="false" class="segmented-btn" data-filter="due">Due Now</button>
+            <button type="button" role="tab" aria-selected="false" class="segmented-btn" data-filter="paid">Paid This Month</button>
           </div>
           <span class="text-muted" style="font-size:0.83rem;">Clicking <strong>Mark as Paid</strong> logs the expense automatically &amp; updates your wallet.</span>
         </div>
@@ -297,7 +297,11 @@
       document.querySelectorAll('.segmented-btn[data-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
           statusFilter = btn.dataset.filter;
-          document.querySelectorAll('.segmented-btn[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.segmented-btn[data-filter]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
           renderBills();
         });
       });

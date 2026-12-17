@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -41,6 +41,9 @@ export default function AddTransactionScreen() {
     showSnackbar,
   } = useClearSpend();
   const { colors, fs } = theme;
+  const scrollRef = useRef(null);
+  const amountRef = useRef(null);
+  const titleRef = useRef(null);
 
   const [txType, setTxType] = useState('expense');
   const [amountStr, setAmountStr] = useState('');
@@ -106,6 +109,14 @@ export default function AddTransactionScreen() {
     setErrors(nextErr);
     if (Object.keys(nextErr).length > 0) {
       showSnackbar('Please correct the highlighted fields before saving.');
+      if (scrollRef.current && scrollRef.current.scrollTo) {
+        scrollRef.current.scrollTo({ y: 120, animated: true });
+      }
+      if (nextErr.amount && amountRef.current) {
+        amountRef.current.focus();
+      } else if (nextErr.title && titleRef.current) {
+        titleRef.current.focus();
+      }
       return;
     }
 
@@ -158,7 +169,7 @@ export default function AddTransactionScreen() {
         }
       />
 
-      <ScreenScroll>
+      <ScreenScroll scrollRef={scrollRef}>
         {/* Expense / Income Segmented Toggle */}
         <View style={[styles.segmented, { backgroundColor: colors.bgSubtle, borderColor: colors.border }]}>
           {[
@@ -281,6 +292,7 @@ export default function AddTransactionScreen() {
         {/* Main Entry Form Card */}
         <Card>
           <InputField
+            inputRef={amountRef}
             label="Amount"
             required
             prefix={state.user.currency}
@@ -314,6 +326,7 @@ export default function AddTransactionScreen() {
           </View>
 
           <InputField
+            inputRef={titleRef}
             label="Title / Merchant"
             required
             value={title}
@@ -460,9 +473,9 @@ export default function AddTransactionScreen() {
 
 const styles = StyleSheet.create({
   copyLastBtn: {
-    minHeight: 36,
-    paddingHorizontal: 10,
-    borderRadius: 9,
+    minHeight: 44,
+    paddingHorizontal: 12,
+    borderRadius: 10,
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',

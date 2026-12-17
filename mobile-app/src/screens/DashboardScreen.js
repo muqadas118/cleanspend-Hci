@@ -114,6 +114,8 @@ export default function DashboardScreen() {
           </Text>
           <TouchableOpacity
             onPress={() => navigate('Wallets')}
+            accessibilityRole="button"
+            accessibilityLabel="View all 4 wallets"
             style={styles.heroWalletPill}
           >
             <Text style={{ fontSize: fs(11.5), fontWeight: '700', color: '#DDF9A8' }}>
@@ -297,7 +299,12 @@ export default function DashboardScreen() {
               Highest-activity categories this month
             </Text>
           </View>
-          <TouchableOpacity onPress={() => navigate('Budget')} style={{ minHeight: 34, justifyContent: 'center' }}>
+          <TouchableOpacity
+            onPress={() => navigate('Budget')}
+            accessibilityRole="button"
+            accessibilityLabel="Adjust category limits"
+            style={{ minHeight: 44, paddingHorizontal: 6, justifyContent: 'center' }}
+          >
             <Text style={{ fontSize: fs(12.5), fontWeight: '700', color: colors.primary }}>
               Adjust &rarr;
             </Text>
@@ -350,7 +357,9 @@ export default function DashboardScreen() {
           </View>
           <TouchableOpacity
             onPress={() => navigate('Transactions')}
-            style={{ minHeight: 34, justifyContent: 'center' }}
+            accessibilityRole="button"
+            accessibilityLabel="View all transactions"
+            style={{ minHeight: 44, paddingHorizontal: 6, justifyContent: 'center' }}
           >
             <Text style={{ fontSize: fs(12.5), fontWeight: '700', color: colors.primary }}>
               View All &rarr;
@@ -379,9 +388,11 @@ export default function DashboardScreen() {
               <TouchableOpacity
                 key={tab.key}
                 onPress={() => setRecentFilter(tab.key)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: active }}
                 style={{
                   flex: 1,
-                  minHeight: 34,
+                  minHeight: 44,
                   borderRadius: 7,
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -410,6 +421,8 @@ export default function DashboardScreen() {
             <TouchableOpacity
               key={tx.id}
               onPress={() => navigate('TransactionDetail', { txId: tx.id })}
+              accessibilityRole="button"
+              accessibilityLabel={`${tx.title}, ${isInc ? 'income' : 'expense'} ${formatMoney(tx.amount)}`}
               activeOpacity={0.75}
               style={[
                 styles.txRow,
@@ -496,8 +509,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(159, 232, 112, 0.14)',
   },
   heroWalletPill: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    minHeight: 40,
+    paddingHorizontal: 12,
+    justifyContent: 'center',
     borderRadius: 999,
     backgroundColor: 'rgba(255,255,255,0.12)',
     borderWidth: 1,

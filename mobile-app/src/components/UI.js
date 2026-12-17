@@ -235,6 +235,7 @@ export function InputField({
   rightElement,
   multiline,
   inputStyle,
+  inputRef,
 }) {
   const { theme } = useClearSpend();
   const { colors, fs } = theme;
@@ -273,6 +274,8 @@ export function InputField({
           </Text>
         )}
         <TextInput
+          ref={inputRef}
+          accessibilityLabel={label || placeholder}
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
@@ -472,10 +475,11 @@ export function UndoSnackbar() {
   );
 }
 
-export function ScreenScroll({ children, contentContainerStyle }) {
+export function ScreenScroll({ children, contentContainerStyle, scrollRef }) {
   const { theme } = useClearSpend();
   return (
     <ScrollView
+      ref={scrollRef}
       style={{ flex: 1, backgroundColor: theme.colors.bgCanvas }}
       contentContainerStyle={[{ padding: 16, paddingBottom: 30 }, contentContainerStyle]}
       showsVerticalScrollIndicator={false}

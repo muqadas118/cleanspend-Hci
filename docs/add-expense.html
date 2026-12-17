@@ -381,6 +381,13 @@
 
         if (!okAmt || !okTitle || !okCat || !okDate) {
           CS.showToast('Please fix the highlighted fields before saving.');
+          if (!okAmt) {
+            amountEl.focus();
+          } else if (!okTitle) {
+            titleEl.focus();
+          } else if (!okDate) {
+            dateEl.focus();
+          }
           return;
         }
 

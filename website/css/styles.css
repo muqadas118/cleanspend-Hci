@@ -358,6 +358,8 @@ button, input, select, textarea {
   font-weight: 600;
   line-height: 1.4;
   border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .badge-safe {
@@ -525,6 +527,7 @@ button, input, select, textarea {
 
 select.form-control {
   height: 43px;
+  padding-right: 30px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -570,7 +573,9 @@ select.form-control {
 
 .input-suffix-btn {
   position: absolute;
-  right: 8px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
   background: transparent;
   border: none;
   color: var(--text-muted);
@@ -580,6 +585,12 @@ select.form-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.input-suffix-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .input-suffix-btn:hover {

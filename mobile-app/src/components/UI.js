@@ -159,40 +159,28 @@ export function ProgressBar({ pct = 0, tone = 'safe', height = 9, colorOverride 
   const fill =
     colorOverride ||
     (tone === 'danger'
-      ? '#C03939'
+      ? '#B91C1C'
       : tone === 'warn'
-      ? '#E2A422'
-      : '#248257');
-
-  const webGrad =
-    !colorOverride && Platform.OS === 'web'
-      ? tone === 'danger'
-        ? { backgroundImage: 'linear-gradient(90deg, #A62626 0%, #D9534F 100%)' }
-        : tone === 'warn'
-        ? { backgroundImage: 'linear-gradient(90deg, #C78714 0%, #E6A924 65%, #F4C84A 100%)' }
-        : { backgroundImage: 'linear-gradient(90deg, #0F5132 0%, #248257 62%, #52B788 100%)' }
-      : null;
+      ? '#C98A28'
+      : '#0F5132');
 
   return (
     <View
       style={{
         width: '100%',
         height,
-        borderRadius: 999,
+        borderRadius: 2,
         backgroundColor: colors.bgSubtle,
         overflow: 'hidden',
       }}
     >
       <View
-        style={[
-          {
-            width: `${clamped}%`,
-            height: '100%',
-            borderRadius: 999,
-            backgroundColor: fill,
-          },
-          webGrad,
-        ]}
+        style={{
+          width: `${clamped}%`,
+          height: '100%',
+          borderRadius: 0,
+          backgroundColor: fill,
+        }}
       />
     </View>
   );

@@ -530,14 +530,14 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   heroProgressTrack: {
-    height: 8,
-    borderRadius: 999,
+    height: 6,
+    borderRadius: 2,
     backgroundColor: 'rgba(255,255,255,0.2)',
     overflow: 'hidden',
   },
   heroProgressFill: {
     height: '100%',
-    borderRadius: 999,
+    borderRadius: 0,
   },
   heroDailyRow: {
     flexDirection: 'row',

@@ -671,32 +671,31 @@
     });
   }
 
-  // Refined Custom Editorial SVG Donut Chart (soft inner ring + crisp breathing gaps)
+  // Crisp Architectural Editorial SVG Donut Chart (flat segments, clean gaps, zero clutter)
   function renderDonutSVG(segments, totalLabel, totalValue) {
     const size = 176;
     const stroke = 20;
-    const radius = (size - stroke - 8) / 2;
-    const innerRingR = radius - stroke / 2 - 7;
+    const radius = (size - stroke - 6) / 2;
     const circumference = 2 * Math.PI * radius;
     const total = segments.reduce((s, seg) => s + seg.value, 0);
+    const svgFont = "'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
 
     let offset = 0;
     const arcs = total > 0 ? segments.map(seg => {
       const frac = seg.value / total;
-      const gap = segments.length > 1 ? 3.2 : 0;
+      const gap = segments.length > 1 ? 2 : 0;
       const dash = Math.max(frac * circumference - gap, 1.5);
-      const circle = `<circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${seg.color}" stroke-width="${stroke}" stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${size / 2} ${size / 2})"><title>${escapeHtml(seg.label)}: ${formatMoney(seg.value)}</title></circle>`;
+      const circle = `<circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${seg.color}" stroke-width="${stroke}" stroke-linecap="butt" stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${size / 2} ${size / 2})"><title>${escapeHtml(seg.label)}: ${formatMoney(seg.value)}</title></circle>`;
       offset += frac * circumference;
       return circle;
     }).join('') : `<circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="var(--bg-subtle)" stroke-width="${stroke}" />`;
 
     return `
       <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Monthly spending breakdown donut chart">
-        <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="#EBF1EC" stroke-width="${stroke}" />
+        <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="var(--bg-subtle)" stroke-width="${stroke}" />
         ${arcs}
-        <circle cx="${size / 2}" cy="${size / 2}" r="${innerRingR.toFixed(1)}" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2.5 3.5" opacity="0.85" />
-        <text x="50%" y="45%" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="700" letter-spacing="0.08em">${escapeHtml(totalLabel).toUpperCase()}</text>
-        <text x="50%" y="59%" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="800" class="tabular">${escapeHtml(totalValue)}</text>
+        <text x="50%" y="45%" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="600" letter-spacing="0.08em" font-family="${svgFont}">${escapeHtml(totalLabel).toUpperCase()}</text>
+        <text x="50%" y="59%" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="700" font-family="${svgFont}" class="tabular">${escapeHtml(totalValue)}</text>
       </svg>
     `;
   }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from 'react-native';
-import Svg, { Defs, LinearGradient, Stop, Circle, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Text as SvgText } from 'react-native-svg';
 import { Feather } from '@expo/vector-icons';
 import { useClearSpend, formatDateShort, relDate } from '../store';
 import {
@@ -13,34 +13,26 @@ import {
   TABULAR,
 } from '../components/UI';
 
-function GoalRing({ pct, colors, idKey }) {
-  const size = 78;
-  const stroke = 8.5;
+function GoalRing({ pct, colors }) {
+  const size = 76;
+  const stroke = 7.5;
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const clamped = Math.min(100, Math.max(0, pct));
   const offset = circ - (clamped / 100) * circ;
-  const gradId = `mRing-${idKey}`;
-  const startC = clamped >= 50 ? '#52B788' : '#F4C84A';
-  const endC = clamped >= 50 ? '#0F5132' : '#D99B26';
+  const strokeCol = clamped >= 50 ? '#0F5132' : '#C98A28';
 
   return (
     <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      <Defs>
-        <LinearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <Stop offset="0%" stopColor={startC} />
-          <Stop offset="100%" stopColor={endC} />
-        </LinearGradient>
-      </Defs>
       <Circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={colors.bgSubtle} strokeWidth={stroke} />
       <Circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke={`url(#${gradId})`}
+        stroke={strokeCol}
         strokeWidth={stroke}
-        strokeLinecap="round"
+        strokeLinecap="butt"
         strokeDasharray={`${circ.toFixed(1)}`}
         strokeDashoffset={`${offset.toFixed(1)}`}
         transform={`rotate(-90 ${size / 2} ${size / 2})`}
@@ -50,8 +42,9 @@ function GoalRing({ pct, colors, idKey }) {
         y={size / 2 + 5}
         textAnchor="middle"
         fill={colors.textPrimary}
-        fontSize="14"
-        fontWeight="800"
+        fontSize="13.5"
+        fontWeight="700"
+        fontFamily="DM Sans, Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
       >
         {clamped}%
       </SvgText>

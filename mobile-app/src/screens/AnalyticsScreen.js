@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Svg, {
-  Defs,
-  LinearGradient,
-  Stop,
   Circle,
   Line,
   Rect,
@@ -24,6 +21,20 @@ function shortMonth(ym) {
   const [y, m] = ym.split('-').map(Number);
   return new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'short' });
 }
+
+function computeNiceScale(rawMax, intervals) {
+  const steps = [
+    1000, 2000, 2500, 5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000,
+    75000, 100000, 200000, 250000, 500000,
+  ];
+  const target = Math.max(rawMax * 1.14, 4000) / intervals;
+  const step = steps.find((s) => s >= target) || Math.ceil(target / 50000) * 50000;
+  const ticks = [];
+  for (let i = 0; i <= intervals; i += 1) ticks.push(i * step);
+  return { max: step * intervals, step, ticks };
+}
+
+const CHART_FONT = 'DM Sans, Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
 
 export default function AnalyticsScreen() {
   const {
@@ -69,11 +80,10 @@ export default function AnalyticsScreen() {
   const daysSpan = period === 'current' ? Math.max(1, new Date().getDate()) : period === 'previous' ? 30 : 45;
   const avgDaily = Math.round(totalExp / daysSpan);
 
-  // Donut Chart Calculations (soft inner dashed ring + crisp gaps)
+  // Donut Chart Calculations (crisp flat architectural ring)
   const donutSize = 166;
   const donutStroke = 19;
-  const donutR = (donutSize - donutStroke - 8) / 2;
-  const innerRingR = donutR - donutStroke / 2 - 6.5;
+  const donutR = (donutSize - donutStroke - 6) / 2;
   const donutCirc = 2 * Math.PI * donutR;
   let donutOffset = 0;
 
@@ -84,7 +94,9 @@ export default function AnalyticsScreen() {
     { label: shortMonth(prevKey), income: prevSum.income, expense: prevSum.expense },
     { label: shortMonth(curKey), income: curSum.income, expense: curSum.expense },
   ];
-  const barMax = Math.max(10000, ...barGroups.flatMap((g) => [g.income, g.expense])) * 1.18;
+  const barRawMax = Math.max(10000, ...barGroups.flatMap((g) => [g.income, g.expense]));
+  const barScale = computeNiceScale(barRawMax, 4);
+  const barMax = barScale.max;
 
   // 6-Month Spending Trend Data
   const cap = Number(state.user.monthlyBudget) || 95000;
@@ -96,35 +108,34 @@ export default function AnalyticsScreen() {
     { label: shortMonth(prevKey), value: prevSum.expense || Math.round(cap * 0.76) },
     { label: shortMonth(curKey), value: curSum.expense },
   ];
-  const trendMax = Math.max(cap * 1.18, ...trendSeries.map((s) => s.value * 1.15), 10000);
+  const trendRawMax = Math.max(cap, ...trendSeries.map((s) => s.value), 10000);
+  const trendScale = computeNiceScale(trendRawMax, 4);
+  const trendMax = trendScale.max;
   const tW = 340;
-  const tH = 195;
-  const padL = 36;
+  const tH = 198;
+  const padL = 38;
   const padR = 16;
   const padT = 22;
   const padB = 30;
   const plotW = tW - padL - padR;
   const plotH = tH - padT - padB;
+  const trendBaseY = padT + plotH;
 
   const trendPts = trendSeries.map((s, i) => ({
     ...s,
     x: padL + (plotW / (trendSeries.length - 1)) * i,
-    y: padT + plotH - (s.value / trendMax) * plotH,
+    y: trendBaseY - (s.value / trendMax) * plotH,
   }));
 
-  // Smooth Cubic Bezier Spline Curve
-  let linePath = '';
-  if (trendPts.length > 0) {
-    linePath = `M ${trendPts[0].x.toFixed(1)} ${trendPts[0].y.toFixed(1)}`;
-    for (let i = 0; i < trendPts.length - 1; i++) {
-      const p0 = trendPts[i];
-      const p1 = trendPts[i + 1];
-      const midX = ((p0.x + p1.x) / 2).toFixed(1);
-      linePath += ` C ${midX} ${p0.y.toFixed(1)}, ${midX} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
-    }
-  }
-  const areaPath = `${linePath} L ${trendPts[trendPts.length - 1].x.toFixed(1)} ${padT + plotH} L ${trendPts[0].x.toFixed(1)} ${padT + plotH} Z`;
-  const capY = padT + plotH - (cap / trendMax) * plotH;
+  // Clean straight point-to-point financial line graph
+  const linePath = trendPts
+    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(' ');
+  const areaPath =
+    trendPts.length > 0
+      ? `${linePath} L ${trendPts[trendPts.length - 1].x.toFixed(1)} ${trendBaseY} L ${trendPts[0].x.toFixed(1)} ${trendBaseY} Z`
+      : '';
+  const capY = trendBaseY - (cap / trendMax) * plotH;
 
   // Automated Insights
   const warnings = getBudgetWarnings();
@@ -251,7 +262,7 @@ export default function AnalyticsScreen() {
               {totalExp > 0 &&
                 catTotals.map((seg) => {
                   const frac = seg.value / totalExp;
-                  const gap = catTotals.length > 1 ? 3.2 : 0;
+                  const gap = catTotals.length > 1 ? 2 : 0;
                   const dash = Math.max(frac * donutCirc - gap, 1.5);
                   const currentOffset = donutOffset;
                   donutOffset += frac * donutCirc;
@@ -264,28 +275,21 @@ export default function AnalyticsScreen() {
                       fill="none"
                       stroke={seg.color}
                       strokeWidth={donutStroke}
+                      strokeLinecap="butt"
                       strokeDasharray={`${dash.toFixed(1)} ${donutCirc.toFixed(1)}`}
                       strokeDashoffset={(-currentOffset).toFixed(1)}
                       transform={`rotate(-90 ${donutSize / 2} ${donutSize / 2})`}
                     />
                   );
                 })}
-              <Circle
-                cx={donutSize / 2}
-                cy={donutSize / 2}
-                r={innerRingR}
-                fill="none"
-                stroke={colors.border}
-                strokeWidth={1}
-                strokeDasharray="2.5 3.5"
-              />
               <SvgText
                 x={donutSize / 2}
                 y={donutSize / 2 - 6}
                 textAnchor="middle"
                 fill={colors.textMuted}
                 fontSize="9.2"
-                fontWeight="700"
+                fontWeight="600"
+                fontFamily={CHART_FONT}
               >
                 OUTFLOW
               </SvgText>
@@ -295,7 +299,8 @@ export default function AnalyticsScreen() {
                 textAnchor="middle"
                 fill={colors.textPrimary}
                 fontSize="13.5"
-                fontWeight="800"
+                fontWeight="700"
+                fontFamily={CHART_FONT}
               >
                 {formatMoney(totalExp)}
               </SvgText>
@@ -309,7 +314,7 @@ export default function AnalyticsScreen() {
                 <View key={c.id}>
                   <View style={[styles.rowBetween, { marginBottom: 4 }]}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, flex: 1 }}>
-                      <View style={{ width: 9, height: 9, borderRadius: 3, backgroundColor: c.color }} />
+                      <View style={{ width: 8, height: 8, borderRadius: 0, backgroundColor: c.color }} />
                       <Text numberOfLines={1} style={{ fontSize: fs(12.5), fontWeight: '600', color: colors.textPrimary }}>
                         {c.name}
                       </Text>
@@ -319,7 +324,7 @@ export default function AnalyticsScreen() {
                       <Text style={{ color: colors.textMuted, fontWeight: '500' }}>({share}%)</Text>
                     </Text>
                   </View>
-                  <ProgressBar pct={share} colorOverride={c.color} height={6} />
+                  <ProgressBar pct={share} colorOverride={c.color} height={5} />
                 </View>
               );
             })}
@@ -328,77 +333,99 @@ export default function AnalyticsScreen() {
 
         {/* Income vs Expense Comparison SVG Bar Chart */}
         <Card>
-          <View style={[styles.rowBetween, { marginBottom: 10 }]}>
+          <View style={[styles.rowBetween, { marginBottom: 12 }]}>
             <View>
               <Text style={{ fontSize: fs(15), fontWeight: '800', color: colors.textPrimary }}>
                 Income vs. Expense
               </Text>
               <Text style={{ fontSize: fs(12), color: colors.textMuted }}>Previous vs. current month</Text>
             </View>
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                <View style={{ width: 9, height: 9, borderRadius: 3, backgroundColor: '#1B7A54' }} />
-                <Text style={{ fontSize: fs(11), color: colors.textSecondary }}>In</Text>
+            <View style={{ flexDirection: 'row', gap: 12 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                <View style={{ width: 8, height: 8, borderRadius: 0, backgroundColor: '#0F5132' }} />
+                <Text style={{ fontSize: fs(11), fontWeight: '600', color: colors.textSecondary }}>Income</Text>
               </View>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                <View style={{ width: 9, height: 9, borderRadius: 3, backgroundColor: '#E2A422' }} />
-                <Text style={{ fontSize: fs(11), color: colors.textSecondary }}>Out</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                <View style={{ width: 8, height: 8, borderRadius: 0, backgroundColor: '#C98A28' }} />
+                <Text style={{ fontSize: fs(11), fontWeight: '600', color: colors.textSecondary }}>Expense</Text>
               </View>
             </View>
           </View>
 
           <View style={{ alignItems: 'center' }}>
-            <Svg width="100%" height={198} viewBox="0 0 330 198">
-              <Defs>
-                <LinearGradient id="mIncBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <Stop offset="0%" stopColor="#52B788" />
-                  <Stop offset="60%" stopColor="#1B7A54" />
-                  <Stop offset="100%" stopColor="#0F5132" />
-                </LinearGradient>
-                <LinearGradient id="mExpBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <Stop offset="0%" stopColor="#F4C84A" />
-                  <Stop offset="60%" stopColor="#E2A422" />
-                  <Stop offset="100%" stopColor="#C48312" />
-                </LinearGradient>
-              </Defs>
-              {[0, 0.33, 0.66, 1].map((f) => {
-                const y = 26 + 132 * (1 - f);
+            <Svg width="100%" height={200} viewBox="0 0 330 200">
+              {barScale.ticks.map((tick, idx) => {
+                const baseY = 160;
+                const y = baseY - (tick / barMax) * 134;
+                const label = tick === 0 ? '0' : `${Math.round(tick / 1000)}k`;
                 return (
-                  <React.Fragment key={f}>
+                  <React.Fragment key={tick}>
                     <Line
                       x1="40"
                       y1={y}
                       x2="316"
                       y2={y}
-                      stroke={colors.border}
-                      strokeDasharray={f === 0 ? undefined : '3 4'}
+                      stroke={idx === 0 ? colors.borderStrong : colors.border}
+                      strokeWidth={idx === 0 ? 1.25 : 1}
                     />
-                    <SvgText x="34" y={y + 4} textAnchor="end" fill={colors.textMuted} fontSize="10">
-                      {Math.round((barMax * f) / 1000)}k
+                    <SvgText
+                      x="33"
+                      y={y + 3.5}
+                      textAnchor="end"
+                      fill={colors.textMuted}
+                      fontSize="10"
+                      fontFamily={CHART_FONT}
+                    >
+                      {label}
                     </SvgText>
                   </React.Fragment>
                 );
               })}
               {barGroups.map((g, i) => {
                 const cx = 40 + (276 / barGroups.length) * (i + 0.5);
-                const bw = 38;
-                const incH = Math.max(8, (g.income / barMax) * 132);
-                const expH = Math.max(8, (g.expense / barMax) * 132);
-                const incY = 26 + 132 - incH;
-                const expY = 26 + 132 - expH;
+                const bw = 28;
+                const gap = 7;
+                const baseY = 160;
+                const incH = Math.max(2, (g.income / barMax) * 134);
+                const expH = Math.max(2, (g.expense / barMax) * 134);
+                const incY = baseY - incH;
+                const expY = baseY - expH;
                 return (
                   <React.Fragment key={g.label}>
-                    <Rect x={cx - bw - 5} y={incY} width={bw} height={incH} rx="9" fill="url(#mIncBarGrad)" />
-                    <Rect x={cx - bw / 2 - 5 - 17} y={incY - 21} width="34" height="16" rx="5" fill="#E6F4EC" />
-                    <SvgText x={cx - bw / 2 - 5} y={incY - 10} textAnchor="middle" fill="#0F5132" fontSize="9.8" fontWeight="700">
+                    <Rect x={cx - bw - gap / 2} y={incY} width={bw} height={incH} rx="0" fill="#0F5132" />
+                    <SvgText
+                      x={cx - bw / 2 - gap / 2}
+                      y={incY - 6}
+                      textAnchor="middle"
+                      fill={colors.textPrimary}
+                      fontSize="10.5"
+                      fontWeight="600"
+                      fontFamily={CHART_FONT}
+                    >
                       {Math.round(g.income / 1000)}k
                     </SvgText>
-                    <Rect x={cx + 5} y={expY} width={bw} height={expH} rx="9" fill="url(#mExpBarGrad)" />
-                    <Rect x={cx + bw / 2 + 5 - 17} y={expY - 21} width="34" height="16" rx="5" fill="#FEF9E7" />
-                    <SvgText x={cx + bw / 2 + 5} y={expY - 10} textAnchor="middle" fill="#A16207" fontSize="9.8" fontWeight="700">
+                    <Rect x={cx + gap / 2} y={expY} width={bw} height={expH} rx="0" fill="#C98A28" />
+                    <SvgText
+                      x={cx + bw / 2 + gap / 2}
+                      y={expY - 6}
+                      textAnchor="middle"
+                      fill={colors.textPrimary}
+                      fontSize="10.5"
+                      fontWeight="600"
+                      fontFamily={CHART_FONT}
+                    >
                       {Math.round(g.expense / 1000)}k
                     </SvgText>
-                    <SvgText x={cx} y={180} textAnchor="middle" fill={colors.textPrimary} fontSize="12" fontWeight="700">
+                    <Line x1={cx} y1={baseY} x2={cx} y2={baseY + 4} stroke={colors.borderStrong} strokeWidth="1.2" />
+                    <SvgText
+                      x={cx}
+                      y={180}
+                      textAnchor="middle"
+                      fill={colors.textSecondary}
+                      fontSize="11.5"
+                      fontWeight="600"
+                      fontFamily={CHART_FONT}
+                    >
                       {g.label}
                     </SvgText>
                   </React.Fragment>
@@ -408,7 +435,7 @@ export default function AnalyticsScreen() {
           </View>
         </Card>
 
-        {/* 6-Month Spending Trend Smooth Spline SVG Chart */}
+        {/* 6-Month Spending Trend Line Chart */}
         <Card>
           <View style={[styles.rowBetween, { marginBottom: 10 }]}>
             <View>
@@ -417,36 +444,34 @@ export default function AnalyticsScreen() {
               </Text>
               <Text style={{ fontSize: fs(12), color: colors.textMuted }}>Monthly spend vs. cap</Text>
             </View>
-            <Badge label={`Cap ${Math.round(cap / 1000)}k`} tone="warn" />
+            <Text style={[TABULAR, { fontSize: fs(11.5), fontWeight: '700', color: '#9A6612' }]}>
+              Cap · {Math.round(cap / 1000)}k
+            </Text>
           </View>
 
           <Svg width="100%" height={tH} viewBox={`0 0 ${tW} ${tH}`}>
-            <Defs>
-              <LinearGradient id="mTrendFade" x1="0%" y1="0%" x2="0%" y2="100%">
-                <Stop offset="0%" stopColor="#40B078" stopOpacity="0.28" />
-                <Stop offset="75%" stopColor="#9FE870" stopOpacity="0.06" />
-                <Stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-              </LinearGradient>
-              <LinearGradient id="mTrendLine" x1="0%" y1="0%" x2="100%" y2="0%">
-                <Stop offset="0%" stopColor="#2B8A8A" />
-                <Stop offset="50%" stopColor="#1B7A54" />
-                <Stop offset="100%" stopColor="#0F5132" />
-              </LinearGradient>
-            </Defs>
-            {[0, 0.5, 1].map((f) => {
-              const y = padT + plotH * (1 - f);
+            {trendScale.ticks.map((tick, idx) => {
+              const y = trendBaseY - (tick / trendMax) * plotH;
+              const label = tick === 0 ? '0' : `${Math.round(tick / 1000)}k`;
               return (
-                <React.Fragment key={f}>
+                <React.Fragment key={tick}>
                   <Line
                     x1={padL}
                     y1={y}
                     x2={tW - padR}
                     y2={y}
-                    stroke={colors.border}
-                    strokeDasharray={f === 0 ? undefined : '3 4'}
+                    stroke={idx === 0 ? colors.borderStrong : colors.border}
+                    strokeWidth={idx === 0 ? 1.25 : 1}
                   />
-                  <SvgText x={padL - 6} y={y + 3.5} textAnchor="end" fill={colors.textMuted} fontSize="9.5">
-                    {Math.round((trendMax * f) / 1000)}k
+                  <SvgText
+                    x={padL - 6}
+                    y={y + 3.5}
+                    textAnchor="end"
+                    fill={colors.textMuted}
+                    fontSize="9.5"
+                    fontFamily={CHART_FONT}
+                  >
+                    {label}
                   </SvgText>
                 </React.Fragment>
               );
@@ -458,46 +483,45 @@ export default function AnalyticsScreen() {
               y1={capY}
               x2={tW - padR}
               y2={capY}
-              stroke="#D99B26"
-              strokeWidth="1.6"
-              strokeDasharray="5 4"
+              stroke="#B87D20"
+              strokeWidth="1.25"
+              strokeDasharray="4 3"
             />
-            <Path d={areaPath} fill="url(#mTrendFade)" />
-            <Path d={linePath} fill="none" stroke="url(#mTrendLine)" strokeWidth="2.8" strokeLinecap="round" />
+            <Path d={areaPath} fill="#0F5132" fillOpacity="0.06" />
+            <Path d={linePath} fill="none" stroke="#0F5132" strokeWidth="2" strokeLinejoin="miter" />
 
             {trendPts.map((p, idx) => {
               const lbl = `${Math.round(p.value / 1000)}k`;
-              const nearCap = p.y - capY > -6 && p.y - capY < 26;
-              const labelY = nearCap ? p.y + 19 : p.y - 12;
+              const nearCap = p.y - capY > -6 && p.y - capY < 24;
+              const labelY = nearCap ? p.y + 17 : p.y - 9;
               const isLast = idx === trendPts.length - 1;
+              const dotStroke = p.value > cap ? '#B91C1C' : '#0F5132';
               return (
                 <React.Fragment key={p.label + idx}>
-                  {isLast && <Circle cx={p.x} cy={p.y} r="9" fill="#52B788" opacity="0.24" />}
+                  <Line
+                    x1={p.x}
+                    y1={trendBaseY}
+                    x2={p.x}
+                    y2={trendBaseY + 4}
+                    stroke={colors.borderStrong}
+                    strokeWidth="1.1"
+                  />
                   <Circle
                     cx={p.x}
                     cy={p.y}
-                    r={isLast ? 5.2 : 4}
-                    fill={p.value > cap ? '#B83232' : '#1B7A54'}
-                    stroke="#FFFFFF"
-                    strokeWidth="2.2"
-                  />
-                  <Rect
-                    x={p.x - 15}
-                    y={labelY - 10.5}
-                    width="30"
-                    height="15"
-                    rx="4.5"
-                    fill={colors.bgSurface}
-                    stroke={colors.border}
-                    strokeWidth="0.9"
+                    r={isLast ? 3.8 : 3.2}
+                    fill={isLast ? dotStroke : colors.bgSurface}
+                    stroke={dotStroke}
+                    strokeWidth="1.9"
                   />
                   <SvgText
                     x={p.x}
                     y={labelY}
                     textAnchor="middle"
                     fill={colors.textPrimary}
-                    fontSize="9.5"
-                    fontWeight="700"
+                    fontSize="9.8"
+                    fontWeight="600"
+                    fontFamily={CHART_FONT}
                   >
                     {lbl}
                   </SvgText>
@@ -505,9 +529,10 @@ export default function AnalyticsScreen() {
                     x={p.x}
                     y={tH - 8}
                     textAnchor="middle"
-                    fill={colors.textPrimary}
+                    fill={isLast ? colors.textPrimary : colors.textSecondary}
                     fontSize="10.5"
-                    fontWeight={isLast ? '800' : '500'}
+                    fontWeight={isLast ? '700' : '500'}
+                    fontFamily={CHART_FONT}
                   >
                     {p.label}
                   </SvgText>

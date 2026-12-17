@@ -402,8 +402,8 @@ const styles = StyleSheet.create({
   },
   shareBar: {
     flexDirection: 'row',
-    height: 11,
-    borderRadius: 999,
+    height: 9,
+    borderRadius: 2,
     overflow: 'hidden',
     gap: 2,
   },

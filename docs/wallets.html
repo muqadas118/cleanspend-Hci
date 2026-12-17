@@ -34,7 +34,7 @@
           </div>
           <div style="display:flex;gap:16px;flex-wrap:wrap;" id="wallet-type-legend"></div>
         </div>
-        <div style="display:flex;height:12px;border-radius:var(--radius-pill);overflow:hidden;background-color:var(--bg-subtle);gap:2px;" id="wallet-share-bar"></div>
+        <div style="display:flex;height:10px;border-radius:2px;overflow:hidden;background-color:var(--bg-subtle);gap:2px;" id="wallet-share-bar"></div>
       </section>
 
       <!-- Wallets Grid -->
@@ -196,7 +196,7 @@
           const share = total > 0 ? Math.round((Math.max(0, w.balance) / total) * 100) : 0;
           return `
             <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.81rem;color:var(--text-secondary);">
-              <span style="width:9px;height:9px;border-radius:3px;background:${col};"></span>
+              <span style="width:9px;height:9px;border-radius:0;background:${col};"></span>
               <span>${CS.escapeHtml(w.name)}</span>
               <strong class="tabular" style="color:var(--text-primary);">${share}%</strong>
             </span>

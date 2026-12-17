@@ -1,8 +1,7 @@
 # ClearSpend — Personal Expense Tracker & Monthly Budget Planner
 
-**HCI Design Project (Topic #15)**  
-**Student:** Muqadas Rehman  
-**Roll Number:** `fa24b1-cs-091`  
+**HCI Design Project**  
+**Student:** Muqadas Rehman    
 
 ClearSpend is a cross-platform personal finance website (12 connected pages) and companion React Native (Expo) mobile app (13 connected screens + Planning Hub) designed with a bespoke **Botanical Fintech** interface (crisp alabaster canvas `#F7F9F7`, pure white cards `#FFFFFF`, deep forest pine `#0F5132`, fresh mint `#9FE870`, warm honey ochre `#C98A28`, deep ink `#111827`)—strictly free of generic purple/blue gradients.
 

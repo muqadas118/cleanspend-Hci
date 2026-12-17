@@ -123,7 +123,7 @@ export default function AnalyticsScreen() {
 
   const trendPts = trendSeries.map((s, i) => ({
     ...s,
-    x: padL + (plotW / (trendSeries.length - 1)) * i,
+    x: padL + 14 + ((plotW - 22) / (trendSeries.length - 1)) * i,
     y: trendBaseY - (s.value / trendMax) * plotH,
   }));
 

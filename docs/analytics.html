@@ -235,7 +235,7 @@
         const svgFont = "'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
 
         const pts = series.map((s, idx) => {
-          const x = padL + (plotW / (series.length - 1)) * idx;
+          const x = padL + 18 + ((plotW - 30) / (series.length - 1)) * idx;
           const y = baseY - (s.value / maxVal) * plotH;
           return { ...s, x, y };
         });

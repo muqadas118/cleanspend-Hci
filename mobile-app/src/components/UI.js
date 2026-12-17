@@ -151,7 +151,7 @@ export function Badge({ label, tone = 'neutral', style }) {
   );
 }
 
-export function ProgressBar({ pct = 0, tone = 'safe', height = 8, colorOverride }) {
+export function ProgressBar({ pct = 0, tone = 'safe', height = 9, colorOverride }) {
   const { theme } = useClearSpend();
   const { colors } = theme;
   const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
@@ -159,10 +159,19 @@ export function ProgressBar({ pct = 0, tone = 'safe', height = 8, colorOverride 
   const fill =
     colorOverride ||
     (tone === 'danger'
-      ? colors.danger
+      ? '#C03939'
       : tone === 'warn'
-      ? colors.accent
-      : colors.primary);
+      ? '#E2A422'
+      : '#248257');
+
+  const webGrad =
+    !colorOverride && Platform.OS === 'web'
+      ? tone === 'danger'
+        ? { backgroundImage: 'linear-gradient(90deg, #A62626 0%, #D9534F 100%)' }
+        : tone === 'warn'
+        ? { backgroundImage: 'linear-gradient(90deg, #C78714 0%, #E6A924 65%, #F4C84A 100%)' }
+        : { backgroundImage: 'linear-gradient(90deg, #0F5132 0%, #248257 62%, #52B788 100%)' }
+      : null;
 
   return (
     <View
@@ -175,12 +184,15 @@ export function ProgressBar({ pct = 0, tone = 'safe', height = 8, colorOverride 
       }}
     >
       <View
-        style={{
-          width: `${clamped}%`,
-          height: '100%',
-          borderRadius: 999,
-          backgroundColor: fill,
-        }}
+        style={[
+          {
+            width: `${clamped}%`,
+            height: '100%',
+            borderRadius: 999,
+            backgroundColor: fill,
+          },
+          webGrad,
+        ]}
       />
     </View>
   );

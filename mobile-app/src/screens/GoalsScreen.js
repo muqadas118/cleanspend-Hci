@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from 'react-native';
-import Svg, { Circle, Text as SvgText } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Stop, Circle, Text as SvgText } from 'react-native-svg';
 import { Feather } from '@expo/vector-icons';
 import { useClearSpend, formatDateShort, relDate } from '../store';
 import {
@@ -13,24 +13,32 @@ import {
   TABULAR,
 } from '../components/UI';
 
-function GoalRing({ pct, colors }) {
-  const size = 76;
-  const stroke = 8;
+function GoalRing({ pct, colors, idKey }) {
+  const size = 78;
+  const stroke = 8.5;
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const clamped = Math.min(100, Math.max(0, pct));
   const offset = circ - (clamped / 100) * circ;
-  const ringColor = clamped >= 50 ? colors.primary : colors.accent;
+  const gradId = `mRing-${idKey}`;
+  const startC = clamped >= 50 ? '#52B788' : '#F4C84A';
+  const endC = clamped >= 50 ? '#0F5132' : '#D99B26';
 
   return (
     <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+      <Defs>
+        <LinearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <Stop offset="0%" stopColor={startC} />
+          <Stop offset="100%" stopColor={endC} />
+        </LinearGradient>
+      </Defs>
       <Circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={colors.bgSubtle} strokeWidth={stroke} />
       <Circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke={ringColor}
+        stroke={`url(#${gradId})`}
         strokeWidth={stroke}
         strokeLinecap="round"
         strokeDasharray={`${circ.toFixed(1)}`}
@@ -227,7 +235,7 @@ export default function GoalsScreen() {
                   { backgroundColor: colors.bgCanvas, borderColor: colors.border },
                 ]}
               >
-                <GoalRing pct={pct} colors={colors} />
+                <GoalRing pct={pct} colors={colors} idKey={g.id} />
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: fs(11), fontWeight: '700', color: colors.textMuted }}>SAVED SO FAR</Text>
                   <Text style={[TABULAR, { fontSize: fs(18), fontWeight: '800', color: colors.primary, marginTop: 2 }]}>

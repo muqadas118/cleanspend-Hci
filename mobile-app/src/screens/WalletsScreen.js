@@ -13,7 +13,7 @@ import {
   TABULAR,
 } from '../components/UI';
 
-const ACCENT_PALETTE = ['#0F5132', '#115E59', '#A16207', '#475569', '#3F6212', '#334155'];
+const ACCENT_PALETTE = ['#1B7A54', '#2B8A8A', '#D99B26', '#6E5D4F', '#65A34E', '#45B08C'];
 
 export default function WalletsScreen() {
   const { state, setState, theme, goBack, navigate, formatMoney, getTotalBalance, showSnackbar } =

@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getTheme } from './theme';
 
-const STORAGE_KEY = 'clearspend_mobile_ledger_v2';
+const STORAGE_KEY = 'clearspend_mobile_ledger_v3';
 
 function hashPassword(raw) {
   const str = String(raw || '');
@@ -77,23 +77,23 @@ export function createSeedState() {
       loggedIn: false,
     },
     wallets: [
-      { id: 'w-hbl', name: 'HBL Current Account', type: 'Bank', balance: 164500, accent: '#0F5132' },
-      { id: 'w-meezan', name: 'Meezan Savings', type: 'Savings', balance: 92000, accent: '#115E59' },
-      { id: 'w-sadapay', name: 'SadaPay Digital', type: 'Digital', balance: 23400, accent: '#A16207' },
-      { id: 'w-cash', name: 'Cash Wallet', type: 'Cash', balance: 9600, accent: '#475569' },
+      { id: 'w-hbl', name: 'HBL Current Account', type: 'Bank', balance: 164500, accent: '#1B7A54' },
+      { id: 'w-meezan', name: 'Meezan Savings', type: 'Savings', balance: 92000, accent: '#2B8A8A' },
+      { id: 'w-sadapay', name: 'SadaPay Digital', type: 'Digital', balance: 23400, accent: '#D99B26' },
+      { id: 'w-cash', name: 'Cash Wallet', type: 'Cash', balance: 9600, accent: '#6E5D4F' },
     ],
     categories: [
-      { id: 'groceries', name: 'Groceries & Dining', type: 'expense', icon: 'shopping-bag', color: '#0F5132', budget: 22000 },
-      { id: 'housing', name: 'Rent & Housing', type: 'expense', icon: 'home', color: '#334155', budget: 38000 },
-      { id: 'transport', name: 'Transport & Fuel', type: 'expense', icon: 'navigation', color: '#A16207', budget: 12000 },
-      { id: 'utilities', name: 'Utilities & Wi-Fi', type: 'expense', icon: 'zap', color: '#115E59', budget: 14000 },
-      { id: 'health', name: 'Health & Pharmacy', type: 'expense', icon: 'heart', color: '#3F6212', budget: 6000 },
-      { id: 'shopping', name: 'Shopping & Clothing', type: 'expense', icon: 'tag', color: '#854D0E', budget: 8000 },
-      { id: 'education', name: 'Education & Books', type: 'expense', icon: 'book-open', color: '#1E4E4A', budget: 5000 },
-      { id: 'leisure', name: 'Leisure & Coffee', type: 'expense', icon: 'coffee', color: '#475569', budget: 5000 },
-      { id: 'salary', name: 'Monthly Salary', type: 'income', icon: 'briefcase', color: '#15803D', budget: 0 },
-      { id: 'freelance', name: 'Freelance Design', type: 'income', icon: 'monitor', color: '#115E59', budget: 0 },
-      { id: 'bonus', name: 'Bonus & Returns', type: 'income', icon: 'trending-up', color: '#3F6212', budget: 0 },
+      { id: 'groceries', name: 'Groceries & Dining', type: 'expense', icon: 'shopping-bag', color: '#1B7A54', budget: 22000 },
+      { id: 'housing', name: 'Rent & Housing', type: 'expense', icon: 'home', color: '#6E5D4F', budget: 38000 },
+      { id: 'transport', name: 'Transport & Fuel', type: 'expense', icon: 'navigation', color: '#D99B26', budget: 12000 },
+      { id: 'utilities', name: 'Utilities & Wi-Fi', type: 'expense', icon: 'zap', color: '#2B8A8A', budget: 14000 },
+      { id: 'health', name: 'Health & Pharmacy', type: 'expense', icon: 'heart', color: '#45B08C', budget: 6000 },
+      { id: 'shopping', name: 'Shopping & Clothing', type: 'expense', icon: 'tag', color: '#65A34E', budget: 8000 },
+      { id: 'education', name: 'Education & Books', type: 'expense', icon: 'book-open', color: '#4A6B69', budget: 5000 },
+      { id: 'leisure', name: 'Leisure & Coffee', type: 'expense', icon: 'coffee', color: '#C2955B', budget: 5000 },
+      { id: 'salary', name: 'Monthly Salary', type: 'income', icon: 'briefcase', color: '#1B7A54', budget: 0 },
+      { id: 'freelance', name: 'Freelance Design', type: 'income', icon: 'monitor', color: '#2B8A8A', budget: 0 },
+      { id: 'bonus', name: 'Bonus & Returns', type: 'income', icon: 'trending-up', color: '#65A34E', budget: 0 },
     ],
     transactions: [
       { id: 'tx-101', type: 'income', title: 'Monthly Salary — Studio Pulse', amount: 125000, categoryId: 'salary', walletId: 'w-hbl', date: relDate(1), note: 'Direct bank deposit' },

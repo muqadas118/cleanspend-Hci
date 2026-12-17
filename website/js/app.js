@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'clearspend_ledger_v3';
+  const STORAGE_KEY = 'clearspend_ledger_v4';
 
   // Build YYYY-MM-DD relative to current month so demo data is always fresh
   function relDate(dayOfMonth, monthOffset = 0) {
@@ -111,23 +111,23 @@
         loggedIn: true
       },
       wallets: [
-        { id: 'w-hbl', name: 'HBL Current Account', type: 'Bank', balance: 164500, accent: '#0F5132' },
-        { id: 'w-meezan', name: 'Meezan Savings', type: 'Savings', balance: 92000, accent: '#115E59' },
-        { id: 'w-sadapay', name: 'SadaPay Digital', type: 'Digital', balance: 23400, accent: '#A16207' },
-        { id: 'w-cash', name: 'Cash Wallet', type: 'Cash', balance: 9600, accent: '#475569' }
+        { id: 'w-hbl', name: 'HBL Current Account', type: 'Bank', balance: 164500, accent: '#1B7A54' },
+        { id: 'w-meezan', name: 'Meezan Savings', type: 'Savings', balance: 92000, accent: '#2B8A8A' },
+        { id: 'w-sadapay', name: 'SadaPay Digital', type: 'Digital', balance: 23400, accent: '#D99B26' },
+        { id: 'w-cash', name: 'Cash Wallet', type: 'Cash', balance: 9600, accent: '#6E5D4F' }
       ],
       categories: [
-        { id: 'groceries', name: 'Groceries & Dining', type: 'expense', icon: 'groceries', color: '#0F5132', budget: 22000 },
-        { id: 'housing', name: 'Rent & Housing', type: 'expense', icon: 'housing', color: '#334155', budget: 38000 },
-        { id: 'transport', name: 'Transport & Fuel', type: 'expense', icon: 'transport', color: '#A16207', budget: 12000 },
-        { id: 'utilities', name: 'Utilities & Wi-Fi', type: 'expense', icon: 'utilities', color: '#115E59', budget: 14000 },
-        { id: 'health', name: 'Health & Pharmacy', type: 'expense', icon: 'health', color: '#3F6212', budget: 6000 },
-        { id: 'shopping', name: 'Shopping & Clothing', type: 'expense', icon: 'shopping', color: '#854D0E', budget: 8000 },
-        { id: 'education', name: 'Education & Books', type: 'expense', icon: 'education', color: '#1E4E4A', budget: 5000 },
-        { id: 'leisure', name: 'Leisure & Coffee', type: 'expense', icon: 'leisure', color: '#475569', budget: 5000 },
-        { id: 'salary', name: 'Monthly Salary', type: 'income', icon: 'salary', color: '#15803D', budget: 0 },
-        { id: 'freelance', name: 'Freelance Design', type: 'income', icon: 'freelance', color: '#115E59', budget: 0 },
-        { id: 'bonus', name: 'Bonus & Returns', type: 'income', icon: 'bonus', color: '#3F6212', budget: 0 }
+        { id: 'groceries', name: 'Groceries & Dining', type: 'expense', icon: 'groceries', color: '#1B7A54', budget: 22000 },
+        { id: 'housing', name: 'Rent & Housing', type: 'expense', icon: 'housing', color: '#6E5D4F', budget: 38000 },
+        { id: 'transport', name: 'Transport & Fuel', type: 'expense', icon: 'transport', color: '#D99B26', budget: 12000 },
+        { id: 'utilities', name: 'Utilities & Wi-Fi', type: 'expense', icon: 'utilities', color: '#2B8A8A', budget: 14000 },
+        { id: 'health', name: 'Health & Pharmacy', type: 'expense', icon: 'health', color: '#45B08C', budget: 6000 },
+        { id: 'shopping', name: 'Shopping & Clothing', type: 'expense', icon: 'shopping', color: '#65A34E', budget: 8000 },
+        { id: 'education', name: 'Education & Books', type: 'expense', icon: 'education', color: '#4A6B69', budget: 5000 },
+        { id: 'leisure', name: 'Leisure & Coffee', type: 'expense', icon: 'leisure', color: '#C2955B', budget: 5000 },
+        { id: 'salary', name: 'Monthly Salary', type: 'income', icon: 'salary', color: '#1B7A54', budget: 0 },
+        { id: 'freelance', name: 'Freelance Design', type: 'income', icon: 'freelance', color: '#2B8A8A', budget: 0 },
+        { id: 'bonus', name: 'Bonus & Returns', type: 'income', icon: 'bonus', color: '#65A34E', budget: 0 }
       ],
       transactions: [
         { id: 'tx-101', type: 'income', title: 'Monthly Salary — Studio Pulse', amount: 125000, categoryId: 'salary', walletId: 'w-hbl', date: relDate(1), note: 'Direct bank deposit' },
@@ -671,18 +671,20 @@
     });
   }
 
-  // Pure SVG Donut Chart Helper (works 100% offline with crisp rendering)
+  // Refined Custom Editorial SVG Donut Chart (soft inner ring + crisp breathing gaps)
   function renderDonutSVG(segments, totalLabel, totalValue) {
-    const size = 164;
+    const size = 176;
     const stroke = 20;
-    const radius = (size - stroke) / 2;
+    const radius = (size - stroke - 8) / 2;
+    const innerRingR = radius - stroke / 2 - 7;
     const circumference = 2 * Math.PI * radius;
     const total = segments.reduce((s, seg) => s + seg.value, 0);
 
     let offset = 0;
     const arcs = total > 0 ? segments.map(seg => {
       const frac = seg.value / total;
-      const dash = Math.max(frac * circumference - 2, 0);
+      const gap = segments.length > 1 ? 3.2 : 0;
+      const dash = Math.max(frac * circumference - gap, 1.5);
       const circle = `<circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${seg.color}" stroke-width="${stroke}" stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${size / 2} ${size / 2})"><title>${escapeHtml(seg.label)}: ${formatMoney(seg.value)}</title></circle>`;
       offset += frac * circumference;
       return circle;
@@ -690,10 +692,11 @@
 
     return `
       <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Monthly spending breakdown donut chart">
-        <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="var(--bg-subtle)" stroke-width="${stroke}" />
+        <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="#EBF1EC" stroke-width="${stroke}" />
         ${arcs}
-        <text x="50%" y="46%" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600" letter-spacing="0.06em">${escapeHtml(totalLabel).toUpperCase()}</text>
-        <text x="50%" y="59%" text-anchor="middle" fill="var(--text-primary)" font-size="13.5" font-weight="700" class="tabular">${escapeHtml(totalValue)}</text>
+        <circle cx="${size / 2}" cy="${size / 2}" r="${innerRingR.toFixed(1)}" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2.5 3.5" opacity="0.85" />
+        <text x="50%" y="45%" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="700" letter-spacing="0.08em">${escapeHtml(totalLabel).toUpperCase()}</text>
+        <text x="50%" y="59%" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="800" class="tabular">${escapeHtml(totalValue)}</text>
       </svg>
     `;
   }

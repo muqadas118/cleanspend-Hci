@@ -11,8 +11,8 @@
 ![Accessibility](https://img.shields.io/badge/Accessibility-WCAG_2.1_AA_%2F_AAA-334155?style=flat-square)
 ![Storage](https://img.shields.io/badge/Storage-100%25_Private_%26_Offline-0F5132?style=flat-square)
 
-[**Live Website Demo**](https://muqadas118.github.io/cleanspend-Hci/) &nbsp;&bull;&nbsp;
-[**Live Mobile App Demo**](https://muqadas118.github.io/cleanspend-Hci/app/) &nbsp;&bull;&nbsp;
+[**Live Website (Vercel)**](https://clearspend-website-eight.vercel.app/) &nbsp;&bull;&nbsp;
+[**Live Mobile App (Vercel)**](https://clearspend-mobile-app.vercel.app/) &nbsp;&bull;&nbsp;
 [**Diagrams**](#-architecture--user-flow-diagrams) &nbsp;&bull;&nbsp;
 [**Charts**](#-data-visualizations--spending-charts) &nbsp;&bull;&nbsp;
 [**Screenshots**](#-product-screenshots) &nbsp;&bull;&nbsp;
@@ -22,12 +22,12 @@
 
 ---
 
-## Live Deployments (GitHub Pages)
+## Live Deployments (Vercel)
 
-| Platform | Live Link | Scope & Offline Engine |
-| :--- | :--- | :--- |
-| **ClearSpend Website** | **https://muqadas118.github.io/cleanspend-Hci/** | 12 connected HTML5/CSS3/JS pages backed by persistent `localStorage` auth & ledger state |
-| **Companion Mobile App** | **https://muqadas118.github.io/cleanspend-Hci/app/** | 13 connected screens + Planning Hub built with React Native & Expo SDK 58 (`AsyncStorage` persistence) |
+| Platform | Live Vercel URL | GitHub Pages Mirror | Scope & Offline Engine |
+| :--- | :--- | :--- | :--- |
+| **ClearSpend Website** | **https://clearspend-website-eight.vercel.app/** | `/cleanspend-Hci/` | 12 connected HTML5/CSS3/JS pages backed by persistent `localStorage` auth & ledger state |
+| **Companion Mobile App** | **https://clearspend-mobile-app.vercel.app/** | `/cleanspend-Hci/app/` | 13+ connected screens + Planning Hub built with React Native & Expo SDK 58 (`AsyncStorage` persistence) |
 
 > **Instant Demo Access:** Click **"Open Live Demo"** on the website or **"Explore Pre-Loaded Demo"** on mobile — or sign in locally with **`ayesha.khan@clearspend.pk`** / **`clearspend123`**.
 
